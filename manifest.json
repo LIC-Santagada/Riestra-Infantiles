@@ -1,14 +1,14 @@
 {
     "nombre":       "Infantiles Riestra",
     "creador":      "Lic. Leandro Santagada",
-    "actualizado":  "Junio 2026",
+    "actualizado":  "Diciembre 2026",
 
     "passwordHash": "e450c190510396f331cf43020d70981b46e66747a6adc67d12d95a2fac884235",
 
     "logros": [
-        { "valor": "196", "label": "Mediciones realizadas" },
-        { "valor": "162",  "label": "Jugadores evaluados" },
-        { "valor": "4",   "label": "Categorías activas" }
+        { "valor": "435", "label": "Mediciones realizadas" },
+        { "valor": "182",  "label": "Jugadores evaluados" },
+        { "valor": "5",   "label": "Categorías activas" }
     ],
 
     "categorias": [
@@ -471,6 +471,344 @@
         ]
     }
 ]
-}
+},
+        {
+            "id": "2018",
+            "nombre": "Categoría 2018",
+            "excels": [
+                {
+                    "nombre": "Resultados de crecimiento · Dic 2026",
+                    "archivo": "Crecimiento_resultados_2026-12-15.xlsx"
+                }
+            ],
+            "informes": [],
+            "indicadores": [
+                {
+                    "tipo": "dona",
+                    "titulo": "Estado nutricional (IMC para la edad) · Dic 2026",
+                    "datos": [
+                        {
+                            "etiqueta": "Adecuado",
+                            "valor": 8
+                        },
+                        {
+                            "etiqueta": "Sobrepeso",
+                            "valor": 5
+                        },
+                        {
+                            "etiqueta": "Obesidad",
+                            "valor": 4
+                        }
+                    ]
+                },
+                {
+                    "tipo": "percentil",
+                    "titulo": "Percentil de IMC para la edad por jugador · 11 de diciembre de 2026",
+                    "subtitulo": "OMS 2007 · n=17 · primera medición de la categoría",
+                    "eje_x_label": "Percentil de IMC para la edad",
+                    "cortes": [
+                        3,
+                        85,
+                        97
+                    ],
+                    "ref_lines": [
+                        3,
+                        85,
+                        97
+                    ],
+                    "zonas": [
+                        {
+                            "label": "Bajo peso (<P3)"
+                        },
+                        {
+                            "label": "Adecuado (P3–P85)"
+                        },
+                        {
+                            "label": "Sobrepeso (P85–P97)"
+                        },
+                        {
+                            "label": "Obesidad (≥P97)"
+                        }
+                    ],
+                    "jugadores": [
+                        {
+                            "nombre": "Fabrizio Aria",
+                            "valor": 86
+                        },
+                        {
+                            "nombre": "Manyluv Baltazar",
+                            "valor": 92
+                        },
+                        {
+                            "nombre": "Baldo Bentral",
+                            "valor": 16
+                        },
+                        {
+                            "nombre": "Ismael Doming Lopez",
+                            "valor": 69
+                        },
+                        {
+                            "nombre": "Benjamin Nikki Gonzalez",
+                            "valor": 78
+                        },
+                        {
+                            "nombre": "Valentin Heredia",
+                            "valor": 82
+                        },
+                        {
+                            "nombre": "Milo Jarusas",
+                            "valor": 99
+                        },
+                        {
+                            "nombre": "Luciano Lavagnini",
+                            "valor": 99
+                        },
+                        {
+                            "nombre": "Ciro Montenegro",
+                            "valor": 95
+                        },
+                        {
+                            "nombre": "Mauro Paredes Moreno",
+                            "valor": 76
+                        },
+                        {
+                            "nombre": "Bauti Romero",
+                            "valor": 3
+                        },
+                        {
+                            "nombre": "Emir Sandoval",
+                            "valor": 98
+                        },
+                        {
+                            "nombre": "Feli Tortosa",
+                            "valor": 4
+                        },
+                        {
+                            "nombre": "Nahitan Trigona",
+                            "valor": 94
+                        },
+                        {
+                            "nombre": "Jenaro Leon Velasquez",
+                            "valor": 98
+                        },
+                        {
+                            "nombre": "Camilo Vera",
+                            "valor": 69
+                        },
+                        {
+                            "nombre": "Mirko Verdun",
+                            "valor": 94
+                        }
+                    ]
+                },
+                {
+                    "tipo": "percentil",
+                    "titulo": "Percentil de talla para la edad por jugador · 11 de diciembre de 2026",
+                    "subtitulo": "Referencias argentinas SAP · P50 = talla típica para la edad",
+                    "eje_x_label": "Percentil de talla para la edad",
+                    "neutro": true,
+                    "nota": "Líneas en P3, P50 y P97. Talla alta o baja no es buena ni mala: es el punto de partida para seguir el crecimiento.",
+                    "ref_lines": [
+                        3,
+                        50,
+                        97
+                    ],
+                    "jugadores": [
+                        {
+                            "nombre": "Fabrizio Aria",
+                            "valor": 34
+                        },
+                        {
+                            "nombre": "Manyluv Baltazar",
+                            "valor": 94
+                        },
+                        {
+                            "nombre": "Baldo Bentral",
+                            "valor": 78
+                        },
+                        {
+                            "nombre": "Ismael Doming Lopez",
+                            "valor": 51
+                        },
+                        {
+                            "nombre": "Benjamin Nikki Gonzalez",
+                            "valor": 21
+                        },
+                        {
+                            "nombre": "Valentin Heredia",
+                            "valor": 76
+                        },
+                        {
+                            "nombre": "Milo Jarusas",
+                            "valor": 99
+                        },
+                        {
+                            "nombre": "Luciano Lavagnini",
+                            "valor": 99
+                        },
+                        {
+                            "nombre": "Ciro Montenegro",
+                            "valor": 85
+                        },
+                        {
+                            "nombre": "Mauro Paredes Moreno",
+                            "valor": 8
+                        },
+                        {
+                            "nombre": "Bauti Romero",
+                            "valor": 95
+                        },
+                        {
+                            "nombre": "Emir Sandoval",
+                            "valor": 97
+                        },
+                        {
+                            "nombre": "Feli Tortosa",
+                            "valor": 87
+                        },
+                        {
+                            "nombre": "Nahitan Trigona",
+                            "valor": 42
+                        },
+                        {
+                            "nombre": "Jenaro Leon Velasquez",
+                            "valor": 75
+                        },
+                        {
+                            "nombre": "Camilo Vera",
+                            "valor": 81
+                        },
+                        {
+                            "nombre": "Mirko Verdun",
+                            "valor": 82
+                        }
+                    ]
+                },
+                {
+                    "tipo": "dispersion",
+                    "titulo": "Talla y peso para la edad: dónde está cada jugador",
+                    "subtitulo": "Eje X: percentil de talla · Eje Y: percentil de IMC · color: estado nutricional. Arriba de la línea P85, exceso de peso para su talla.",
+                    "eje_x_label": "Percentil de talla para la edad",
+                    "eje_y_label": "Percentil de IMC para la edad",
+                    "ref_x": 50,
+                    "ref_y": 85,
+                    "ref_extra": [
+                        {
+                            "axis": "y",
+                            "value": 97,
+                            "color": "#E8C9BD"
+                        }
+                    ],
+                    "x_min": 0,
+                    "x_max": 100,
+                    "y_min": 0,
+                    "y_max": 100,
+                    "jugadores": [
+                        {
+                            "nombre": "Fabrizio Aria",
+                            "x": 34,
+                            "y": 86,
+                            "zona": "Sobrepeso"
+                        },
+                        {
+                            "nombre": "Manyluv Baltazar",
+                            "x": 94,
+                            "y": 92,
+                            "zona": "Sobrepeso"
+                        },
+                        {
+                            "nombre": "Baldo Bentral",
+                            "x": 78,
+                            "y": 16,
+                            "zona": "Adecuado"
+                        },
+                        {
+                            "nombre": "Ismael Doming Lopez",
+                            "x": 51,
+                            "y": 69,
+                            "zona": "Adecuado"
+                        },
+                        {
+                            "nombre": "Benjamin Nikki Gonzalez",
+                            "x": 21,
+                            "y": 78,
+                            "zona": "Adecuado"
+                        },
+                        {
+                            "nombre": "Valentin Heredia",
+                            "x": 76,
+                            "y": 82,
+                            "zona": "Adecuado"
+                        },
+                        {
+                            "nombre": "Milo Jarusas",
+                            "x": 99,
+                            "y": 99,
+                            "zona": "Obesidad"
+                        },
+                        {
+                            "nombre": "Luciano Lavagnini",
+                            "x": 99,
+                            "y": 99,
+                            "zona": "Obesidad"
+                        },
+                        {
+                            "nombre": "Ciro Montenegro",
+                            "x": 85,
+                            "y": 95,
+                            "zona": "Sobrepeso"
+                        },
+                        {
+                            "nombre": "Mauro Paredes Moreno",
+                            "x": 8,
+                            "y": 76,
+                            "zona": "Adecuado"
+                        },
+                        {
+                            "nombre": "Bauti Romero",
+                            "x": 95,
+                            "y": 3,
+                            "zona": "Adecuado"
+                        },
+                        {
+                            "nombre": "Emir Sandoval",
+                            "x": 97,
+                            "y": 98,
+                            "zona": "Obesidad"
+                        },
+                        {
+                            "nombre": "Feli Tortosa",
+                            "x": 87,
+                            "y": 4,
+                            "zona": "Adecuado"
+                        },
+                        {
+                            "nombre": "Nahitan Trigona",
+                            "x": 42,
+                            "y": 94,
+                            "zona": "Sobrepeso"
+                        },
+                        {
+                            "nombre": "Jenaro Leon Velasquez",
+                            "x": 75,
+                            "y": 98,
+                            "zona": "Obesidad"
+                        },
+                        {
+                            "nombre": "Camilo Vera",
+                            "x": 81,
+                            "y": 69,
+                            "zona": "Adecuado"
+                        },
+                        {
+                            "nombre": "Mirko Verdun",
+                            "x": 82,
+                            "y": 94,
+                            "zona": "Sobrepeso"
+                        }
+                    ]
+                }
+            ]
+        }
     ]
 }
