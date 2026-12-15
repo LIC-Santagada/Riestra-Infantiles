@@ -720,7 +720,16 @@ thead th{background:var(--ink);font-size:12px;letter-spacing:.06em}
   .home-search{margin:-4px 0 28px}
   .home-search label{font-size:20px}
 }
-@media(max-width:380px){.home-hero img{display:none}}
+/* Escudo grande de fondo en el rectángulo del inicio (marca de agua) */
+.home-hero{min-height:230px}
+.home-hero-txt{position:relative;z-index:1}
+.home-hero img{position:absolute;right:-30px;top:50%;transform:translateY(-50%) rotate(-8deg);width:340px;height:auto;
+  background:none;border-radius:0;padding:0;opacity:.16!important;pointer-events:none}
+@media(max-width:860px){
+  .home-hero{min-height:220px}
+  .home-hero img{width:230px;height:auto;padding:0;right:-60px;top:46%;opacity:.11!important}
+}
+@media(max-width:380px){.home-hero img{display:block}}
 
 
 </style>
