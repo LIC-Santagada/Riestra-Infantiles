@@ -1334,16 +1334,16 @@ function renderDispersion(ind,idx){
     </div>`;
   new Chart(document.getElementById(`dispChart-${idx}`),{
     type:'scatter',
-    data:{datasets:[{data:ind.jugadores.map(j=>({x:j.x,y:j.y,nombre:j.nombre})),
-      backgroundColor:'#2D6A48',pointRadius:5,pointHoverRadius:7}]},
-    options:{responsive:true,maintainAspectRatio:false,
+    data:{datasets:[{data:ind.jugadores.map(j=>({x:j.x,y:j.y,nombre:j.nombre,zona:j.zona})),
+      backgroundColor:ind.jugadores.map(j=>{const z=j.zona&&zonaPorTexto(j.zona,true);return z?ZONA[z].color:'#2D6A48';}),pointRadius:5,pointHoverRadius:7}]},
+    options:{responsive:true,maintainAspectRatio:false,layout:{padding:{top:22,right:16}},
       plugins:{legend:{display:false},
-        datalabels:{align:'top',anchor:'end',color:'#3F7D58',font:{size:10},formatter:v=>v.nombre},
-        tooltip:{callbacks:{label:ctx=>`${ctx.raw.nombre} (${ctx.raw.x}, ${ctx.raw.y})`}},
-        refLines:{lines:[{axis:'x',value:0,color:'#CFC6B4'},{axis:'y',value:0,color:'#CFC6B4'}]}},
+        datalabels:{align:'top',anchor:'end',clamp:true,clip:false,color:'#3F7D58',font:{size:10},formatter:v=>v.nombre},
+        tooltip:{callbacks:{label:ctx=>`${ctx.raw.nombre} (${ctx.raw.x}, ${ctx.raw.y})${ctx.raw.zona?' · '+ctx.raw.zona:''}`}},
+        refLines:{lines:[{axis:'x',value:ind.ref_x??0,color:'#CFC6B4'},{axis:'y',value:ind.ref_y??0,color:'#CFC6B4'}].concat(ind.ref_extra||[])}},
       scales:{
-        x:{title:{display:!!ind.eje_x_label,text:ind.eje_x_label||''},grid:{color:'#F1EBDE'}},
-        y:{title:{display:!!ind.eje_y_label,text:ind.eje_y_label||''},grid:{color:'#F1EBDE'}}
+        x:{min:ind.x_min,max:ind.x_max,title:{display:!!ind.eje_x_label,text:ind.eje_x_label||''},grid:{color:'#F1EBDE'}},
+        y:{min:ind.y_min,max:ind.y_max,title:{display:!!ind.eje_y_label,text:ind.eje_y_label||''},grid:{color:'#F1EBDE'}}
       }}
   });
 }
@@ -1355,8 +1355,10 @@ function renderPercentil(ind,idx){
   const ordenados=[...ind.jugadores].sort((a,b)=>b.valor-a.valor);
   const h=Math.max(400,ordenados.length*22+60);
   const cardId=`percCard-${idx}`;
-  const zonaDe=v=>v<10?'debajo':v<=85?'dentro':v<=97?'vigilar':'encima';
-  const getColor=v=>ZONA[zonaDe(v)].color;
+  // ind.cortes=[a,b,c] usa límites estrictos (ej. IMC OMS: <P3, P3–<P85, P85–<P97, ≥P97); ind.neutro pinta todo en un solo color
+  const c3=ind.cortes;
+  const zonaDe=c3?(v=>v<c3[0]?'debajo':v<c3[1]?'dentro':v<c3[2]?'vigilar':'encima'):(v=>v<10?'debajo':v<=85?'dentro':v<=97?'vigilar':'encima');
+  const getColor=v=>ind.neutro?'#3F7D58':ZONA[zonaDe(v)].color;
   const etiquetas=(ind.zonas||[]).map(z=>z.label);
   const nombres=etiquetas.length===4?etiquetas:['Bajo (<P10)','Normal (P10–P85)','Elevado (P85–P97)','Muy elevado (>P97)'];
   const zonas=['debajo','dentro','vigilar','encima'].map((k,i)=>({label:nombres[i],color:ZONA[k].color}));
@@ -1367,7 +1369,7 @@ function renderPercentil(ind,idx){
       <button class="ampliar-btn" onclick="toggleFullscreen('${cardId}')">⛶ Ampliar</button>
       <div class="chart-card-title">${ind.titulo}</div>
       ${ind.subtitulo?`<div class="chart-card-subtitle">${ind.subtitulo}</div>`:''}
-      <div class="percentil-legend">${zonas.map(z=>`
+      <div class="percentil-legend">${ind.neutro?`<div class="evolucion-legend-item muted">${segEsc(ind.nota||'')}</div>`:zonas.map(z=>`
         <div class="evolucion-legend-item"><span class="evolucion-legend-dot" style="background:${z.color}"></span>${segEsc(z.label)}</div>`).join('')}
       </div>
       <div class="percentil-scroll">
@@ -1385,7 +1387,7 @@ function renderPercentil(ind,idx){
     options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,
       plugins:{legend:{display:false},
         datalabels:{anchor:'end',align:'right',
-          color:ctx=>ZONA[zonaDe(ctx.dataset.data[ctx.dataIndex])].ink,
+          color:ctx=>ind.neutro?'#2D6A48':ZONA[zonaDe(ctx.dataset.data[ctx.dataIndex])].ink,
           font:{size:10.5,weight:'700'},formatter:v=>`P${v}`},
         refLines:{lines:refLines}},
       scales:{
