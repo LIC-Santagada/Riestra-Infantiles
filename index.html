@@ -1160,9 +1160,10 @@ function autoDatos(catId,data){
   });
   const last=S[S.length-1];
   const sesTS=[...S].reverse().find(s=>[...s.ms.values()].some(x=>x.m.sh));
-  const mad=[];
+  const mad=[], madRevisar=[];
   if(sesTS) sesTS.ms.forEach(({p,m})=>{
     const age=segAge(p.dob,m.date); if(age==null||!m.sh||!m.talla||!m.peso) return;
+    if(!pasShOk(m)){ madRevisar.push(p.name); return; }
     const mo=pasMirwald(age,m.talla,m.sh,m.peso);
     mad.push({nombre:p.name,key:p.key,valor:+(age-mo).toFixed(2),mo,edad:age,mom:autoMomento(mo)});
   });
@@ -1172,7 +1173,7 @@ function autoDatos(catId,data){
     const a=ts[0], b=ts[ts.length-1], mes=pasMeses(a.date,b.date); if(mes<VEL_MIN_MESES) return;
     vel.push({p,v:(b.talla-a.talla)/((b.date-a.date)/MS_YEAR),mes});
   });
-  return {catId,jug,ses:S,last,mad,sesTS,vel,ref,crit:(data.crit||{})[catId]||null};
+  return {catId,jug,ses:S,last,mad,madRevisar,sesTS,vel,ref,crit:(data.crit||{})[catId]||null};
 }
 function autoTonos(n){
   if(n<=1) return [PERIODO.despues];
@@ -1195,7 +1196,7 @@ async function autoIndicadores(cat){
     renderMaduracion({tipo:'maduracion',estilo:'puntos',titulo:`Maduración biológica: edad estimada del pico de crecimiento · ${autoCorto(A.sesTS.label)}`,unidad:'años',jugadores:A.mad},'aM');
     const nota=document.createElement('p'); nota.className='seg-ref-note';
     const c=k=>A.mad.filter(x=>x.mom===k).length;
-    nota.textContent=`${c('Antes del estirón')} todavía no llegaron al estirón, ${c('En el estirón')} están en el estirón y ${c('Después del estirón')} ya lo pasaron. Estimación con la ecuación de Mirwald (margen ±0,5–1 año)${A.mad.some(x=>x.edad<10)?'; antes de los 10 años es menos precisa y conviene leerla como orientación':''}.`;
+    nota.textContent=`${c('Antes del estirón')} todavía no llegaron al estirón, ${c('En el estirón')} están en el estirón y ${c('Después del estirón')} ya lo pasaron. Estimación con la ecuación de Mirwald (margen ±0,5–1 año)${A.mad.some(x=>x.edad<10)?'; antes de los 10 años es menos precisa y conviene leerla como orientación':''}.${A.madRevisar.length?` Sin calcular, por talla sentado a revisar: ${A.madRevisar.join(', ')}.`:''}`;
     document.getElementById('madCard-aM')?.appendChild(nota);
     document.querySelectorAll('.evolucion-block[data-tipo="maduracion"]').forEach(e=>e.remove());
   }
@@ -1331,7 +1332,7 @@ function infAuto(catId,data){
       ${A.mad.length?`<h4 class="ia-h">Maduración biológica</h4>
       <div class="stat-cards-grid">${['Antes del estirón','En el estirón','Después del estirón'].map(k=>`<div class="stat-card"><div class="stat-card-label"><span class="dot" style="background:${MOM[k]}"></span>${k}</div><div class="stat-card-value">${cm(k)}</div><div class="stat-card-sub">de ${A.mad.length} jugadores</div></div>`).join('')}
         <div class="stat-card"><div class="stat-card-label">Edad promedio del pico</div><div class="stat-card-value">${segFmt(pasMean(A.mad.map(x=>x.valor)))}<span class="stat-unit"> años</span></div><div class="stat-card-sub">rango ${segFmt(Math.min(...A.mad.map(x=>x.valor)))} a ${segFmt(Math.max(...A.mad.map(x=>x.valor)))}</div></div></div>
-      <p class="seg-ref-note">Ecuación de Mirwald con la talla sentado de ${autoCorto(A.sesTS.label)}. Margen ±0,5–1 año${A.mad.some(x=>x.edad<10)?'; antes de los 10 años es menos precisa y se lee como orientación':''}. Entre chicos de la misma edad puede haber varios años de diferencia biológica.</p>`:''}
+      <p class="seg-ref-note">Ecuación de Mirwald con la talla sentado de ${autoCorto(A.sesTS.label)}. Margen ±0,5–1 año${A.mad.some(x=>x.edad<10)?'; antes de los 10 años es menos precisa y se lee como orientación':''}. Entre chicos de la misma edad puede haber varios años de diferencia biológica.${A.madRevisar.length?` Sin maduración porque la talla sentado no cierra con la talla de pie (revisar): ${A.madRevisar.map(segEsc).join(', ')}.`:''}</p>`:''}
 
       <h4 class="ia-h">Proyección física (proyecto de talento)</h4>
       <p class="seg-ref-note" style="margin:-4px 0 12px">Cruza tamaño para la edad, maduración comparada con sus compañeros, composición corporal y velocidad de crecimiento. ${PY.conMad?'':'Esta categoría no tiene talla sentado cargada, así que no se puede estimar la maduración: la proyección usa solo tamaño, composición y crecimiento, y es menos confiable.'}</p>
@@ -2819,6 +2820,8 @@ window.addEventListener('beforeprint',()=>document.querySelectorAll('details.pas
 
 const VEL_MIN_MESES=6; // por debajo, anualizar multiplica el error de medición y pesa la variación estacional
 function pasMeses(d0,d1){ let m=(d1.getFullYear()-d0.getFullYear())*12+(d1.getMonth()-d0.getMonth()); if(d1.getDate()<d0.getDate()) m--; return m; }
+// relación talla sentado / talla fuera de 0,44–0,58: dato a revisar, no se estima la maduración
+function pasShOk(m){ const r=m&&m.sh&&m.talla?m.sh/m.talla:null; return r!=null&&r>=0.44&&r<=0.58; }
 function pasMean(a){return a.length?a.reduce((x,y)=>x+y,0)/a.length:null;}
 function pasSd(a){const m=pasMean(a);return a.length>1?Math.sqrt(a.reduce((x,y)=>x+(y-m)**2,0)/(a.length-1)):null;}
 function pasMedian(a){const b=[...a].sort((x,y)=>x-y),n=b.length;return n?(n%2?b[(n-1)/2]:(b[n/2-1]+b[n/2])/2):null;}
@@ -2866,7 +2869,7 @@ function pasCalcular(catId,data){
       r.zImc=r.edad!=null?segZ(ref.imc?.varones,r.edad,r.imc):null; r.estado=segEstadoZ(r.zImc);
       r.pctT=r.edad!=null?segPercentile(ref.talla?.varones,r.edad,o.talla):null;
       r.zona=plZona(o.pl,crit);
-      if(o.sh&&r.edad!=null){r.mo=pasMirwald(r.edad,o.talla,o.sh,o.peso); r.phv=r.edad-r.mo;
+      if(o.sh&&r.edad!=null&&pasShOk(o)){r.mo=pasMirwald(r.edad,o.talla,o.sh,o.peso); r.phv=r.edad-r.mo;
         r.mom=r.mo<-1?'Antes del estirón':r.mo<=1?'En el estirón':'Después del estirón';}
       if(o.pt&&o.pp){r.grasa=0.735*(o.pt+o.pp)+1.0; r.mlg=o.peso*(1-r.grasa/100); r.imlg=r.mlg/((o.talla/100)**2);}
       const f=ses.map(s=>by[s]).find(m=>m&&m.pt&&m.pp&&m.peso);
