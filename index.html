@@ -493,6 +493,14 @@ tbody td:first-child{font-weight:600;color:var(--c5)}
   .pas-kpis{grid-template-columns:repeat(2,1fr);gap:10px}.pas-kpis .stat-card{padding:12px 14px}.pas-kpis .stat-card-value{font-size:18px}.pas-two table{font-size:11.5px}.pas-two th,.pas-two td{padding:5px 4px}
   .pas-map-wrap{height:400px}.pas-fcount{margin-left:0;width:100%}.pas-minis,.pas-sparks{grid-template-columns:repeat(2,1fr)}.pas-h{font-size:21px}}
 @media print{.pas-filtros,.pas-ov{display:none!important}}
+.plantel-table thead th{cursor:pointer}
+.plantel-table thead th:focus-visible{outline:2px solid #fff;outline-offset:-3px}
+.ia{max-width:980px}
+.ia-top{display:flex;justify-content:space-between;gap:16px;border-bottom:2px solid var(--ink);padding-bottom:12px;margin-bottom:6px}
+.ia-meta{font-size:13px;color:#4D5A51}
+.ia-h{font-family:var(--serif);font-size:19px;font-weight:700;color:var(--ink);margin:26px 0 10px;letter-spacing:-.01em}
+.ia-ul{margin:0 0 0 18px;display:grid;gap:6px}
+@media print{.cat-subtabs,.cat-header{display:none!important}.ia-h{break-after:avoid}.ia .table-card{break-inside:avoid}}
 .pas-qnav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0 0 16px}
 .pas-qbtn{display:flex;align-items:center;gap:10px;min-height:52px;padding:10px 14px;border-radius:12px;border:1.5px solid var(--border);background:#fff;font:600 14.5px var(--sans);color:var(--ink);cursor:pointer;text-align:left}
 .pas-qbtn span{flex:none;width:28px;height:28px;border-radius:50%;background:var(--c1);color:var(--c5);font:700 13px var(--serif);display:flex;align-items:center;justify-content:center}
@@ -1060,19 +1068,22 @@ function showCategory(catId){
     <div class="cat-subtabs" id="catSubtabs" role="tablist" aria-label="Secciones de la categoría" hidden></div>
     <div id="catPliegues" hidden></div>
     <div id="catPasaje" hidden></div>
+    <div id="catInforme" hidden></div>
     <div id="catGeneral">
     <div class="section-label">Informes y planillas</div>
     <div class="chips doc-row">${docs.join('')}</div>
     ${(inf.length||exc.length)?'':'<div class="chip-empty" style="margin:-14px 0 24px">Todavía no hay informes ni planillas cargados en esta categoría.</div>'}
     <div id="viewerArea"></div>
-    ${todos.length?'<div class="section-label">Indicadores</div>':''}
+    ${(todos.length||cat.auto)?'<div class="section-label">Indicadores</div>':''}
+    ${cat.auto?'<div id="catAuto"><div class="loading-state"><div class="spinner"></div><div>Calculando con la planilla…</div></div></div>':''}
     ${minis.length?'<div class="indicadores-grid" id="indicadoresGrid"></div>':''}
-    ${fulls.map((_,i)=>`<div class="evolucion-block" id="ind-${i}"></div>`).join('')}
+    ${fulls.map((f,i)=>`<div class="evolucion-block" id="ind-${i}" data-tipo="${f.tipo}"></div>`).join('')}
     </div>`;
 
   if(minis.length) renderDonas(minis);
   fulls.forEach((ind,i)=>renderFull(ind,i));
   catSubtabsInit(catId,vista);
+  if(cat.auto) autoIndicadores(cat);
 }
 
 // ── Subpestañas de categoría: General | Pliegues (sólo si la planilla tiene pliegues de esa categoría) ──
@@ -1084,9 +1095,10 @@ async function catSubtabsInit(catId,vista){
   const nav=document.getElementById('catSubtabs'); if(!nav||!data||data.missing) return;
   const jug=(data.all||[]).filter(p=>p.cat===catId&&p.pls.length);
   const conPasaje=catId===PASAJE.cat&&(data.list||[]).some(p=>p.cat===catId&&p.meds.some(m=>m.sh));
-  if(!jug.length&&!conPasaje) return;
+  const conDatos=(data.list||[]).some(p=>p.cat===catId);
+  if(!jug.length&&!conPasaje&&!conDatos) return;
   nav.hidden=false;
-  const subs=[['general','General']]; if(jug.length) subs.push(['pliegues','Pliegues']); if(conPasaje) subs.push(['pasaje',PASAJE.titulo]);
+  const subs=[['general','General']]; if(jug.length) subs.push(['pliegues','Pliegues']); if(conPasaje) subs.push(['pasaje',PASAJE.titulo]); if(conDatos) subs.push(['informe','Informe automático']);
   if(!subs.some(x=>x[0]===vista)) vista='general';
   nav.innerHTML=subs.map(([k,t])=>
     `<button type="button" role="tab" class="cat-subtab" id="sub-${k}" aria-selected="false" onclick="catMostrar('${catId}','${k}')">${t}</button>`).join('');
@@ -1097,8 +1109,211 @@ function catMostrar(catId,vista){
   document.querySelectorAll('.cat-subtab').forEach(b=>{const on=b.id==='sub-'+vista; b.classList.toggle('active',on); b.setAttribute('aria-selected',on);});
   const g=document.getElementById('catGeneral'), pl=document.getElementById('catPliegues'), pa=document.getElementById('catPasaje'); if(!g||!pl) return;
   g.hidden=vista!=='general'; pl.hidden=vista!=='pliegues'; if(pa) pa.hidden=vista!=='pasaje';
+  const inf=document.getElementById('catInforme'); if(inf) inf.hidden=vista!=='informe';
+  if(vista==='informe'&&inf&&!inf.dataset.ok){ inf.dataset.ok='1'; segDataPromise.then(d=>infAuto(catId,d)); }
   if(vista==='pliegues'&&!pl.dataset.ok){ pl.dataset.ok='1'; segDataPromise.then(d=>plRender(catId,d)); }
   if(vista==='pasaje'&&pa&&!pa.dataset.ok){ pa.dataset.ok='1'; segDataPromise.then(d=>pasInit(catId,d)); }
+}
+
+// ═══════════════════════════════════════════
+// INDICADORES E INFORME AUTOMÁTICOS (se calculan solos desde seguimiento.xlsx)
+// ═══════════════════════════════════════════
+function autoMomento(mo){ return mo<-1?'Antes del estirón':mo<=1?'En el estirón':'Después del estirón'; }
+function autoDatos(catId,data){
+  const ref=data.ref||{}, jug=data.list.filter(p=>p.cat===catId);
+  const ses=new Map();
+  jug.forEach(p=>p.meds.forEach(m=>{
+    if(!m.date) return;
+    const lab=m.ses||(MESES[m.date.getMonth()]+' '+m.date.getFullYear());
+    const s=ses.get(lab)||ses.set(lab,{label:lab,fecha:m.date,ms:new Map()}).get(lab);
+    if(m.date<s.fecha) s.fecha=m.date;
+    s.ms.set(p.key,{p,m});
+  }));
+  const S=[...ses.values()].sort((a,b)=>a.fecha-b.fecha);
+  S.forEach(s=>{
+    const xs=[...s.ms.values()];
+    const mean=k=>{const v=xs.map(x=>x.m[k]).filter(v=>v!=null); return v.length?{v:v.reduce((a,b)=>a+b,0)/v.length,n:v.length}:null;};
+    s.talla=mean('talla'); s.peso=mean('peso'); s.imc=mean('imc'); s.pl=mean('pl'); s.n=xs.length;
+    s.est={}; ESTADOS.forEach(e=>s.est[e.k]=0); s.nEst=0; s.tallaBaja=0; s.nT=0; s.estDe={};
+    xs.forEach(({p,m})=>{
+      const age=segAge(p.dob,m.date); if(age==null) return;
+      const e=segEstadoZ(segZ(ref.imc?.varones,age,m.imc)); if(e){ s.est[e]++; s.nEst++; s.estDe[p.key]=e; }
+      const pt=segPercentile(ref.talla?.varones,age,m.talla); if(pt!=null){ s.nT++; if(pt<CRIT.tallaBaja) s.tallaBaja++; }
+    });
+  });
+  const last=S[S.length-1];
+  const sesTS=[...S].reverse().find(s=>[...s.ms.values()].some(x=>x.m.sh));
+  const mad=[];
+  if(sesTS) sesTS.ms.forEach(({p,m})=>{
+    const age=segAge(p.dob,m.date); if(age==null||!m.sh||!m.talla||!m.peso) return;
+    const mo=pasMirwald(age,m.talla,m.sh,m.peso);
+    mad.push({nombre:p.name,key:p.key,valor:+(age-mo).toFixed(2),mo,edad:age,mom:autoMomento(mo)});
+  });
+  const vel=[];
+  jug.forEach(p=>{
+    const ts=p.meds.filter(m=>m.date&&m.talla).sort((a,b)=>a.date-b.date); if(ts.length<2) return;
+    const a=ts[0], b=ts[ts.length-1], mes=pasMeses(a.date,b.date); if(mes<VEL_MIN_MESES) return;
+    vel.push({p,v:(b.talla-a.talla)/((b.date-a.date)/MS_YEAR),mes});
+  });
+  return {catId,jug,ses:S,last,mad,sesTS,vel,ref,crit:(data.crit||{})[catId]||null};
+}
+function autoTonos(n){
+  if(n<=1) return [PERIODO.despues];
+  const a=[0xB9,0xCD,0xB8], b=[0x2D,0x6A,0x48];
+  return Array.from({length:n},(_,i)=>{const t=i/(n-1); return '#'+a.map((x,j)=>Math.round(x+(b[j]-x)*t).toString(16).padStart(2,'0')).join('');});
+}
+function autoCorto(l){ return String(l).replace(/\s*·.*$/,''); }
+
+async function autoIndicadores(cat){
+  let data=null;
+  try{ if(!segDataPromise) segDataPromise=segLoad(); data=await segDataPromise; }catch(e){ segDataPromise=null; }
+  if(vistaActual!==cat.id) return;
+  const box=document.getElementById('catAuto'); if(!box) return;
+  if(!data||data.missing){ box.innerHTML=''; return; }
+  const A=autoDatos(cat.id,data);
+  if(!A.ses.length){ box.innerHTML='<div class="chip-empty" style="margin-bottom:24px">Todavía no hay mediciones con fecha de esta categoría en la planilla.</div>'; return; }
+  box.innerHTML=`<div class="evolucion-block" id="ind-aP"></div><div class="evolucion-block" id="ind-aE"></div>${A.mad.length?'<div class="evolucion-block" id="ind-aM"></div>':''}`;
+  autoPromedios(A,'aP'); autoEstado(A,'aE');
+  if(A.mad.length){
+    renderMaduracion({tipo:'maduracion',estilo:'puntos',titulo:`Maduración biológica: edad estimada del pico de crecimiento · ${autoCorto(A.sesTS.label)}`,unidad:'años',jugadores:A.mad},'aM');
+    const nota=document.createElement('p'); nota.className='seg-ref-note';
+    const c=k=>A.mad.filter(x=>x.mom===k).length;
+    nota.textContent=`${c('Antes del estirón')} todavía no llegaron al estirón, ${c('En el estirón')} están en el estirón y ${c('Después del estirón')} ya lo pasaron. Estimación con la ecuación de Mirwald (margen ±0,5–1 año)${A.mad.some(x=>x.edad<10)?'; antes de los 10 años es menos precisa y conviene leerla como orientación':''}.`;
+    document.getElementById('madCard-aM')?.appendChild(nota);
+    document.querySelectorAll('.evolucion-block[data-tipo="maduracion"]').forEach(e=>e.remove());
+  }
+}
+
+function autoPromedios(A,id){
+  const S=A.ses, tonos=autoTonos(S.length);
+  const mets=[['Talla','cm','talla'],['Peso','kg','peso'],['IMC','kg/m²','imc']].concat(S.some(s=>s.pl)?[['Σ6 pliegues','mm','pl']]:[]);
+  document.getElementById(`ind-${id}`).innerHTML=`
+    <div class="chart-card-full">
+      <div class="chart-card-title">Promedios del plantel en cada medición</div>
+      <div class="chart-card-subtitle">${S.map(s=>`${segEsc(autoCorto(s.label))} (n=${s.n})`).join(' · ')}${S.length>1?' · cada fecha promedia a los jugadores medidos ese día':''}</div>
+      <div class="promedios-row">${mets.map(([n,u],j)=>`
+        <div class="promedio-mini"><div class="promedio-mini-label">${n} (${u})</div>
+          <div class="promedio-mini-wrap"><canvas id="cmpChart-${id}-${j}"></canvas></div></div>`).join('')}</div>
+    </div>`;
+  mets.forEach(([n,u,k],j)=>{
+    new Chart(document.getElementById(`cmpChart-${id}-${j}`),{
+      type:'bar',
+      data:{labels:S.map(s=>autoCorto(s.label).split(' ')[0]),datasets:[{data:S.map(s=>s[k]?+s[k].v.toFixed(1):null),backgroundColor:tonos,borderRadius:4}]},
+      options:{responsive:true,maintainAspectRatio:false,
+        plugins:{legend:{display:false},tooltip:{callbacks:{label:ctx=>`${segFmt(ctx.raw)} ${u} (n=${S[ctx.dataIndex][k]?.n||0})`}},
+          datalabels:{anchor:'end',align:'top',color:'#15211B',font:{size:12,weight:'700'},formatter:v=>v==null?'':segFmt(v)}},
+        scales:{x:{grid:{display:false},ticks:{font:{size:11}}},y:{display:false,beginAtZero:true,grace:'18%'}},
+        layout:{padding:{top:6}}}
+    });
+  });
+}
+
+function autoEstado(A,id){
+  const S=A.ses.filter(s=>s.nEst);
+  const el=document.getElementById(`ind-${id}`);
+  if(!S.length){ el.innerHTML=''; return; }
+  const alfas=S.length===1?[1]:S.map((_,i)=>0.3+0.7*i/(S.length-1));
+  el.innerHTML=`
+    <div class="chart-card-full">
+      <div class="chart-card-title">Distribución del estado nutricional (IMC para la edad)</div>
+      <div class="chart-card-subtitle">Criterios SAP · ${S.map(s=>`${segEsc(autoCorto(s.label))} (n=${s.nEst})`).join(' · ')}</div>
+      ${S.length>1?`<div class="chart-card-legend">${S.map((s,i)=>`<div class="evolucion-legend-item"><span class="evolucion-legend-dot" style="background:${zonaTint('#2D6A48',alfas[i])}"></span>${segEsc(autoCorto(s.label))}</div>`).join('')}<div class="evolucion-legend-item muted">del tono más claro (primera) al más pleno (última)</div></div>`:''}
+      <div class="evolucion-canvas-wrap"><canvas id="grpChart-${id}"></canvas></div>
+    </div>`;
+  new Chart(document.getElementById(`grpChart-${id}`),{
+    type:'bar',
+    data:{labels:ESTADOS.map(e=>e.k),
+      datasets:S.map((s,i)=>({label:autoCorto(s.label),data:ESTADOS.map(e=>s.est[e.k]),n:s.nEst,
+        backgroundColor:ESTADOS.map(e=>zonaTint(ZONA[e.z].color,alfas[i])),borderRadius:3}))},
+    options:{responsive:true,maintainAspectRatio:false,
+      plugins:{legend:{display:false},
+        tooltip:{callbacks:{label:ctx=>`${ctx.dataset.label}: ${ctx.raw} ${ctx.raw===1?'jugador':'jugadores'} (${Math.round(ctx.raw/ctx.dataset.n*100)}%)`}},
+        datalabels:{anchor:'end',align:'top',color:'#15211B',font:{size:11,weight:'700'},formatter:v=>v||''}},
+      scales:{x:{grid:{display:false}},y:{beginAtZero:true,grace:'12%',grid:{color:'#EEE7D8'},ticks:{precision:0},title:{display:true,text:'Jugadores'}}},
+      layout:{padding:{top:16}}}
+  });
+}
+
+function infAuto(catId,data){
+  const box=document.getElementById('catInforme'); if(!box) return;
+  const A=autoDatos(catId,data), S=A.ses;
+  if(!S.length){ box.innerHTML='<div class="seg-empty">Todavía no hay mediciones con fecha de esta categoría en la planilla.</div>'; return; }
+  const F=S[0], L=A.last, varias=S.length>1, hoy=new Date();
+  const pc=(v,n)=>n?Math.round(v/n*100):0;
+  const lista=xs=>xs.length<=1?xs.join(''):xs.slice(0,-1).join(', ')+' y '+xs[xs.length-1];
+  const cat=manifest.categorias.find(c=>c.id===catId)||{nombre:'Categoría '+catId};
+  // mismos jugadores en la primera y la última medición
+  const co=varias?Object.keys(F.estDe).filter(k=>k in L.estDe):[];
+  const exc=s=>co.filter(k=>s.estDe[k]==='Sobrepeso'||s.estDe[k]==='Obesidad').length;
+  const vels=A.vel.map(x=>x.v), medV=pasMedian(vels);
+  const cm=k=>A.mad.filter(x=>x.mom===k).length;
+  const plZ=(s,k)=>A.crit?[...s.ms.values()].filter(x=>x.m.pl!=null&&plZona(x.m.pl,A.crit)===k).length:0;
+  const nPl=s=>[...s.ms.values()].filter(x=>x.m.pl!=null).length;
+
+  const puntos=[];
+  puntos.push(`Se midieron <b>${L.n} jugadores</b> el ${segFmtDate(L.fecha)}${varias?`; es la ${S.length}.ª medición del año (${S.map(s=>autoCorto(s.label)).join(', ')})`:'; es la primera medición de la categoría'}.`);
+  if(L.nEst) puntos.push(`<b>${pc(L.est['Adecuado'],L.nEst)}% tiene peso adecuado para su talla</b>, ${pc(L.est['Sobrepeso'],L.nEst)}% sobrepeso y ${pc(L.est['Obesidad'],L.nEst)}% obesidad${L.est['Bajo peso']?`; ${L.est['Bajo peso']} con bajo peso`:''}.`);
+  if(co.length) { const e0=pc(exc(F),co.length), e1=pc(exc(L),co.length);
+    puntos.push(`En los ${co.length} jugadores medidos en ${autoCorto(F.label)} y en ${autoCorto(L.label)}, el exceso de peso (sobrepeso + obesidad) ${e1<e0?'bajó':e1>e0?'subió':'se mantuvo'}${e1!==e0?` de ${e0}% a ${e1}%`:` en ${e1}%`}.`); }
+  if(L.talla) puntos.push(`Talla promedio: ${segFmt(L.talla.v)} cm${varias&&F.talla?` (${segFmt(F.talla.v)} cm en ${autoCorto(F.label)})`:''}. ${L.tallaBaja?`${L.tallaBaja} ${L.tallaBaja===1?'jugador tiene':'jugadores tienen'} talla baja (por debajo de P3).`:'Ningún jugador tiene talla baja.'}`);
+  if(medV!=null) puntos.push(`El chico típico crece <b>${segFmt(medV)} cm por año</b> (mediana de ${vels.length} jugadores con ${VEL_MIN_MESES} meses o más entre mediciones).`);
+  if(A.mad.length) puntos.push(`Maduración (${autoCorto(A.sesTS.label)}): ${cm('Antes del estirón')} todavía no llegaron al estirón, ${cm('En el estirón')} están en el estirón y ${cm('Después del estirón')} ya lo pasaron.`);
+  if(L.pl) puntos.push(`Σ6 pliegues promedio: ${segFmt(L.pl.v)} mm${A.crit&&nPl(L)?`; ${pc(plZ(L,'Óptimo'),nPl(L))}% en zona óptima y ${pc(plZ(L,'Exceso'),nPl(L))}% en exceso`:''}.`);
+
+  const th=s=>`<th class="num">${segEsc(autoCorto(s.label))}</th>`;
+  const promRow=(n,u,k)=>S.some(s=>s[k])?`<tr><td>${n} (${u})</td>${S.map(s=>`<td class="num">${s[k]?segFmt(s[k].v):'—'}</td>`).join('')}</tr>`:'';
+  const barra=s=>`<div class="vg-bar">${ESTADOS.filter(e=>s.est[e.k]).map(e=>{const v=s.est[e.k]/s.nEst*100;
+    return `<span style="width:${v}%;background:${ZONA[e.z].color}${e.k==='Sobrepeso'?';color:#3D2A08':''}" title="${e.k}: ${s.est[e.k]}">${v>=8?Math.round(v)+'%':''}</span>`;}).join('')}</div>`;
+  const ultimos=A.jug.map(p=>{const u=segUltimos(p,A.ref), mad=A.mad.find(x=>x.key===p.key), pl=p.pls.length?p.pls[p.pls.length-1].val:null, v=A.vel.find(x=>x.p===p);
+    return {p,u,mad,pl,v};}).sort((a,b)=>a.p.name.localeCompare(b.p.name,'es'));
+  const lentos=A.vel.filter(x=>x.v>=0&&x.v<3).map(x=>x.p.name), revisar=A.vel.filter(x=>x.v<0||x.v>12).map(x=>`${x.p.name} (${segFmt(x.v)})`);
+
+  box.innerHTML=`
+    <div class="inf-head"><p class="seg-ref-note" style="margin:0">Este informe se arma solo con los datos de la planilla de seguimiento. Cuando se sube una medición nueva, se actualiza.</p>
+      <button type="button" class="viewer-close inf-print" onclick="window.print()">Imprimir o guardar PDF</button></div>
+    <div class="ia">
+      <div class="ia-top"><div><div class="pas-kicker">Informe antropométrico</div><h3 class="pas-h">${segEsc(cat.nombre)}</h3>
+        <div class="ia-meta">Deportivo Riestra · Fútbol infantil · ${manifest.creador?segEsc(manifest.creador)+' · ':''}actualizado al ${segFmtDate(hoy)}</div></div></div>
+
+      <h4 class="ia-h">Resumen</h4>
+      <div class="inf-conclusion"><ul class="ia-ul">${puntos.map(x=>`<li>${x}</li>`).join('')}</ul></div>
+
+      <h4 class="ia-h">Promedios del plantel en cada medición</h4>
+      <div class="table-card seg-table"><table><thead><tr><th></th>${S.map(th).join('')}</tr></thead><tbody>
+        <tr><td>Fecha</td>${S.map(s=>`<td class="num">${segFmtDate(s.fecha)}</td>`).join('')}</tr>
+        <tr><td>Jugadores medidos</td>${S.map(s=>`<td class="num">${s.n}</td>`).join('')}</tr>
+        ${promRow('Talla','cm','talla')}${promRow('Peso','kg','peso')}${promRow('IMC','kg/m²','imc')}${promRow('Σ6 pliegues','mm','pl')}
+        <tr><td>Talla baja (&lt; P3)</td>${S.map(s=>`<td class="num">${s.nT?s.tallaBaja:'—'}</td>`).join('')}</tr>
+      </tbody></table></div>
+      <p class="seg-ref-note">Cada fecha promedia a los jugadores medidos ese día; los grupos pueden no ser exactamente los mismos.</p>
+
+      <h4 class="ia-h">Estado nutricional (IMC para la edad)</h4>
+      <div class="chart-card-full">
+        <div class="chart-card-legend">${ESTADOS.map(e=>`<div class="evolucion-legend-item"><span class="evolucion-legend-dot" style="background:${ZONA[e.z].color}"></span>${e.k}</div>`).join('')}</div>
+        <div class="vg-rows">${S.filter(s=>s.nEst).map(s=>`<div class="vg-row"><div class="vg-row-label">${segEsc(autoCorto(s.label))}<small>n=${s.nEst}</small></div>${barra(s)}</div>`).join('')}</div>
+        <div class="table-card seg-table" style="margin-top:16px"><table><thead><tr><th>Estado</th>${S.filter(s=>s.nEst).map(th).join('')}</tr></thead><tbody>
+          ${ESTADOS.map(e=>`<tr><td><span class="legend-dot" style="display:inline-block;background:${ZONA[e.z].color};margin-right:8px"></span>${e.k}</td>${S.filter(s=>s.nEst).map(s=>`<td class="num">${s.est[e.k]} <span class="muted">(${pc(s.est[e.k],s.nEst)}%)</span></td>`).join('')}</tr>`).join('')}
+        </tbody></table></div>
+      </div>
+
+      ${medV!=null||varias?`<h4 class="ia-h">Crecimiento</h4>
+      <div class="inf-conclusion">${medV!=null?`Mediana: <b>${segFmt(medV)} cm por año</b> (rango ${segFmt(Math.min(...vels))} a ${segFmt(Math.max(...vels))}). Lo habitual es entre 5 y 6 cm por año antes del estirón y entre 8 y 10 en pleno estirón. `:`Todavía no hay ${VEL_MIN_MESES} meses entre mediciones para calcular la velocidad de crecimiento. `}${lentos.length?`Crecimiento lento (menos de 3 cm por año), a confirmar en la próxima medición: ${lista(lentos.map(segEsc))}. `:''}${revisar.length?`Revisar la medición de ${lista(revisar.map(segEsc))}.`:''}</div>`:''}
+
+      ${A.mad.length?`<h4 class="ia-h">Maduración biológica</h4>
+      <div class="stat-cards-grid">${['Antes del estirón','En el estirón','Después del estirón'].map(k=>`<div class="stat-card"><div class="stat-card-label"><span class="dot" style="background:${MOM[k]}"></span>${k}</div><div class="stat-card-value">${cm(k)}</div><div class="stat-card-sub">de ${A.mad.length} jugadores</div></div>`).join('')}
+        <div class="stat-card"><div class="stat-card-label">Edad promedio del pico</div><div class="stat-card-value">${segFmt(pasMean(A.mad.map(x=>x.valor)))}<span class="stat-unit"> años</span></div><div class="stat-card-sub">rango ${segFmt(Math.min(...A.mad.map(x=>x.valor)))} a ${segFmt(Math.max(...A.mad.map(x=>x.valor)))}</div></div></div>
+      <p class="seg-ref-note">Ecuación de Mirwald con la talla sentado de ${autoCorto(A.sesTS.label)}. Margen ±0,5–1 año${A.mad.some(x=>x.edad<10)?'; antes de los 10 años es menos precisa y se lee como orientación':''}. Entre chicos de la misma edad puede haber varios años de diferencia biológica.</p>`:''}
+
+      <h4 class="ia-h">Jugadores (última medición de cada uno)</h4>
+      <div class="table-card seg-table"><table><thead><tr><th>Jugador</th><th class="num">Edad</th><th class="num">Talla (cm)</th><th>Pc talla</th><th class="num">Peso (kg)</th><th class="num">IMC</th><th>Peso para la talla</th>${A.vel.length?'<th class="num">Crece (cm/año)</th>':''}${ultimos.some(x=>x.pl!=null)?'<th class="num">Σ6 (mm)</th>':''}${A.mad.length?'<th>Momento</th>':''}</tr></thead><tbody>
+        ${ultimos.map(({p,u,mad,pl,v})=>`<tr><td>${segEsc(p.name)}</td><td class="num">${u.edad!=null?segFmt(u.edad):'—'}</td><td class="num">${segFmt(u.talla)}</td><td>${segPctChip(u.pt)}</td>
+          <td class="num">${segFmt(u.peso)}</td><td class="num">${segFmt(u.imc)}</td><td>${segEstadoChip(u.est)}</td>
+          ${A.vel.length?`<td class="num">${v?segFmt(v.v):'—'}</td>`:''}${ultimos.some(x=>x.pl!=null)?`<td class="num">${pl!=null?segFmt(pl,0):'—'}</td>`:''}${A.mad.length?`<td>${mad?`<span class="dot" style="background:${MOM[mad.mom]}"></span>${mad.mom}`:'—'}</td>`:''}</tr>`).join('')}
+      </tbody></table></div>
+
+      <h4 class="ia-h">Criterios</h4>
+      <p class="seg-ref-note">${CRIT.texto} Velocidad de crecimiento: solo con ${VEL_MIN_MESES} meses o más entre la primera y la última medición. Tamizaje, no diagnóstico. Más desarrollado hoy no es lo mismo que mejor jugador.</p>
+    </div>`;
 }
 
 function closeViewer(){
@@ -1613,7 +1828,9 @@ const REF_FILE='referencias.json';
 const PCTS=[3,10,25,50,75,90,97];
 const PCT_Z={3:-1.880794,10:-1.281552,25:-0.67449,50:0,75:0.67449,90:1.281552,97:1.880794};
 const MS_YEAR=365.25*864e5;
-let segDataPromise=null, segCharts=[], segCurrent=null, segDataCache=null, segCatFilter='todas', segSoloFuera=false;
+let segDataPromise=null, segCharts=[], segCurrent=null, segDataCache=null, segCatFilter='todas', segSoloFuera=false, segSort={k:null,dir:-1};
+const SEG_COLS=[['name','Jugador',''],['cat','Cat.','hm'],['ultima','Última medición','hm'],['edad','Edad','num hm'],['peso','Peso (kg)','num hm'],['talla','Talla (cm)','num hm'],['pt','Pc talla',''],['imc','Peso para la talla (IMC)','']];
+function segOrdenar(k){ segSort=segSort.k===k?{k,dir:-segSort.dir}:{k,dir:(k==='name'||k==='cat')?1:-1}; segRenderPlantel(segDataCache); }
 
 function segNorm(s){
   return String(s??'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/\s+/g,' ').trim();
@@ -1837,7 +2054,7 @@ function segUltimos(p,ref){
   const pt=ok(mt)?segPercentile(ref?.talla?.varones,segAge(p.dob,mt.date),mt.talla):null;
   const zi=ok(mi)?segZ(ref?.imc?.varones,segAge(p.dob,mi.date),mi.imc):null, est=segEstadoZ(zi);
   return p._ult={peso:mp?mp.peso:null,talla:mt?mt.talla:null,imc:mi?mi.imc:null,pt,est,ultima,edad:segAge(p.dob,ultima),
-    fuera:(est&&est!=='Adecuado')||(pt!=null&&pt<CRIT.tallaBaja)};
+    zi, fuera:(est&&est!=='Adecuado')||(pt!=null&&pt<CRIT.tallaBaja)};
 }
 
 function segVolverPlantel(){
@@ -1853,7 +2070,11 @@ function segRenderPlantel(data){
   let rows=data.list.filter(p=>segCatFilter==='todas'||p.cat===segCatFilter).map(p=>({p,u:segUltimos(p,data.ref)}));
   const total=rows.length, nFuera=rows.filter(r=>r.u.fuera).length, sinFecha=rows.filter(r=>!r.p.dob).length;
   if(segSoloFuera) rows=rows.filter(r=>r.u.fuera);
-  rows.sort((a,b)=>(b.u.fuera-a.u.fuera)||a.p.name.localeCompare(b.p.name,'es'));
+  const val={name:r=>r.p.name,cat:r=>r.p.cat||null,ultima:r=>r.u.ultima?+r.u.ultima:null,edad:r=>r.u.edad,peso:r=>r.u.peso,talla:r=>r.u.talla,pt:r=>r.u.pt,imc:r=>r.u.zi};
+  if(segSort.k){ const f=val[segSort.k];
+    rows.sort((a,b)=>{const x=f(a), y=f(b); if(x==null&&y==null) return a.p.name.localeCompare(b.p.name,'es'); if(x==null) return 1; if(y==null) return -1;
+      const c=typeof x==='string'?x.localeCompare(y,'es'):x-y; return c*segSort.dir||a.p.name.localeCompare(b.p.name,'es');}); }
+  else rows.sort((a,b)=>(b.u.fuera-a.u.fuera)||a.p.name.localeCompare(b.p.name,'es'));
   const filtros=['todas',...cats].map(c=>`<button type="button" class="seg-filter${c===segCatFilter?' active':''}" aria-pressed="${c===segCatFilter}"
       onclick="segCatFilter='${c}';segRenderPlantel(segDataCache)">${c==='todas'?'Todas':'Cat. '+segEsc(c)}</button>`).join('');
   body.innerHTML=`
@@ -1869,8 +2090,8 @@ function segRenderPlantel(data){
         onchange="segSoloFuera=this.checked;segRenderPlantel(segDataCache)">Solo para mirar con atención</label>
     </div>
     <div class="table-card seg-table plantel-table"><table>
-      <thead><tr><th>Jugador</th><th class="hm">Cat.</th><th class="hm">Última medición</th><th class="num hm">Edad</th>
-        <th class="num hm">Peso (kg)</th><th class="num hm">Talla (cm)</th><th>Pc talla</th><th>Peso para la talla (IMC)</th></tr></thead>
+      <thead><tr>${SEG_COLS.map(([k,t,c])=>{const on=segSort.k===k;
+        return `<th class="${c}${on?(segSort.dir>0?' sort-asc':' sort-desc'):''}" aria-sort="${on?(segSort.dir>0?'ascending':'descending'):'none'}" tabindex="0" role="button" title="Ordenar por ${t.toLowerCase()}" onclick="segOrdenar('${k}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();segOrdenar('${k}')}">${t}</th>`;}).join('')}</tr></thead>
       <tbody>${rows.length?rows.map(({p,u})=>`<tr class="plantel-row${u.fuera?' fuera':''}" tabindex="0" data-key="${segEsc(p.key)}">
           <td><span class="plantel-name">${segEsc(p.name)}</span><span class="plantel-sub">Cat. ${segEsc(p.cat||'—')} · ${segFmt(u.peso)} kg · ${segFmt(u.talla)} cm${p.dob?'':' · sin fecha nac.'}</span></td>
           <td class="hm">${segEsc(p.cat||'—')}</td>
@@ -1880,7 +2101,7 @@ function segRenderPlantel(data){
           <td class="num hm">${segFmt(u.talla)}</td><td>${segPctChip(u.pt)}</td><td>${segEstadoChip(u.est)}</td></tr>`).join('')
         :`<tr><td colspan="8" class="no-rows">No hay jugadores para mirar con atención en esta selección.</td></tr>`}</tbody>
     </table></div>
-    <div class="seg-ref-note">Primero aparecen los jugadores para mirar con atención (talla baja o IMC fuera de lo adecuado). Tocá un jugador para ver su evolución. ${CRIT.texto}</div>`;
+    <div class="seg-ref-note">${segSort.k?`Ordenado por ${SEG_COLS.find(c=>c[0]===segSort.k)[1].toLowerCase()} (${segSort.dir>0?'de menor a mayor':'de mayor a menor'}). <button type="button" class="pas-flimpiar" onclick="segSort={k:null,dir:-1};segRenderPlantel(segDataCache)">Volver al orden inicial</button>`:'Primero aparecen los jugadores para mirar con atención (talla baja o IMC fuera de lo adecuado). Tocá un encabezado para ordenar; tocalo de nuevo para invertir el orden.'} Tocá un jugador para ver su evolución. ${CRIT.texto}</div>`;
   body.querySelectorAll('.plantel-row').forEach(tr=>{
     const go=()=>{const p=data.list.find(x=>x.key===tr.dataset.key); if(!p) return;
       segCurrent=p.key; const i=document.getElementById('segInput'); if(i) i.value=p.name;
