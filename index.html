@@ -500,6 +500,16 @@ tbody td:first-child{font-weight:600;color:var(--c5)}
 .ia-meta{font-size:13px;color:#4D5A51}
 .ia-h{font-family:var(--serif);font-size:19px;font-weight:700;color:var(--ink);margin:26px 0 10px;letter-spacing:-.01em}
 .ia-ul{margin:0 0 0 18px;display:grid;gap:6px}
+.ia-prio,.ia-proy{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:12px;margin-bottom:10px}
+.ia-pcol,.ia-pg{background:var(--card);border:1.5px solid var(--border);border-top:4px solid var(--pc);border-radius:14px;padding:14px 16px}
+.ia-ph{display:flex;justify-content:space-between;align-items:baseline;font:700 16px var(--serif);color:var(--ink)}
+.ia-ph b{font-size:24px;color:var(--pc)}
+.ia-pd{font-size:12.5px;color:#4D5A51;margin:4px 0 10px;line-height:1.45}
+.ia-pl{list-style:none;display:grid;gap:6px;margin:0;padding:0}
+.ia-pl li{font-size:13.5px;padding:7px 10px;background:var(--bg);border-radius:8px;line-height:1.35}
+.ia-pl li b{display:block;color:var(--ink)}
+.ia-pl li span{font-size:12px;color:#4D5A51}
+@media print{.ia-pcol,.ia-pg{break-inside:avoid}}
 @media print{.cat-subtabs,.cat-header{display:none!important}.ia-h{break-after:avoid}.ia .table-card{break-inside:avoid}}
 .pas-qnav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0 0 16px}
 .pas-qbtn{display:flex;align-items:center;gap:10px;min-height:52px;padding:10px 14px;border-radius:12px;border:1.5px solid var(--border);background:#fff;font:600 14.5px var(--sans);color:var(--ink);cursor:pointer;text-align:left}
@@ -1098,7 +1108,7 @@ async function catSubtabsInit(catId,vista){
   const conDatos=(data.list||[]).some(p=>p.cat===catId);
   if(!jug.length&&!conPasaje&&!conDatos) return;
   nav.hidden=false;
-  const subs=[['general','General']]; if(jug.length) subs.push(['pliegues','Pliegues']); if(conPasaje) subs.push(['pasaje',PASAJE.titulo]); if(conDatos) subs.push(['informe','Informe automático']);
+  const subs=[['general','General']]; if(jug.length) subs.push(['pliegues','Pliegues']); if(conPasaje) subs.push(['pasaje',PASAJE.titulo]); if(conDatos) subs.push(['informe','Informe']);
   if(!subs.some(x=>x[0]===vista)) vista='general';
   nav.innerHTML=subs.map(([k,t])=>
     `<button type="button" role="tab" class="cat-subtab" id="sub-${k}" aria-selected="false" onclick="catMostrar('${catId}','${k}')">${t}</button>`).join('');
@@ -1266,10 +1276,11 @@ function infAuto(catId,data){
     return `<span style="width:${v}%;background:${ZONA[e.z].color}${e.k==='Sobrepeso'?';color:#3D2A08':''}" title="${e.k}: ${s.est[e.k]}">${v>=8?Math.round(v)+'%':''}</span>`;}).join('')}</div>`;
   const ultimos=A.jug.map(p=>{const u=segUltimos(p,A.ref), mad=A.mad.find(x=>x.key===p.key), pl=p.pls.length?p.pls[p.pls.length-1].val:null, v=A.vel.find(x=>x.p===p);
     return {p,u,mad,pl,v};}).sort((a,b)=>a.p.name.localeCompare(b.p.name,'es'));
+  const J=infJugadores(A), PR=infPrioridades(J), PY=infProyeccion(A,J);
   const lentos=A.vel.filter(x=>x.v>=0&&x.v<3).map(x=>x.p.name), revisar=A.vel.filter(x=>x.v<0||x.v>12).map(x=>`${x.p.name} (${segFmt(x.v)})`);
 
   box.innerHTML=`
-    <div class="inf-head"><p class="seg-ref-note" style="margin:0">Este informe se arma solo con los datos de la planilla de seguimiento. Cuando se sube una medición nueva, se actualiza.</p>
+    <div class="inf-head"><span></span>
       <button type="button" class="viewer-close inf-print" onclick="window.print()">Imprimir o guardar PDF</button></div>
     <div class="ia">
       <div class="ia-top"><div><div class="pas-kicker">Informe antropométrico</div><h3 class="pas-h">${segEsc(cat.nombre)}</h3>
@@ -1277,6 +1288,16 @@ function infAuto(catId,data){
 
       <h4 class="ia-h">Resumen</h4>
       <div class="inf-conclusion"><ul class="ia-ul">${puntos.map(x=>`<li>${x}</li>`).join('')}</ul></div>
+
+      <h4 class="ia-h">Prioridades nutricionales</h4>
+      <p class="seg-ref-note" style="margin:-4px 0 12px">Ordenadas de mayor a menor prioridad, con el motivo de cada jugador. Sirve para decidir a quién atender primero.</p>
+      <div class="ia-prio">${[['alta','Prioridad alta','Atender primero: consulta individual con el jugador y su familia, y control cada 6 a 8 semanas.','#B83A28'],
+        ['media','Prioridad media','Seguir de cerca: revisar en la próxima medición y reforzar hábitos (desayuno, colaciones, hidratación).','#C98A12'],
+        ['baja','Prioridad baja','Sin hallazgos que pidan intervención: educación alimentaria grupal y control en la próxima medición.','#2D6A48']].map(([k,t,d,c])=>`
+        <div class="ia-pcol" style="--pc:${c}"><div class="ia-ph"><span>${t}</span><b>${PR[k].length}</b></div><p class="ia-pd">${d}</p>
+          ${PR[k].length?`<ul class="ia-pl">${PR[k].map(x=>`<li><b>${segEsc(x.j.p.name)}</b>${x.motivos.length?`<span>${x.motivos.map(segEsc).join(' · ')}</span>`:''}</li>`).join('')}</ul>`:'<p class="muted">Ningún jugador.</p>'}</div>`).join('')}</div>
+      ${PR.sinDatos.length?`<p class="seg-ref-note">Sin datos suficientes para clasificar (falta fecha de nacimiento, peso o talla): ${PR.sinDatos.map(j=>segEsc(j.p.name)).join(', ')}.</p>`:''}
+      ${PR.derivar.length?`<div class="box-alerta"><b>Para consultar con pediatría:</b> ${PR.derivar.map(j=>segEsc(j.p.name)).join(', ')} (talla baja, por debajo de P3). Lo más frecuente es que sea familiar o de maduración tardía, pero conviene que lo evalúe el pediatra.</div>`:''}
 
       <h4 class="ia-h">Promedios del plantel en cada medición</h4>
       <div class="table-card seg-table"><table><thead><tr><th></th>${S.map(th).join('')}</tr></thead><tbody>
@@ -1304,6 +1325,12 @@ function infAuto(catId,data){
         <div class="stat-card"><div class="stat-card-label">Edad promedio del pico</div><div class="stat-card-value">${segFmt(pasMean(A.mad.map(x=>x.valor)))}<span class="stat-unit"> años</span></div><div class="stat-card-sub">rango ${segFmt(Math.min(...A.mad.map(x=>x.valor)))} a ${segFmt(Math.max(...A.mad.map(x=>x.valor)))}</div></div></div>
       <p class="seg-ref-note">Ecuación de Mirwald con la talla sentado de ${autoCorto(A.sesTS.label)}. Margen ±0,5–1 año${A.mad.some(x=>x.edad<10)?'; antes de los 10 años es menos precisa y se lee como orientación':''}. Entre chicos de la misma edad puede haber varios años de diferencia biológica.</p>`:''}
 
+      <h4 class="ia-h">Proyección física (proyecto de talento)</h4>
+      <p class="seg-ref-note" style="margin:-4px 0 12px">Cruza tamaño para la edad, maduración comparada con sus compañeros, composición corporal y velocidad de crecimiento. ${PY.conMad?'':'Esta categoría no tiene talla sentado cargada, así que no se puede estimar la maduración: la proyección usa solo tamaño, composición y crecimiento, y es menos confiable.'}</p>
+      <div class="ia-proy">${PY.grupos.map(g=>`<div class="ia-pg" style="--pc:${g.c}"><div class="ia-ph"><span>${g.t}</span><b>${g.js.length}</b></div><p class="ia-pd">${g.d}</p>
+        ${g.js.length?`<ul class="ia-pl">${g.js.map(x=>`<li><b>${segEsc(x.j.p.name)}</b><span>${x.por.map(segEsc).join(' · ')}</span></li>`).join('')}</ul>`:'<p class="muted">Ningún jugador.</p>'}</div>`).join('')}</div>
+      <div class="pas-lema" style="margin:14px 0 4px">Más desarrollado hoy no es lo mismo que mejor jugador.<span>Esta proyección mira solo lo físico. No mide técnica, lectura de juego ni actitud: sirve para no descartar a los que maduran tarde y no sobrevalorar a los que maduran antes.</span></div>
+
       <h4 class="ia-h">Jugadores (última medición de cada uno)</h4>
       <div class="table-card seg-table"><table><thead><tr><th>Jugador</th><th class="num">Edad</th><th class="num">Talla (cm)</th><th>Pc talla</th><th class="num">Peso (kg)</th><th class="num">IMC</th><th>Peso para la talla</th>${A.vel.length?'<th class="num">Crece (cm/año)</th>':''}${ultimos.some(x=>x.pl!=null)?'<th class="num">Σ6 (mm)</th>':''}${A.mad.length?'<th>Momento</th>':''}</tr></thead><tbody>
         ${ultimos.map(({p,u,mad,pl,v})=>`<tr><td>${segEsc(p.name)}</td><td class="num">${u.edad!=null?segFmt(u.edad):'—'}</td><td class="num">${segFmt(u.talla)}</td><td>${segPctChip(u.pt)}</td>
@@ -1314,6 +1341,83 @@ function infAuto(catId,data){
       <h4 class="ia-h">Criterios</h4>
       <p class="seg-ref-note">${CRIT.texto} Velocidad de crecimiento: solo con ${VEL_MIN_MESES} meses o más entre la primera y la última medición. Tamizaje, no diagnóstico. Más desarrollado hoy no es lo mismo que mejor jugador.</p>
     </div>`;
+}
+
+// ── Datos de cada jugador para el informe ──
+function infJugadores(A){
+  return A.jug.map(p=>{
+    const u=segUltimos(p,A.ref);
+    const ests=A.ses.map(s=>s.estDe[p.key]).filter(Boolean);
+    const pl=p.pls.length?p.pls[p.pls.length-1].val:null;
+    const pls=p.pls.map(r=>r.val);
+    return {p,u,est:u.est,zi:u.zi,pt:u.pt,est0:ests.length>1?ests[0]:null,pl,dPl:pls.length>1?pls[pls.length-1]-pls[0]:null,
+      zona:plZona(pl,A.crit),vel:(A.vel.find(x=>x.p===p)||{}).v??null,mad:A.mad.find(x=>x.key===p.key)||null};
+  });
+}
+// ── Prioridades nutricionales: alta / media / baja ──
+function infPrioridades(J){
+  const out={alta:[],media:[],baja:[],sinDatos:[],derivar:[]};
+  const dist=e=>Math.abs(NIVEL[e]-1);
+  // el crecimiento lento se marca solo si el plantel crece normal (si todo el grupo da bajo, es tema de medición)
+  const medV=pasMedian(J.filter(j=>j.vel!=null).map(j=>j.vel)), lentoOk=medV!=null&&medV>=4;
+  J.forEach(j=>{
+    if(!j.est){ out.sinDatos.push(j); return; }
+    const alta=[], media=[];
+    if(j.est==='Obesidad') alta.push('Obesidad por IMC');
+    if(j.est==='Bajo peso') alta.push('Bajo peso por IMC');
+    if(j.zona==='Exceso') alta.push(`Pliegues en exceso (Σ6 ${segFmt(j.pl,0)} mm)`);
+    if(j.est0&&dist(j.est)>dist(j.est0)&&j.est!=='Adecuado') alta.push(`Empeoró: ${j.est0.toLowerCase()} → ${j.est.toLowerCase()}`);
+    if(j.pt!=null&&j.pt<CRIT.tallaBaja){ alta.push('Talla baja (< P3)'); out.derivar.push(j); }
+    if(j.est==='Sobrepeso') media.push(j.est0&&dist(j.est0)>dist(j.est)?'Sobrepeso (viene mejorando)':'Sobrepeso por IMC');
+    if(j.zona==='Aceptable') media.push(`Pliegues en zona aceptable (Σ6 ${segFmt(j.pl,0)} mm)`);
+    if(j.dPl!=null&&j.dPl>=PL_UMBRAL&&j.zona!=='Exceso') media.push(`Subió ${segFmt(j.dPl,0)} mm de pliegues`);
+    if(j.est==='Adecuado'&&j.zi!=null&&j.zi>=0.9) media.push('IMC adecuado pero cerca del sobrepeso');
+    if(j.est==='Adecuado'&&j.zi!=null&&j.zi<-1.5) media.push('IMC adecuado pero cerca del bajo peso');
+    if(lentoOk&&j.vel!=null&&j.vel>=0&&j.vel<3) media.push(`Crecimiento lento (${segFmt(j.vel)} cm/año)`);
+    if(alta.length) out.alta.push({j,motivos:alta.concat(media),peso:alta.length*10+(j.est==='Obesidad'?(j.zi||0):0)});
+    else if(media.length) out.media.push({j,motivos:media,peso:media.length+(j.zi||0)/10});
+    else out.baja.push({j,motivos:[j.est0&&dist(j.est0)>dist(j.est)?`Mejoró: ${j.est0.toLowerCase()} → adecuado`:'Peso adecuado para su talla'].concat(j.zona==='Óptimo'?['pliegues óptimos']:[])});
+  });
+  out.alta.sort((a,b)=>b.peso-a.peso); out.media.sort((a,b)=>b.peso-a.peso);
+  out.baja.sort((a,b)=>a.j.p.name.localeCompare(b.j.p.name,'es'));
+  return out;
+}
+// ── Proyección física ──
+function infProyeccion(A,J){
+  const conMad=A.mad.length>0, medMo=conMad?pasMedian(A.mad.map(x=>x.mo)):null;
+  const vels=J.filter(j=>j.vel!=null).map(j=>j.vel), medV=pasMedian(vels);
+  const compOk=j=>j.est==='Adecuado'&&j.zona!=='Exceso'&&j.zona!=='Aceptable';
+  const por=j=>{
+    const r=[`Talla P${Math.round(j.pt)}`];
+    if(j.mad){ const rel=j.mad.mo-medMo; r.push(`pico a los ${segFmt(j.mad.valor)} años (${Math.abs(rel)<0.25?'como el promedio del plantel':rel<0?'madura más tarde que el promedio':'madura antes que el promedio'})`); }
+    r.push(j.est==='Adecuado'?'IMC adecuado':j.est.toLowerCase()+' por IMC');
+    if(j.pl!=null) r.push(`Σ6 ${segFmt(j.pl,0)} mm`);
+    if(j.vel!=null) r.push(`crece ${segFmt(j.vel)} cm/año`);
+    return r;
+  };
+  const G={
+    proy:{t:'Proyecto físico',c:'#2D6A48',d:'Grandes para su edad sin depender de haber madurado antes que el resto, y con buena composición corporal. Si además rinden técnicamente, son los perfiles físicos más sólidos.',js:[]},
+    pulir:{t:'Buena base física, mejorar composición',c:'#C98A12',d:'Tienen tamaño y margen de maduración, pero el exceso de peso o de grasa les quita rendimiento. Mejorando la composición pueden pasar al grupo anterior.',js:[]},
+    tarde:{t:'Maduran tarde: a proteger',c:'#3E6E8E',d:'Hoy son más chicos que sus compañeros porque maduran más tarde. Es lo que más se corrige solo con el tiempo: evaluarlos por técnica y no descartarlos por tamaño.',js:[]},
+    temprano:{t:'Ventaja por maduración temprana',c:'#B83A28',d:'Grandes porque maduraron antes. Hoy ganan duelos físicos, pero la ventaja se achica cuando los demás crecen: necesitan desarrollar recursos técnicos.',js:[]}
+  };
+  J.forEach(j=>{
+    if(j.pt==null||!j.est) return;
+    if(conMad){
+      if(!j.mad) return;
+      const rel=j.mad.mo-medMo;
+      if(rel>=0.5&&j.pt>=50) G.temprano.js.push(j);
+      else if(j.pt>=50&&rel<0.25) (compOk(j)?G.proy:G.pulir).js.push(j);
+      else if(j.pt<50&&rel<=-0.5) G.tarde.js.push(j);
+    } else {
+      const crece=j.vel==null||medV==null||j.vel>=medV;
+      if(j.pt>=75&&crece) (compOk(j)?G.proy:G.pulir).js.push(j);
+    }
+  });
+  const grupos=(conMad?[G.proy,G.pulir,G.tarde,G.temprano]:[G.proy,G.pulir]).map(g=>({...g,js:g.js.sort((a,b)=>b.pt-a.pt).map(j=>({j,por:por(j)}))}));
+  if(!conMad){ grupos[0].d='Talla alta para su edad (P75 o más), crecimiento igual o mayor al del plantel y buena composición corporal. Sin maduración no se puede saber si el tamaño es propio o por haber madurado antes.';
+    grupos[1].d='Talla alta para su edad y buen crecimiento, pero con exceso de peso o de grasa que conviene corregir.'; }
+  return {conMad,grupos};
 }
 
 function closeViewer(){
