@@ -7,7 +7,7 @@
 <link rel="icon" href="logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
@@ -15,13 +15,13 @@
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 :root{
-  --c1:#CAD2C5;--c2:#84A98C;--c3:#52796F;--c4:#354F52;--c5:#2F3E46;
-  --bg:#F7F8F6;--card:#FFFFFF;--border:#E2E7E2;
-  --text:#2A3530;--text-2:#6B7B72;--text-3:#9FACA3;
-  --err-bg:#FBEAE9;--err-text:#9A3B34;--err-border:#E8C4C0;
+  --c1:#DCE6D8;--c2:#8FB79A;--c3:#3F7D58;--c4:#2D6A48;--c5:#15211B;
+  --bg:#F7F2E8;--card:#FFFFFF;--border:#E5DCC9;
+  --text:#1E2A23;--text-2:#4D5A51;--text-3:#69746B;
+  --err-bg:#F8E4DF;--err-text:#8E2C1E;--err-border:#EBC6BC;
   --r:8px;
-  --serif:'Fraunces',Georgia,serif;
-  --sans:'Inter',system-ui,-apple-system,sans-serif;
+  --serif:'Bricolage Grotesque','Figtree',sans-serif;
+  --sans:'Figtree',system-ui,-apple-system,sans-serif;
 }
 body{font-family:var(--sans);background:var(--bg);color:var(--text);min-height:100vh;
   display:flex;flex-direction:column;font-size:14px;line-height:1.55;-webkit-font-smoothing:antialiased}
@@ -40,7 +40,7 @@ body{font-family:var(--sans);background:var(--bg);color:var(--text);min-height:1
 .login-input{width:100%;padding:12px 44px 12px 14px;background:var(--bg);
   border:1.5px solid var(--border);border-radius:7px;color:var(--c5);
   font-family:var(--sans);font-size:15px;outline:none;transition:border-color .15s,box-shadow .15s}
-.login-input:focus{border-color:var(--c3);box-shadow:0 0 0 3px rgba(82,121,111,.13)}
+.login-input:focus{border-color:var(--c3);box-shadow:0 0 0 3px rgba(45,106,72,.13)}
 .login-input::placeholder{color:var(--text-3)}
 .toggle-pass{position:absolute;right:12px;top:50%;transform:translateY(-50%);background:none;
   border:none;color:var(--text-3);cursor:pointer;padding:4px;line-height:0}
@@ -98,7 +98,7 @@ body{font-family:var(--sans);background:var(--bg);color:var(--text);min-height:1
 .cat-card:hover{border-color:var(--c2);transform:translateY(-2px)}
 .cat-card-title{font-family:var(--serif);font-size:17px;font-weight:600;color:var(--c5)}
 .cat-card-meta{font-size:12px;color:var(--text-3);margin-top:6px;line-height:1.6}
-.logro-skel .logro-valor,.logro-skel .logro-label{background:#EEF1EE;border-radius:4px;color:transparent}
+.logro-skel .logro-valor,.logro-skel .logro-label{background:#EFE8DA;border-radius:4px;color:transparent}
 .logro-skel .logro-valor{width:60%;margin:0 auto 8px}.logro-skel .logro-label{width:80%;margin:0 auto}
 .home-note{font-size:12px;color:var(--text-3);margin:-34px 0 40px}
 .section-label{font-size:11px;font-weight:700;color:var(--text-3);text-transform:uppercase;
@@ -132,11 +132,11 @@ body{font-family:var(--sans);background:var(--bg);color:var(--text);min-height:1
 .doc-row{margin-bottom:24px}
 .doc-chip{display:inline-flex;align-items:center;gap:8px;border-radius:8px;padding:9px 14px}
 .doc-tag{font-size:10px;font-weight:700;letter-spacing:.5px;padding:2px 6px;border-radius:4px}
-.doc-tag.pdf{background:#F3EFE6;color:#7A5C2E}
-.doc-tag.xls{background:#EAF1EC;color:var(--c4)}
+.doc-tag.pdf{background:#F5ECDA;color:#7A5410}
+.doc-tag.xls{background:#E2EEE3;color:var(--c4)}
 .chip.active .doc-tag{background:rgba(255,255,255,.18);color:#fff}
 .doc-link{border-style:dashed;color:var(--c4)}
-.viewer-wrap{margin-bottom:32px;padding:18px;background:#EEF1EE;border-radius:var(--r)}
+.viewer-wrap{margin-bottom:32px;padding:18px;background:#EFE8DA;border-radius:var(--r)}
 .viewer-bar{display:flex;justify-content:flex-end;margin-bottom:8px}
 .viewer-close{padding:6px 12px;font-size:12px;font-weight:500;background:var(--card);border:1px solid var(--border);
   border-radius:6px;color:var(--text-2);cursor:pointer;font-family:var(--sans)}
@@ -148,8 +148,8 @@ body{font-family:var(--sans);background:var(--bg);color:var(--text);min-height:1
 .viewer-sub{font-size:12.5px;color:var(--text-3);margin-top:3px}
 .badge{display:inline-flex;align-items:center;gap:5px;padding:5px 13px;border-radius:20px;
   font-size:11.5px;font-weight:700;letter-spacing:.3px;flex-shrink:0;text-transform:uppercase}
-.badge-xl{background:#EAF1EC;color:var(--c4)}
-.badge-pdf{background:#F3EFE6;color:#7A5C2E}
+.badge-xl{background:#E2EEE3;color:var(--c4)}
+.badge-pdf{background:#F5ECDA;color:#7A5410}
 
 .tabs-bar{display:flex;gap:2px;border-bottom:1.5px solid var(--border);margin-bottom:18px}
 .sheet-tab{padding:8px 16px;font-family:var(--sans);font-size:12.5px;font-weight:500;color:var(--text-2);
@@ -176,8 +176,8 @@ thead th.sort-asc::after{content:" ↑";color:var(--c2)}
 thead th.sort-desc::after{content:" ↓";color:var(--c2)}
 tbody tr{border-bottom:1px solid var(--border)}
 tbody tr:last-child{border-bottom:none}
-tbody tr:nth-child(even){background:#FAFBFA}
-tbody tr:hover{background:#F0F4F1}
+tbody tr:nth-child(even){background:#FBF8F1}
+tbody tr:hover{background:#EEF3EA}
 tbody td{padding:10px 16px;white-space:nowrap}
 tbody td:first-child{font-weight:600;color:var(--c5)}
 .no-rows{text-align:center;padding:48px 20px;color:var(--text-3)}
@@ -195,7 +195,7 @@ tbody td:first-child{font-weight:600;color:var(--c5)}
 .pdf-page-info{color:rgba(255,255,255,.8);font-size:12.5px;font-weight:500;min-width:64px;text-align:center}
 .pdf-link{color:rgba(255,255,255,.55);font-size:12px;text-decoration:none;font-weight:500}
 .pdf-link:hover{color:#fff}
-.pdf-canvas-area{background:#E8EAE6;padding:24px;display:flex;flex-direction:column;
+.pdf-canvas-area{background:#E9E2D3;padding:24px;display:flex;flex-direction:column;
   align-items:center;gap:16px;max-height:calc(100vh - 280px);overflow-y:auto}
 .pdf-canvas-area canvas{box-shadow:0 4px 20px rgba(0,0,0,.15);max-width:100%;height:auto}
 
@@ -205,8 +205,8 @@ tbody td:first-child{font-weight:600;color:var(--c5)}
 .stat-card{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:18px 20px}
 .stat-card-label{font-size:12px;color:var(--text-3);margin-bottom:9px;line-height:1.3}
 .stat-card-value{font-family:var(--serif);font-size:23px;font-weight:700;color:var(--c5);letter-spacing:-.3px}
-.stat-card-value.good{color:#167F5C}
-.stat-card-value.warn{color:#AF5234}
+.stat-card-value.good{color:#2D6A48}
+.stat-card-value.warn{color:#B83A28}
 .stat-card-sub{font-size:11.5px;color:var(--text-3);margin-top:4px}
 .chart-card-full{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:22px;margin-bottom:24px}
 .chart-card-title{font-family:var(--serif);font-size:15px;font-weight:600;color:var(--c5);margin-bottom:3px}
@@ -251,18 +251,18 @@ tbody td:first-child{font-weight:600;color:var(--c5)}
 .seg-search-input{width:100%;padding:13px 16px 13px 42px;border:1.5px solid var(--border);border-radius:9px;
   font-family:var(--sans);font-size:15px;color:var(--text);background:var(--card);outline:none;
   transition:border-color .15s,box-shadow .15s}
-.seg-search-input:focus{border-color:var(--c3);box-shadow:0 0 0 3px rgba(82,121,111,.13)}
+.seg-search-input:focus{border-color:var(--c3);box-shadow:0 0 0 3px rgba(45,106,72,.13)}
 .seg-search-input::placeholder{color:var(--text-3)}
 .seg-search-icon{position:absolute;left:15px;top:50%;transform:translateY(-50%);color:var(--text-3);pointer-events:none}
 .seg-results{position:absolute;left:0;right:0;top:calc(100% + 6px);background:var(--card);
-  border:1px solid var(--border);border-radius:9px;box-shadow:0 12px 32px rgba(47,62,70,.12);
+  border:1px solid var(--border);border-radius:9px;box-shadow:0 12px 32px rgba(21,33,27,.12);
   z-index:50;overflow:hidden;display:none}
 .seg-results.open{display:block}
 .seg-result{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;
   padding:11px 16px;background:none;border:none;border-bottom:1px solid var(--border);
   font-family:var(--sans);font-size:14px;color:var(--text);cursor:pointer;text-align:left}
 .seg-result:last-child{border-bottom:none}
-.seg-result:hover,.seg-result.hl{background:#F0F4F1}
+.seg-result:hover,.seg-result.hl{background:#EEF3EA}
 .seg-result mark{background:none;color:var(--c4);font-weight:700}
 .seg-result-cat{font-size:11.5px;color:var(--text-3);white-space:nowrap}
 .seg-noresult{padding:14px 16px;font-size:13px;color:var(--text-3)}
@@ -291,27 +291,27 @@ tbody td:first-child{font-weight:600;color:var(--c5)}
   font-weight:500;color:var(--c3);cursor:pointer}
 .seg-back:hover{color:var(--c5);text-decoration:underline}
 .plantel-head{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:14px}
-.seg-filters{display:flex;gap:4px;flex-wrap:wrap;background:#EEF1EE;padding:3px;border-radius:9px}
+.seg-filters{display:flex;gap:4px;flex-wrap:wrap;background:#EFE8DA;padding:3px;border-radius:9px}
 .seg-filter{padding:7px 14px;border:none;background:none;border-radius:7px;font-family:var(--sans);font-size:12.5px;
   font-weight:600;color:var(--text-2);cursor:pointer}
 .seg-filter:hover{color:var(--c5)}
-.seg-filter.active{background:var(--card);color:var(--c5);box-shadow:0 1px 3px rgba(47,62,70,.12)}
+.seg-filter.active{background:var(--card);color:var(--c5);box-shadow:0 1px 3px rgba(21,33,27,.12)}
 .plantel-summary{display:flex;align-items:center;gap:18px;flex-wrap:wrap;font-size:13px;color:var(--text-2);margin-bottom:12px}
 .plantel-summary b{color:var(--c5);font-weight:700}
-.plantel-summary .is-fuera b{color:#7E3520}
+.plantel-summary .is-fuera b{color:#8E2C1E}
 .seg-toggle{margin-left:auto;display:inline-flex;align-items:center;gap:7px;cursor:pointer;font-size:12.5px}
 .seg-toggle input{accent-color:var(--c4);width:15px;height:15px}
 .plantel-row{cursor:pointer}
-.plantel-row:hover td,.plantel-row:focus td{background:#F0F4F1}
+.plantel-row:hover td,.plantel-row:focus td{background:#EEF3EA}
 .plantel-row:focus{outline:none}
-.plantel-row.fuera td:first-child{box-shadow:inset 3px 0 0 #AF5234}
+.plantel-row.fuera td:first-child{box-shadow:inset 3px 0 0 #B83A28}
 .plantel-name{font-weight:600;color:var(--c5)}
 .plantel-sub{display:none;font-size:11.5px;color:var(--text-3);margin-top:2px;white-space:normal}
 @media(max-width:600px){.plantel-table .hm{display:none}.plantel-sub{display:block}.plantel-table td,.plantel-table th{padding:10px 12px}}
 .muted{color:var(--text-3);font-size:12px}
 
 .header-actions{display:flex;gap:8px}
-.guia-overlay{position:fixed;inset:0;z-index:6000;background:rgba(47,62,70,.55);display:flex;align-items:center;
+.guia-overlay{position:fixed;inset:0;z-index:6000;background:rgba(21,33,27,.55);display:flex;align-items:center;
   justify-content:center;padding:20px;animation:guiaIn .18s ease-out}
 .guia-card{width:100%;max-width:440px;background:#fff;border-radius:14px;padding:30px 30px 24px;
   box-shadow:0 24px 70px rgba(0,0,0,.28)}
@@ -341,7 +341,7 @@ tbody td:first-child{font-weight:600;color:var(--c5)}
 .inf-conclusion{background:var(--card);border:1px solid var(--border);border-left:3px solid var(--c3);border-radius:var(--r);
   padding:16px 20px;font-size:14px;line-height:1.7;color:var(--text);margin-bottom:24px}
 .inf-conclusion b{color:var(--c5)}
-.inf-total td{font-weight:600;color:var(--c5);background:#F7F8F6}
+.inf-total td{font-weight:600;color:var(--c5);background:#F7F2E8}
 .inf-cambios{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
 .inf-list{list-style:none;display:grid;gap:8px}
 .inf-list li{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
@@ -350,30 +350,30 @@ tbody td:first-child{font-weight:600;color:var(--c5)}
 .inf-name:hover{text-decoration:underline}
 .inf-trans{display:inline-flex;align-items:center;gap:6px}
 .inf-empty{font-size:13px;color:var(--text-3);font-style:italic}
-.inf-matrix td.diag{background:#F0F4F1;font-weight:700}
+.inf-matrix td.diag{background:#EEF3EA;font-weight:700}
 .inf-matrix th:first-child{text-transform:none;letter-spacing:0}
 [hidden]{display:none!important}
-.cat-subtabs{display:inline-flex;gap:4px;background:#EEF1EE;padding:3px;border-radius:9px;margin:-10px 0 24px}
+.cat-subtabs{display:inline-flex;gap:4px;background:#EFE8DA;padding:3px;border-radius:9px;margin:-10px 0 24px}
 .cat-subtab{padding:8px 18px;border:none;background:none;border-radius:7px;font-family:var(--sans);font-size:13px;font-weight:600;color:var(--text-2);cursor:pointer}
 .cat-subtab:hover{color:var(--c5)}
-.cat-subtab.active{background:var(--card);color:var(--c5);box-shadow:0 1px 3px rgba(47,62,70,.12)}
+.cat-subtab.active{background:var(--card);color:var(--c5);box-shadow:0 1px 3px rgba(21,33,27,.12)}
 .cat-subtab:focus-visible{outline:2px solid var(--c3);outline-offset:2px}
 .stat-unit{font-family:var(--sans);font-size:13px;font-weight:500;color:var(--text-3);letter-spacing:0}
 .pl-plot{display:grid;gap:2px}
 .pl-row{display:grid;grid-template-columns:170px 1fr 92px;align-items:center;gap:12px;min-height:26px}
 .pl-name{font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .pl-track{position:relative;height:22px;border-radius:4px}
-.pl-line{position:absolute;top:50%;height:2px;margin-top:-1px;background:#B9C4BD}
-.pl-dot{position:absolute;top:50%;width:11px;height:11px;margin:-5.5px 0 0 -5.5px;border-radius:50%;border:1.5px solid #fff;box-shadow:0 0 0 .5px rgba(47,62,70,.25)}
+.pl-line{position:absolute;top:50%;height:2px;margin-top:-1px;background:#C9C0AE}
+.pl-dot{position:absolute;top:50%;width:11px;height:11px;margin:-5.5px 0 0 -5.5px;border-radius:50%;border:1.5px solid #fff;box-shadow:0 0 0 .5px rgba(21,33,27,.25)}
 .pl-val{font-size:12.5px;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .pl-val b{color:var(--c5)}
-.pl-down{color:#11573F;font-weight:600}
-.pl-up{color:#7E3520;font-weight:600}
+.pl-down{color:#1F5236;font-weight:600}
+.pl-up{color:#8E2C1E;font-weight:600}
 .pl-axis{min-height:20px;border-bottom:1px solid var(--border);margin-bottom:4px}
 .pl-axis .pl-val{font-size:11px}
 .pl-ticks{position:relative;height:18px}
 .pl-ticks span{position:absolute;transform:translateX(-50%);font-size:11px;color:var(--text-3);font-variant-numeric:tabular-nums}
-.pl-swatch{width:14px;height:10px;border-radius:2px;display:inline-block;border:1px solid rgba(47,62,70,.12)}
+.pl-swatch{width:14px;height:10px;border-radius:2px;display:inline-block;border:1px solid rgba(21,33,27,.12)}
 @media(max-width:600px){.pl-row{grid-template-columns:100px 1fr 66px;gap:8px;padding:2px 0}.pl-name{font-size:12px;white-space:normal;line-height:1.25}
   .pl-val{font-size:11.5px;white-space:normal;line-height:1.3}.pl-val span{display:block}.pl-odd{display:none}.pl-axis .pl-val{font-size:10px}}
 .inf-cat-title{font-family:var(--serif);font-size:18px;font-weight:600;color:var(--c5);margin:4px 0 14px}
@@ -396,7 +396,7 @@ tbody td:first-child{font-weight:600;color:var(--c5)}
 .pas-lema span{display:block;font-family:var(--sans);font-size:12.5px;font-weight:400;color:var(--c1);margin-top:3px;letter-spacing:0}
 .pas-kpis{grid-template-columns:repeat(auto-fit,minmax(180px,1fr))}
 .pas-kpis .stat-card-value{font-size:21px}
-.pas-filtros{position:sticky;top:0;z-index:20;background:rgba(247,248,246,.96);backdrop-filter:blur(4px);border:1px solid var(--border);border-radius:var(--r);
+.pas-filtros{position:sticky;top:0;z-index:20;background:rgba(247,242,232,.96);backdrop-filter:blur(4px);border:1px solid var(--border);border-radius:var(--r);
   padding:10px 14px;display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;margin-bottom:26px}
 .pas-fgrp{display:flex;flex-wrap:wrap;gap:5px;align-items:center}
 .pas-flab{font-size:11px;font-weight:700;color:var(--text-3);text-transform:uppercase;letter-spacing:.6px;margin-right:2px}
@@ -411,7 +411,7 @@ tbody td:first-child{font-weight:600;color:var(--c5)}
 .pas-sec-n{position:absolute;left:0;top:0;width:32px;height:32px;border-radius:50%;background:var(--c1);color:var(--c5);font:700 14px var(--serif);display:flex;align-items:center;justify-content:center}
 .pas-sec-t{font-family:var(--serif);font-size:20px;font-weight:600;color:var(--c5);margin:3px 0 10px;letter-spacing:-.2px}
 .pas-que{font-size:13.5px;color:var(--text-2);margin-bottom:12px;max-width:820px;line-height:1.55}
-.pas-hacer{font-size:13.5px;background:#EEF3F0;border-radius:var(--r);padding:12px 16px;margin-top:4px;line-height:1.55;color:var(--text)}
+.pas-hacer{font-size:13.5px;background:#E9F0E6;border-radius:var(--r);padding:12px 16px;margin-top:4px;line-height:1.55;color:var(--text)}
 .pas-que b,.pas-hacer b{color:var(--c5)}
 .pas-map-wrap{height:500px}
 .pas-two{display:grid;grid-template-columns:1fr 1fr;gap:18px}
@@ -440,16 +440,16 @@ tbody td:first-child{font-weight:600;color:var(--c5)}
 .pas-dest-h{font-weight:600;font-size:13px;color:var(--c5);margin-bottom:4px}
 .pas-dest-d{font-size:12px;color:var(--text-2);margin-bottom:8px;line-height:1.45}
 .pas-badge{display:inline-flex;align-items:center;gap:3px;font-size:11px;font-weight:600;padding:2px 8px;border-radius:10px;white-space:nowrap}
-.pas-b-estrella{background:#E1ECF5;color:#245A85}.pas-b-robusto{background:#E3F0EA;color:#11573F}.pas-b-proteger{background:#F7ECD9;color:#7A5414}
+.pas-b-estrella{background:#E2EBF1;color:#2B5470}.pas-b-robusto{background:#E2EEE3;color:#1F5236}.pas-b-proteger{background:#F7EBCF;color:#7A5410}
 .pas-kanban{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-bottom:12px}
-.pas-kcol{background:#EEF1EE;border-radius:var(--r);padding:8px;display:flex;flex-direction:column;gap:6px;min-width:0}
+.pas-kcol{background:#EFE8DA;border-radius:var(--r);padding:8px;display:flex;flex-direction:column;gap:6px;min-width:0}
 .pas-kh{font-size:12.5px;font-weight:700;color:var(--c5);border-top:3px solid;padding:6px 4px 4px;display:flex;justify-content:space-between}
 .pas-kh span{color:var(--text-3);font-weight:500}
 .pas-kcard{background:#fff;border:1px solid var(--border);border-radius:6px;padding:6px 8px;text-align:left;cursor:pointer;font:12px var(--sans);color:var(--text)}
 .pas-kcard b{display:block;font-weight:600;color:var(--c5)}
 .pas-kcard small{color:var(--text-3);font-size:11px}
 .pas-kcard:hover{border-color:var(--c3)}
-.box-alerta{background:#FBF4EA;border-left:3px solid #CA933E;border-radius:0 var(--r) var(--r) 0;padding:12px 16px;font-size:13px;line-height:1.55;margin-top:6px}
+.box-alerta{background:#FBF4EA;border-left:3px solid #C98A12;border-radius:0 var(--r) var(--r) 0;padding:12px 16px;font-size:13px;line-height:1.55;margin-top:6px}
 .box-alerta ul{margin:6px 0 6px 18px}
 .box-pasos{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:14px 18px;font-size:13px;line-height:1.55;margin-top:14px}
 .box-pasos ol{margin:6px 0 0 18px;display:grid;gap:4px}
@@ -462,14 +462,14 @@ tbody td:first-child{font-weight:600;color:var(--c5)}
 .pas-met{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:12px 18px;margin-bottom:30px}
 .pas-met summary{cursor:pointer;font-weight:600;color:var(--c5);font-size:13.5px}
 .pas-met ul{margin:10px 0 0 18px;font-size:12.5px;color:var(--text-2);line-height:1.55;display:grid;gap:5px}
-.pas-ov{position:fixed;inset:0;z-index:5000;background:rgba(47,62,70,.55);display:flex;justify-content:flex-end}
+.pas-ov{position:fixed;inset:0;z-index:5000;background:rgba(21,33,27,.55);display:flex;justify-content:flex-end}
 .pas-modal{width:min(560px,100%);height:100%;overflow-y:auto;background:#fff;padding:26px 26px 30px;position:relative;box-shadow:-10px 0 30px rgba(0,0,0,.15)}
-.pas-x{position:absolute;top:14px;right:14px;border:none;background:#EEF1EE;border-radius:50%;width:32px;height:32px;cursor:pointer;font-size:14px;color:var(--c5)}
+.pas-x{position:absolute;top:14px;right:14px;border:none;background:#EFE8DA;border-radius:50%;width:32px;height:32px;cursor:pointer;font-size:14px;color:var(--c5)}
 .pas-fh h3{font-family:var(--serif);font-size:23px;color:var(--c5);margin-right:40px}
 .pas-fsub{font-size:12.5px;color:var(--text-3);margin-top:2px}
 .pas-fchips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
 .pas-qchip{font-size:11.5px;font-weight:600;padding:2px 9px;border-radius:12px;border:1px solid var(--qc);color:var(--qc)}
-.pas-lect{margin:14px 0;font-size:14px;color:var(--c5);background:#EEF3F0;border-radius:var(--r);padding:10px 14px;line-height:1.5}
+.pas-lect{margin:14px 0;font-size:14px;color:var(--c5);background:#E9F0E6;border-radius:var(--r);padding:10px 14px;line-height:1.5}
 .pas-minis{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .pas-mini{border:1px solid var(--border);border-radius:6px;padding:8px 10px}
 .pas-mini .l{font-size:11px;color:var(--text-3)}
@@ -493,6 +493,30 @@ tbody td:first-child{font-weight:600;color:var(--c5)}
   .pas-kpis{grid-template-columns:repeat(2,1fr);gap:10px}.pas-kpis .stat-card{padding:12px 14px}.pas-kpis .stat-card-value{font-size:18px}.pas-two table{font-size:11.5px}.pas-two th,.pas-two td{padding:5px 4px}
   .pas-map-wrap{height:400px}.pas-fcount{margin-left:0;width:100%}.pas-minis,.pas-sparks{grid-template-columns:repeat(2,1fr)}.pas-h{font-size:21px}}
 @media print{.pas-filtros,.pas-ov{display:none!important}}
+.pas-qnav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0 0 16px}
+.pas-qbtn{display:flex;align-items:center;gap:10px;min-height:52px;padding:10px 14px;border-radius:12px;border:1.5px solid var(--border);background:#fff;font:600 14.5px var(--sans);color:var(--ink);cursor:pointer;text-align:left}
+.pas-qbtn span{flex:none;width:28px;height:28px;border-radius:50%;background:var(--c1);color:var(--c5);font:700 13px var(--serif);display:flex;align-items:center;justify-content:center}
+.pas-qbtn:hover{border-color:var(--green)}
+.pas-q{margin:8px 0 44px;scroll-margin-top:calc(var(--hh) + 80px)}
+.pas-q-h{display:flex;align-items:center;gap:12px;margin-bottom:14px;padding-bottom:10px;border-bottom:2px solid var(--ink)}
+.pas-q-h .pas-sec-n{position:static;flex:none}
+.pas-q-t{font-family:var(--serif);font-size:26px;font-weight:700;color:var(--ink);letter-spacing:-.02em}
+.pas-det{background:var(--card);border:1.5px solid var(--border);border-radius:14px;margin-bottom:10px}
+.pas-det>summary{list-style:none;cursor:pointer;display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 12px;padding:14px 48px 14px 18px;position:relative;min-height:52px}
+.pas-det>summary::-webkit-details-marker{display:none}
+.pas-det>summary::after{content:"+";position:absolute;right:18px;top:10px;font:700 24px var(--serif);color:var(--green)}
+.pas-det[open]>summary::after{content:"−"}
+.pas-det>summary:hover .pas-det-t{color:var(--green)}
+.pas-det-t{font:700 17px var(--serif);color:var(--ink)}
+.pas-det-s{font-size:13.5px;color:#4D5A51}
+.pas-det-b{padding:16px 18px 18px;border-top:1px solid var(--border)}
+.pas-acts{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px;margin-bottom:14px}
+.pas-acc{background:var(--card);border:1.5px solid var(--border);border-top:4px solid var(--qc);border-radius:14px;padding:14px 16px}
+.pas-acc-h{display:flex;align-items:center;gap:4px;font:700 16px var(--serif);color:var(--ink);margin-bottom:8px}
+.pas-acc ul{margin:0 0 8px 18px;font-size:13.5px;line-height:1.5;display:grid;gap:4px}
+.pas-acc-o{font-size:12.5px;color:#4D5A51;margin-bottom:10px;line-height:1.45}
+@media(max-width:700px){.pas-qnav{grid-template-columns:1fr}.pas-q-t{font-size:22px}.pas-det-b{padding:12px}}
+@media print{.pas-qnav{display:none}.pas-det>summary::after{content:none}}
 
 .print-only{display:none}
 @media print{
@@ -519,6 +543,219 @@ tbody td:first-child{font-weight:600;color:var(--c5)}
   .tabs-nav-inner{padding:0 18px}
 }
 @media(max-width:480px){.brand-text-s{display:none}.brand-text-h{font-size:16px}.logout-btn{padding:7px 11px}.seg-toggle{margin-left:0}}
+
+/* ══════════════════════════════════════════════════════════
+   REBRANDING dic 2026 · sistema Santa Nutrición
+   Tinta #15211B · crema #F7F2E8 · verde #2D6A48 · rojo #B83A28 · ámbar #C98A12
+   Bricolage Grotesque (títulos y números) + Figtree (texto)
+   ══════════════════════════════════════════════════════════ */
+:root{--ink:#15211B;--cream:#F7F2E8;--green:#2D6A48;--red:#B83A28;--amber:#C98A12;--hh:68px;--r:10px}
+body{font-size:15px;line-height:1.55;background:var(--cream)}
+h1,h2,h3,.cat-header h2,.seg-intro h2{font-family:var(--serif);font-weight:700;letter-spacing:-.02em}
+::selection{background:#DCE6D8}
+button,input{font-family:var(--sans)}
+:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+
+/* Login */
+#loginOverlay{background:var(--ink)}
+.login-card{background:var(--cream);border-radius:18px;box-shadow:none;border-top:5px solid var(--red)}
+.login-title{font-family:var(--serif);font-weight:700;font-size:28px;color:var(--ink);letter-spacing:-.02em}
+.login-author{font-style:normal;color:#4D5A51;font-size:13.5px}
+.login-label{font-size:12px;color:#4D5A51;letter-spacing:.08em}
+.login-input{background:#fff;font-size:16px;padding:14px 46px 14px 16px;border-radius:10px}
+.login-btn{background:var(--green);border-radius:10px;padding:15px;font-size:15.5px}
+.login-btn:hover{background:var(--ink)}
+
+/* Encabezado */
+.header{background:var(--ink);padding:0 28px;height:var(--hh);display:flex;align-items:center;border-bottom:3px solid var(--red)}
+.header-inner{width:100%;gap:20px}
+.brand{display:flex;align-items:center;gap:12px;background:none;border:none;cursor:pointer;text-align:left;padding:0;min-width:0}
+.brand-logo{width:40px;height:40px;filter:invert(1) brightness(1.6);mix-blend-mode:screen}
+.brand-txt{display:flex;flex-direction:column;min-width:0}
+.brand-text-h{font-family:var(--serif);font-weight:700;font-size:19px;color:#fff;letter-spacing:-.01em;white-space:nowrap}
+.brand-text-s{font-style:normal;font-size:12px;color:#C7D3C9;letter-spacing:.02em;margin-top:0}
+.header-actions{display:flex;gap:6px;flex-shrink:0}
+.icon-btn{display:inline-flex;align-items:center;gap:7px;height:40px;padding:0 12px;border-radius:10px;background:transparent;
+  border:1px solid rgba(255,255,255,.18);color:#E9EFEA;font-size:13.5px;font-weight:600;cursor:pointer}
+.icon-btn:hover{background:rgba(255,255,255,.1);color:#fff}
+
+/* Navegación principal (arriba en compu) */
+.tabs-nav{display:none}
+.mainnav{display:flex;gap:4px;margin:0 auto}
+.top-tab{display:inline-flex;align-items:center;gap:8px;padding:9px 15px;border:none;border-radius:10px;background:none;
+  color:#C7D3C9;font-family:var(--sans);font-size:14.5px;font-weight:600;cursor:pointer;border-bottom:none;white-space:nowrap}
+.top-tab svg{width:19px;height:19px;opacity:.85}
+.top-tab:hover{color:#fff;background:rgba(255,255,255,.07)}
+.top-tab.active{color:var(--ink);background:var(--cream)}
+.top-tab.active svg{opacity:1;color:var(--green)}
+
+/* Selector de categoría */
+.catbar{position:sticky;top:var(--hh);z-index:180;background:rgba(247,242,232,.97);backdrop-filter:blur(6px);border-bottom:1px solid var(--border)}
+.catbar-inner{max-width:1180px;margin:0 auto;padding:10px 28px;display:flex;align-items:center;gap:8px;overflow-x:auto;scrollbar-width:none}
+.catbar-inner::-webkit-scrollbar{display:none}
+.catbar-l{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#4D5A51;margin-right:6px;white-space:nowrap}
+.catbar-b{flex:none;min-width:64px;height:40px;padding:0 16px;border-radius:999px;border:1.5px solid var(--border);background:#fff;
+  font-family:var(--serif);font-size:16px;font-weight:700;color:var(--ink);cursor:pointer;font-variant-numeric:tabular-nums}
+.catbar-b:hover{border-color:var(--green)}
+.catbar-b.active{background:var(--green);border-color:var(--green);color:#fff}
+
+/* Estructura */
+.main{padding:32px 28px 72px}
+.section-label{display:flex;align-items:center;gap:10px;font-size:12px;font-weight:700;letter-spacing:.12em;color:var(--ink);margin-bottom:14px}
+.section-label span{font-family:var(--serif);font-size:12px;color:var(--red);letter-spacing:0;padding-right:10px;border-right:1.5px solid var(--border)}
+.section-label::after{content:"";flex:1;height:1px;background:var(--border)}
+
+/* Inicio */
+.home-hero{display:flex;align-items:center;justify-content:space-between;gap:24px;text-align:left;background:var(--ink);color:#fff;
+  border-radius:18px;padding:34px 36px;margin-bottom:34px;border-bottom:none;position:relative;overflow:hidden}
+.home-hero::after{content:"";position:absolute;left:36px;right:36px;bottom:0;height:4px;background:linear-gradient(90deg,var(--red) 0 33%,var(--amber) 33% 66%,#4E9A6C 66%)}
+.home-hero .kicker{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#E7A396;margin-bottom:8px}
+.home-hero h1{font-family:var(--serif);font-size:44px;line-height:1;font-weight:800;color:#fff;letter-spacing:-.03em}
+.home-hero p{font-style:normal;font-size:15px;color:#D5DED7;margin-top:12px;max-width:460px}
+.home-hero p span{font-size:13px;color:#A9B8AD}
+.home-hero img{width:120px;height:120px;margin:0;flex-shrink:0;filter:invert(1) brightness(1.6);mix-blend-mode:screen;opacity:.95}
+
+.accesos{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:40px}
+.acceso{display:flex;align-items:center;gap:14px;text-align:left;background:#fff;border:1.5px solid var(--border);border-radius:14px;
+  padding:18px;cursor:pointer;color:var(--ink);transition:border-color .15s,transform .12s;min-height:88px}
+.acceso:hover{border-color:var(--green);transform:translateY(-2px)}
+.acceso-ico{flex:none;width:48px;height:48px;border-radius:12px;background:#E2EEE3;color:var(--green);display:flex;align-items:center;justify-content:center}
+.acceso:nth-child(2) .acceso-ico{background:#F7EBCF;color:#7A5410}
+.acceso:nth-child(3) .acceso-ico{background:#F6E0DA;color:#8E2C1E}
+.acceso-txt{flex:1;min-width:0}
+.acceso-txt b{display:block;font-family:var(--serif);font-size:18px;font-weight:700;letter-spacing:-.01em}
+.acceso-txt small{display:block;font-size:13.5px;color:#4D5A51;line-height:1.4;margin-top:2px}
+.acceso-flecha{flex:none;color:var(--green)}
+
+.logros-grid{grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:12px}
+.logro-card{text-align:left;border-radius:14px;padding:20px 20px 18px;border:1.5px solid var(--border);background:#fff}
+.logro-valor{font-family:var(--serif);font-size:44px;line-height:1;font-weight:800;color:var(--ink);letter-spacing:-.03em}
+.logro-label{font-size:13.5px;color:#4D5A51;margin-top:8px}
+.logro-skel .logro-valor,.logro-skel .logro-label{margin:0 0 8px}
+.home-note{margin:0 0 40px;font-size:13px;color:#4D5A51}
+
+.cats-grid{grid-template-columns:repeat(4,1fr);gap:14px}
+.cat-card{display:flex;flex-direction:column;border-radius:14px;border:1.5px solid var(--border);padding:18px 20px;position:relative}
+.cat-card:hover{border-color:var(--green)}
+.cat-card-kick{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--red)}
+.cat-card-title{font-family:var(--serif);font-size:40px;line-height:1.05;font-weight:800;letter-spacing:-.03em;color:var(--ink);margin:2px 0 8px}
+.cat-card-meta{font-size:13.5px;color:#4D5A51;margin-top:0;line-height:1.5}
+.cat-card-meta b{color:var(--ink)}
+
+/* Títulos de vista */
+.cat-header{margin-bottom:18px}
+.cat-header h2,.seg-intro h2{font-size:32px;color:var(--ink)}
+.seg-intro p{font-size:15px;color:#4D5A51;max-width:640px}
+.cat-subtabs{margin:0 0 26px;background:#EFE8DA;border-radius:12px;padding:4px}
+.cat-subtab{min-height:40px;padding:8px 18px;font-size:14px;border-radius:9px}
+.cat-subtab.active{background:#fff;color:var(--ink)}
+
+/* Tarjetas y textos chicos: más contraste */
+.chart-card-full,.indicador-card,.stat-card,.table-card,.pdf-card{border-radius:14px;border:1.5px solid var(--border)}
+.chart-card-title,.indicador-title{font-family:var(--serif);font-weight:700;font-size:17px;color:var(--ink);letter-spacing:-.01em}
+.chart-card-subtitle,.stat-card-label,.stat-card-sub,.viewer-sub,.row-count,.muted,.seg-ref-note{color:#4D5A51}
+.stat-card-label{font-size:13px}
+.stat-card-value{font-family:var(--serif);font-weight:800;font-size:28px;letter-spacing:-.02em}
+.chip{min-height:42px;font-size:14px;border-radius:999px;color:var(--ink)}
+.chip.active{background:var(--green);border-color:var(--green)}
+.doc-chip{border-radius:12px}
+.doc-tag{font-size:11px}
+.ampliar-btn{min-height:36px;border-radius:8px}
+thead th{background:var(--ink);font-size:12px;letter-spacing:.06em}
+.seg-search-input{font-size:16px;padding:15px 16px 15px 44px;border-radius:12px}
+.seg-filter,.pas-fchip{min-height:38px}
+.seg-filters{background:#EFE8DA;border-radius:12px}
+.guia-card{border-radius:18px;border-top:5px solid var(--red)}
+.guia-card h3{font-family:var(--serif);font-weight:700;font-size:24px;color:var(--ink)}
+.guia-eyebrow{color:var(--red)}
+.guia-btn{min-height:46px;border-radius:10px}
+.guia-btn.primary{background:var(--green);border-color:var(--green)}
+.pas-lema{font-family:var(--serif);font-weight:700}
+.seg-back{display:inline-flex;align-items:center;min-height:40px;font-size:14.5px;font-weight:600;color:var(--green)}
+
+/* ── Celular ── */
+@media(max-width:860px){
+  :root{--hh:58px}
+  .header{padding:0 14px;border-bottom-width:2px}
+  .brand-logo{width:34px;height:34px}
+  .brand-text-h{font-size:17px}
+  .brand-text-s{font-size:11.5px;display:block}
+  .icon-btn{width:40px;padding:0;justify-content:center}
+  .icon-btn-l{display:none}
+  /* barra inferior, al alcance del pulgar */
+  .mainnav{position:fixed;left:0;right:0;bottom:0;z-index:300;background:var(--ink);margin:0;gap:0;
+    padding:6px 6px calc(6px + env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(4,1fr);
+    box-shadow:0 -1px 0 rgba(255,255,255,.06)}
+  .top-tab{flex-direction:column;gap:3px;padding:7px 2px 6px;font-size:12px;border-radius:12px;min-height:56px;justify-content:center}
+  .top-tab svg{width:23px;height:23px}
+  .top-tab.active{background:rgba(247,242,232,.12);color:#fff}
+  .top-tab.active svg{color:#F2B8AC}
+  body{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+  .catbar-inner{padding:8px 14px}
+  .main{padding:20px 14px 40px}
+  .home-hero{padding:24px 20px 26px;border-radius:16px;margin-bottom:26px;gap:14px}
+  .home-hero::after{left:20px;right:20px}
+  .home-hero h1{font-size:34px}
+  .home-hero p{font-size:14.5px}
+  .home-hero img{width:76px;height:76px;align-self:flex-start}
+  .accesos{grid-template-columns:1fr;gap:10px;margin-bottom:30px}
+  .acceso{padding:14px;min-height:76px}
+  .acceso-ico{width:44px;height:44px}
+  .logros-grid{grid-template-columns:repeat(2,1fr);gap:10px}
+  .logro-card{padding:16px}
+  .logro-valor{font-size:36px}
+  .cats-grid{grid-template-columns:repeat(2,1fr);gap:10px}
+  .cat-card{padding:14px 16px}
+  .cat-card-title{font-size:32px}
+  .cat-card-meta{font-size:13px}
+  .cat-header h2,.seg-intro h2{font-size:28px}
+  .cat-subtabs{display:flex;width:100%}
+  .cat-subtab{flex:1;padding:8px 6px;font-size:13.5px}
+  .stat-cards-grid{grid-template-columns:repeat(2,1fr);gap:10px}
+  .stat-card{padding:14px}
+  .stat-card-value{font-size:23px}
+  .chart-card-full,.indicador-card{padding:16px}
+  .chips.doc-row{flex-direction:column;align-items:stretch}
+  .doc-chip{justify-content:flex-start;text-align:left}
+  .seg-player-name{font-size:24px}
+  .catbar-l{display:none}
+  .catbar-b{min-width:0;flex:1;padding:0 10px;font-size:15px}
+  .seg-filters{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+  .seg-filters::-webkit-scrollbar{display:none}
+  .seg-filter{flex:none}
+}
+@media(max-width:380px){.brand-text-s{display:none}.home-hero img{display:none}.top-tab{font-size:11.5px}}
+@media print{.mainnav,.catbar{display:none!important}body{padding-bottom:0}}
+/* Escudo en su color original, sobre placa crema */
+.brand-logo,.home-hero img{filter:none!important;mix-blend-mode:normal!important;opacity:1!important}
+.brand-logo{background:var(--cream);border-radius:10px;padding:4px;width:42px;height:42px}
+.home-hero img{background:var(--cream);border-radius:50%;padding:16px;width:132px;height:132px}
+/* Buscador del inicio */
+.home-search{margin:-8px 0 34px}
+.home-search label{display:block;font-family:var(--serif);font-size:22px;font-weight:700;color:var(--ink);letter-spacing:-.01em;margin-bottom:10px}
+.home-search .seg-search{max-width:720px;margin-bottom:8px}
+.home-search .seg-search-input{border-width:2px;border-color:var(--green);padding:17px 16px 17px 48px;font-size:17px;background:#fff}
+.home-search .seg-search-icon{left:17px;color:var(--green)}
+.home-search p{font-size:13.5px;color:#4D5A51}
+.home-search .seg-result{min-height:48px;font-size:15.5px}
+@media(max-width:860px){
+  .brand-logo{width:38px;height:38px;padding:3px}
+  .home-hero img{width:88px;height:88px;padding:10px}
+  .home-search{margin:-4px 0 28px}
+  .home-search label{font-size:20px}
+}
+/* Escudo grande de fondo en el rectángulo del inicio (marca de agua) */
+.home-hero{min-height:230px}
+.home-hero-txt{position:relative;z-index:1}
+.home-hero img{position:absolute;right:-30px;top:50%;transform:translateY(-50%) rotate(-8deg);width:340px;height:auto;
+  background:none;border-radius:0;padding:0;opacity:.16!important;pointer-events:none}
+@media(max-width:860px){
+  .home-hero{min-height:220px}
+  .home-hero img{width:230px;height:auto;padding:0;right:-60px;top:46%;opacity:.11!important}
+}
+@media(max-width:380px){.home-hero img{display:block}}
+
+
 </style>
 </head>
 <body>
@@ -551,22 +788,29 @@ tbody td:first-child{font-weight:600;color:var(--c5)}
 <!-- HEADER -->
 <header class="header">
   <div class="header-inner">
-    <div class="brand">
-      <img class="brand-logo" src="logo.png" alt="Escudo">
-      <div>
-        <div class="brand-text-h" id="brandTitle">Infantiles Riestra</div>
-        <div class="brand-text-s" id="brandSub">Creado por Lic. Leandro Santagada</div>
-      </div>
-    </div>
+    <button type="button" class="brand" onclick="showHome()" aria-label="Ir al inicio">
+      <img class="brand-logo" src="logo.png" alt="">
+      <span class="brand-txt">
+        <span class="brand-text-h" id="brandTitle">Infantiles Riestra</span>
+        <span class="brand-text-s" id="brandSub">Seguimiento nutricional</span>
+      </span>
+    </button>
+    <nav class="mainnav" id="topTabs" aria-label="Secciones"></nav>
     <div class="header-actions">
-      <button class="logout-btn" onclick="abrirGuia('guia')">Guía</button>
-      <button class="logout-btn" onclick="logout()">Cerrar sesión</button>
+      <button type="button" class="icon-btn" onclick="abrirGuia('guia')" aria-label="Cómo usar el portal" title="Cómo usar el portal">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="M9.3 9.2a2.8 2.8 0 0 1 5.4 1c0 1.9-2.7 2.4-2.7 4"/><path d="M12 17.4h.01"/></svg>
+        <span class="icon-btn-l">Guía</span>
+      </button>
+      <button type="button" class="icon-btn" onclick="logout()" aria-label="Cerrar sesión" title="Cerrar sesión">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h4a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-4"/><path d="M10 16l-4-4 4-4"/><path d="M6 12h10"/></svg>
+        <span class="icon-btn-l">Salir</span>
+      </button>
     </div>
   </div>
 </header>
 
-<!-- TABS -->
-<nav class="tabs-nav"><div class="tabs-nav-inner" id="topTabs"></div></nav>
+<!-- SELECTOR DE CATEGORÍA (sólo en la sección Categorías) -->
+<div class="catbar" id="catBar" hidden><div class="catbar-inner" id="catBarInner"></div></div>
 
 <!-- MAIN -->
 <main class="main" id="main"></main>
@@ -579,6 +823,8 @@ let manifest=null,activeData=[],sortState={col:-1,dir:'asc'},sheets={},activeFil
 let pdfDoc=null,pdfScale=1.1;
 const SESSION_KEY='portal_auth_v1';
 Chart.register(ChartDataLabels);
+Chart.defaults.font.family="'Figtree',system-ui,sans-serif";
+Chart.defaults.color='#4D5A51';
 
 // ═══════════════════════════════════════════
 // PLUGINS
@@ -592,7 +838,7 @@ const refLinesPlugin={
       const scale=scales[line.axis]; if(!scale) return;
       const pix=scale.getPixelForValue(line.value);
       ctx.save();
-      ctx.strokeStyle=line.color||'#9FACA3';
+      ctx.strokeStyle=line.color||'#69746B';
       ctx.setLineDash([4,4]); ctx.lineWidth=1;
       ctx.beginPath();
       if(line.axis==='x'){ctx.moveTo(pix,chartArea.top);ctx.lineTo(pix,chartArea.bottom);}
@@ -600,8 +846,8 @@ const refLinesPlugin={
       ctx.stroke();
       if(line.label){
         ctx.setLineDash([]);
-        ctx.font='10px Inter,system-ui,sans-serif';
-        ctx.fillStyle=line.color||'#9FACA3';
+        ctx.font='600 11px Figtree,system-ui,sans-serif';
+        ctx.fillStyle=line.color||'#69746B';
         if(line.axis==='x'){ctx.textAlign='center';ctx.fillText(line.label,pix,chartArea.top-4);}
         else{ctx.textAlign='right';ctx.fillText(line.label,chartArea.right-4,pix-4);}
       }
@@ -662,25 +908,39 @@ async function checkSession(){
 function initApp(m){
   manifest=m;
   document.getElementById('brandTitle').textContent=m.nombre||'Portal';
-  document.getElementById('brandSub').textContent=m.creador?'Creado por '+m.creador:'';
+  document.getElementById('brandSub').textContent='Seguimiento nutricional';
   document.title=m.nombre||'Portal';
   buildTopTabs(); showHome(); bienvenidaInicio();
 }
 
+// Navegación: 4 secciones fijas (arriba en compu, abajo en el celular) + selector de categoría.
+const ICO={
+  home:'<path d="M3.5 10.5 12 4l8.5 6.5"/><path d="M5.5 9v10.5h13V9"/><path d="M10 19.5v-5h4v5"/>',
+  seguimiento:'<circle cx="9" cy="8" r="3.3"/><path d="M3 19.5c.6-3.4 3-5.3 6-5.3s5.4 1.9 6 5.3"/><circle cx="17.5" cy="9.5" r="2.4"/><path d="M16.5 14.4c2.4.2 4 1.8 4.5 4.6"/>',
+  cats:'<rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/>',
+  informe:'<path d="M6 3.5h8.5L19 8v12.5H6z"/><path d="M14 3.5V8h5"/><path d="M9.5 17v-3M12.5 17v-5M15.5 17v-2"/>'
+};
+function ico(k,sz=22){return `<svg width="${sz}" height="${sz}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICO[k]}</svg>`;}
+let catUltima=null, vistaActual='home';
+function irACategorias(){ showCategory(catUltima||manifest.categorias[0]?.id); }
 function buildTopTabs(){
-  let html=`<button class="top-tab active" id="tab-home" onclick="showHome()">Inicio</button>`;
-  html+=`<button class="top-tab" id="tab-seguimiento" onclick="showSeguimiento()">Seguimiento</button>`;
-  html+=`<button class="top-tab" id="tab-informe" onclick="showInforme()">Informe final</button>`;
-  manifest.categorias.forEach(c=>{
-    html+=`<button class="top-tab" id="tab-${c.id}" onclick="showCategory('${c.id}')">${c.nombre}</button>`;
-  });
-  document.getElementById('topTabs').innerHTML=html;
+  const it=[['home','Inicio','showHome()'],['seguimiento','Jugadores','segCurrent=null;showSeguimiento()'],['cats','Categorías','irACategorias()'],['informe','Informe','showInforme()']];
+  document.getElementById('topTabs').innerHTML=it.map(([k,t,fn])=>
+    `<button type="button" class="top-tab" id="tab-${k}" onclick="${fn}">${ico(k)}<span>${t}</span></button>`).join('');
+  document.getElementById('catBarInner').innerHTML=`<span class="catbar-l">Categoría</span>`+manifest.categorias.map(c=>
+    `<button type="button" class="catbar-b" id="catb-${c.id}" onclick="showCategory('${c.id}')">${segEsc(String(c.nombre).replace(/^Categor[ií]a\s*/i,''))}</button>`).join('');
 }
 
 function setActiveTab(id){
-  document.querySelectorAll('.top-tab').forEach(b=>b.classList.remove('active'));
-  const t=document.getElementById('tab-'+id);
-  if(t){ t.classList.add('active'); try{ t.scrollIntoView({block:'nearest',inline:'center'}); }catch(e){} }
+  const esCat=manifest.categorias.some(c=>c.id===id);
+  if(vistaActual!==id) window.scrollTo(0,0);
+  vistaActual=id;
+  if(esCat) catUltima=id;
+  const tab=esCat?'cats':id;
+  document.querySelectorAll('.top-tab').forEach(b=>{const on=b.id==='tab-'+tab; b.classList.toggle('active',on); on?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current');});
+  const bar=document.getElementById('catBar'); bar.hidden=!esCat;
+  document.querySelectorAll('.catbar-b').forEach(b=>b.classList.toggle('active',b.id==='catb-'+id));
+  if(esCat){ try{ document.getElementById('catb-'+id).scrollIntoView({block:'nearest',inline:'center'}); }catch(e){} }
 }
 
 // ═══════════════════════════════════════════
@@ -688,20 +948,46 @@ function setActiveTab(id){
 // ═══════════════════════════════════════════
 function showHome(){
   setActiveTab('home');
+  const accesos=[
+    ['seguimiento','Todos los jugadores','El plantel completo con sus percentilos.',"segCurrent=null;showSeguimiento()"],
+    ['cats','Ver una categoría','Informes, planillas y gráficos del grupo.',"irACategorias()"],
+    ['informe','Informe final','Cómo cambió cada categoría en el año. Listo para imprimir.',"showInforme()"]];
   document.getElementById('main').innerHTML=`
-    <div class="home-hero">
-      <img src="logo.png" alt="Escudo">
-      <h1>${manifest.nombre}</h1>
-      <p>${manifest.creador?'Creado por '+manifest.creador:''}</p>
+    <section class="home-hero">
+      <div class="home-hero-txt">
+        <div class="kicker">Deportivo Riestra · Fútbol infantil</div>
+        <h1>${segEsc(manifest.nombre)}</h1>
+        <p>Seguimiento nutricional y de crecimiento de las inferiores.${manifest.creador?`<br><span>${segEsc(manifest.creador)}</span>`:''}</p>
+      </div>
+      <img src="logo.png" alt="Escudo de Deportivo Riestra">
+    </section>
+    <div class="home-search">
+      <label for="homeInput">Buscar un jugador</label>
+      <div class="seg-search">
+        <svg class="seg-search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7.5"/><path d="m20.5 20.5-4-4"/></svg>
+        <input type="search" class="seg-search-input" id="homeInput" placeholder="Cargando jugadores…" disabled
+          autocomplete="off" enterkeyhint="search" aria-controls="homeResults" aria-expanded="false">
+        <div class="seg-results" id="homeResults" role="listbox"></div>
+      </div>
+      <p>Escribí al menos 2 letras del nombre o del apellido y tocá el jugador para ver su ficha.</p>
     </div>
-    <div class="section-label">Resumen del seguimiento</div>
+    <div class="section-label"><span>01</span>¿Qué querés ver?</div>
+    <div class="accesos">${accesos.map(([k,t,d,fn])=>`
+      <button type="button" class="acceso" onclick="${fn}">
+        <span class="acceso-ico">${ico(k,26)}</span>
+        <span class="acceso-txt"><b>${t}</b><small>${d}</small></span>
+        <svg class="acceso-flecha" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </button>`).join('')}
+    </div>
+    <div class="section-label"><span>02</span>Resumen del seguimiento</div>
     <div class="logros-grid" id="homeStats">${[1,2,3,4].map(()=>`<div class="logro-card logro-skel"><div class="logro-valor">&nbsp;</div><div class="logro-label">&nbsp;</div></div>`).join('')}</div>
     <div class="home-note" id="homeNote"></div>
-    <div class="section-label">Categorías</div>
+    <div class="section-label"><span>03</span>Categorías</div>
     <div class="cats-grid">${manifest.categorias.map(c=>`
       <button type="button" class="cat-card" onclick="showCategory('${c.id}')">
-        <div class="cat-card-title">${c.nombre}</div>
-        <div class="cat-card-meta" id="catMeta-${c.id}">${(c.informes||[]).length} ${(c.informes||[]).length===1?'informe':'informes'} · ${(c.excels||[]).length} ${(c.excels||[]).length===1?'planilla':'planillas'}</div>
+        <span class="cat-card-kick">Categoría</span>
+        <span class="cat-card-title">${segEsc(String(c.nombre).replace(/^Categor[ií]a\s*/i,''))}</span>
+        <span class="cat-card-meta" id="catMeta-${c.id}">${(c.informes||[]).length} ${(c.informes||[]).length===1?'informe':'informes'} · ${(c.excels||[]).length} ${(c.excels||[]).length===1?'planilla':'planillas'}</span>
       </button>`).join('')}
     </div>`;
   homeFillStats();
@@ -720,6 +1006,7 @@ async function homeFillStats(){
     if(!logros.length) box.previousElementSibling.remove(), box.remove();
     return;
   }
+  homeWireSearch(data);
   const st=segStats(data.list);
   box.innerHTML=card(st.jugadores,'Jugadores en seguimiento')+card(st.mediciones,'Mediciones registradas')
     +card(st.cats.size,st.cats.size===1?'Categoría':'Categorías')
@@ -729,8 +1016,14 @@ async function homeFillStats(){
     const el=document.getElementById('catMeta-'+c.id); const cs=st.porCat[c.id];
     if(!el||!cs) return;
     const inf=(c.informes||[]).length;
-    el.innerHTML=`${cs.jugadores} jugadores · ${cs.ultima?'última medición '+segFmtDate(cs.ultima):'faltan cargar las fechas'}<br>${inf} ${inf===1?'informe':'informes'}`;
+    el.innerHTML=`<b>${cs.jugadores}</b> jugadores · ${inf} ${inf===1?'informe':'informes'}<br>${cs.ultima?'Última medición: '+segFmtDate(cs.ultima):'Faltan cargar las fechas'}`;
   });
+}
+
+function homeWireSearch(data){
+  const input=document.getElementById('homeInput'); if(!input) return;
+  input.disabled=false; input.placeholder='Nombre o apellido';
+  segWireSearch(input,data,document.getElementById('homeResults'),p=>{segCatFilter='todas';showSeguimiento();});
 }
 
 function segStats(list){
@@ -757,7 +1050,7 @@ function showCategory(catId){
     ...inf.map((f,i)=>`<button class="chip doc-chip" id="chip-p-${i}" onclick="openPDF('${catId}',${i})"><span class="doc-tag pdf">PDF</span>${segEsc(f.nombre)}</button>`),
     ...exc.map((f,i)=>`<button class="chip doc-chip" id="chip-x-${i}" onclick="openExcel('${catId}',${i})"><span class="doc-tag xls">XLS</span>${segEsc(f.nombre)}</button>`)
   ];
-  docs.push(`<button class="chip doc-chip doc-link" onclick="segCurrent=null;segCatFilter='${catId}';showSeguimiento()">Ver el plantel en Seguimiento →</button>`);
+  docs.push(`<button class="chip doc-chip doc-link" onclick="segCurrent=null;segCatFilter='${catId}';showSeguimiento()">Ver los jugadores de esta categoría →</button>`);
 
   catPlCharts.forEach(c=>c.destroy()); catPlCharts=[];
   if(typeof pasCharts!=='undefined'){pasCharts.forEach(c=>c.destroy()); pasCharts=[];} document.getElementById('pasFicha')?.remove();
@@ -787,7 +1080,7 @@ let catVista={}, catPlCharts=[];
 async function catSubtabsInit(catId,vista){
   let data=null;
   try{ if(!segDataPromise) segDataPromise=segLoad(); data=await segDataPromise; }catch(e){ segDataPromise=null; }
-  if(!document.querySelector('#tab-'+CSS.escape(catId)+'.active')) return;
+  if(vistaActual!==catId) return;
   const nav=document.getElementById('catSubtabs'); if(!nav||!data||data.missing) return;
   const jug=(data.all||[]).filter(p=>p.cat===catId&&p.pls.length);
   const conPasaje=catId===PASAJE.cat&&(data.list||[]).some(p=>p.cat===catId&&p.meds.some(m=>m.sh));
@@ -844,13 +1137,13 @@ function toggleFullscreen(cardId){
 // ═══════════════════════════════════════════
 // Colores de zona: los mismos en todo el portal (validados para daltonismo).
 const ZONA={
-  dentro:{color:'#167F5C',soft:'#E3F0EA',ink:'#11573F',label:'Dentro de lo esperado'},
-  vigilar:{color:'#CA933E',soft:'#F7ECD9',ink:'#7A5414',label:'A vigilar'},
-  encima:{color:'#AF5234',soft:'#F5E1DA',ink:'#7E3520',label:'Por encima del rango'},
-  debajo:{color:'#4A8CC1',soft:'#E1ECF5',ink:'#245A85',label:'Por debajo del rango'}
+  dentro:{color:'#2D6A48',soft:'#E2EEE3',ink:'#1F5236',label:'Dentro de lo esperado'},
+  vigilar:{color:'#C98A12',soft:'#F7EBCF',ink:'#7A5410',label:'A vigilar'},
+  encima:{color:'#B83A28',soft:'#F6E0DA',ink:'#8E2C1E',label:'Por encima del rango'},
+  debajo:{color:'#3E6E8E',soft:'#E2EBF1',ink:'#2B5470',label:'Por debajo del rango'}
 };
 // Colores de período (antes / después): neutros, para no confundirlos con zonas.
-const PERIODO={antes:'#A9C2B8',despues:'#354F52'};
+const PERIODO={antes:'#B9CDB8',despues:'#2D6A48'};
 function zonaTint(hex,a){const n=parseInt(hex.slice(1),16);return `rgba(${n>>16},${(n>>8)&255},${n&255},${a})`;}
 function zonaPorTexto(txt,hayMuy){
   const s=segNorm(txt);
@@ -909,7 +1202,7 @@ function renderEvolucion(ind,idx){
   const mClass=mejora<=0?'good':'warn',mSign=mejora>0?'+':'';
   const minW=Math.max(600,total*32);
   const cardId=`evolCard-${idx}`;
-  const refLines=(ind.ref_lines_y||[]).map(r=>{const z=zonaPorTexto(r.label||'',false);return {axis:'y',value:r.value,color:z?ZONA[z].color:'#9FACA3',label:r.label||''};});
+  const refLines=(ind.ref_lines_y||[]).map(r=>{const z=zonaPorTexto(r.label||'',false);return {axis:'y',value:r.value,color:z?ZONA[z].color:'#69746B',label:r.label||''};});
 
   const cardsHTML=`<div class="stat-cards-grid">
     <div class="stat-card"><div class="stat-card-label">Promedio ${ind.unidad||''} ${ind.periodo1_label}</div>
@@ -957,7 +1250,7 @@ function renderEvolucion(ind,idx){
         refLines:{lines:refLines}},
       scales:{
         x:{ticks:{font:{size:10}},grid:{display:false}},
-        y:{beginAtZero:true,grid:{color:'#EDF0EC'},ticks:{font:{size:11}}}
+        y:{beginAtZero:true,grid:{color:'#EEE7D8'},ticks:{font:{size:11}}}
       }
     }
   });
@@ -985,7 +1278,7 @@ function renderComparacionPromedios(ind,idx){
         datasets:[{data:[m.p1,m.p2],backgroundColor:[PERIODO.antes,PERIODO.despues],borderRadius:4}]},
       options:{responsive:true,maintainAspectRatio:false,
         plugins:{legend:{display:false},
-          datalabels:{anchor:'end',align:'top',color:'#2F3E46',font:{size:12,weight:'700'},formatter:v=>v}},
+          datalabels:{anchor:'end',align:'top',color:'#15211B',font:{size:12,weight:'700'},formatter:v=>v}},
         scales:{x:{grid:{display:false},ticks:{font:{size:11}}},y:{display:false,beginAtZero:true,grace:'18%'}},
         layout:{padding:{top:6}}}
     });
@@ -1001,8 +1294,8 @@ function renderBarrasGrupo(ind,idx){
   const bg1=zs.map(z=>zonaTint(ZONA[z].color,.38));
   const bg2=zs.map(z=>ZONA[z].color);
   const legHTML=`<div class="chart-card-legend">
-      <div class="evolucion-legend-item"><span class="evolucion-legend-dot" style="background:${zonaTint('#354F52',.35)}"></span>Tono claro: ${ind.periodo1_label}</div>
-      <div class="evolucion-legend-item"><span class="evolucion-legend-dot" style="background:#354F52"></span>Tono pleno: ${ind.periodo2_label}</div>
+      <div class="evolucion-legend-item"><span class="evolucion-legend-dot" style="background:${zonaTint('#2D6A48',.35)}"></span>Tono claro: ${ind.periodo1_label}</div>
+      <div class="evolucion-legend-item"><span class="evolucion-legend-dot" style="background:#2D6A48"></span>Tono pleno: ${ind.periodo2_label}</div>
     </div>`;
 
   document.getElementById(`ind-${idx}`).innerHTML=`
@@ -1022,9 +1315,9 @@ function renderBarrasGrupo(ind,idx){
     },
     options:{responsive:true,maintainAspectRatio:false,
       plugins:{legend:{display:false},
-        datalabels:{anchor:'end',align:'top',color:'#2F3E46',font:{size:11,weight:'700'}}},
+        datalabels:{anchor:'end',align:'top',color:'#15211B',font:{size:11,weight:'700'}}},
       scales:{x:{grid:{display:false}},
-        y:{beginAtZero:true,grace:'10%',grid:{color:'#EDF0EC'},
+        y:{beginAtZero:true,grace:'10%',grid:{color:'#EEE7D8'},
           title:{display:!!ind.eje_y_label,text:ind.eje_y_label||''}}},
       layout:{padding:{top:16}}}
   });
@@ -1059,7 +1352,7 @@ function renderMaduracion(ind,idx){
       type:'scatter',
       data:{datasets:[{
         data:ordenados.map((j,i)=>({x:j.valor,y:i,nombre:j.nombre})),
-        backgroundColor:ordenados.map(j=>destacados.has(j.nombre)?ZONA.encima.color:'#52796F'),
+        backgroundColor:ordenados.map(j=>destacados.has(j.nombre)?ZONA.encima.color:'#3F7D58'),
         pointRadius:6,pointHoverRadius:8,pointStyle:'circle'
       }]},
       options:{responsive:true,maintainAspectRatio:false,
@@ -1067,10 +1360,10 @@ function renderMaduracion(ind,idx){
           legend:{display:false},
           datalabels:{display:false},
           tooltip:{callbacks:{label:ctx=>`${ctx.raw.nombre}: ${ctx.raw.x} ${ind.unidad||''}`}},
-          refLines:{lines:[{axis:'x',value:prom,color:'#9FACA3',label:`Promedio ${prom.toFixed(1)}`}]}
+          refLines:{lines:[{axis:'x',value:prom,color:'#69746B',label:`Promedio ${prom.toFixed(1)}`}]}
         },
         scales:{
-          x:{title:{display:!!ind.unidad,text:ind.unidad||''},grid:{color:'#EDF0EC'}},
+          x:{title:{display:!!ind.unidad,text:ind.unidad||''},grid:{color:'#EEE7D8'}},
           y:{min:-1,max:ordenados.length,reverse:false,
             ticks:{stepSize:1,font:{size:10.5},callback:(v)=>ordenados[v]?.nombre||''},
             grid:{display:false}}
@@ -1083,14 +1376,14 @@ function renderMaduracion(ind,idx){
       type:'bar',
       data:{labels:ordenados.map(j=>j.nombre),
         datasets:[{data:ordenados.map(j=>j.valor),
-          backgroundColor:ordenados.map(j=>destacados.has(j.nombre)?ZONA.encima.color:'#52796F'),
+          backgroundColor:ordenados.map(j=>destacados.has(j.nombre)?ZONA.encima.color:'#3F7D58'),
           borderRadius:4,barThickness:14}]},
       options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,
         plugins:{legend:{display:false},
-          datalabels:{anchor:'end',align:'right',color:'#354F52',font:{size:10.5,weight:'700'},
+          datalabels:{anchor:'end',align:'right',color:'#2D6A48',font:{size:10.5,weight:'700'},
             formatter:v=>`${v} ${ind.unidad||''}`},
-          refLines:{lines:[{axis:'x',value:prom,color:'#C99A4A'}]}},
-        scales:{x:{title:{display:!!ind.unidad,text:ind.unidad||''},grid:{color:'#EDF0EC'}},
+          refLines:{lines:[{axis:'x',value:prom,color:'#C98A12'}]}},
+        scales:{x:{title:{display:!!ind.unidad,text:ind.unidad||''},grid:{color:'#EEE7D8'}},
           y:{ticks:{font:{size:10.5}},grid:{display:false}}},
         layout:{padding:{right:55}}}
     });
@@ -1112,15 +1405,15 @@ function renderDispersion(ind,idx){
   new Chart(document.getElementById(`dispChart-${idx}`),{
     type:'scatter',
     data:{datasets:[{data:ind.jugadores.map(j=>({x:j.x,y:j.y,nombre:j.nombre,zona:j.zona})),
-      backgroundColor:ind.jugadores.map(j=>{const z=j.zona&&zonaPorTexto(j.zona,true);return z?ZONA[z].color:'#354F52';}),pointRadius:5,pointHoverRadius:7}]},
+      backgroundColor:ind.jugadores.map(j=>{const z=j.zona&&zonaPorTexto(j.zona,true);return z?ZONA[z].color:'#2D6A48';}),pointRadius:5,pointHoverRadius:7}]},
     options:{responsive:true,maintainAspectRatio:false,layout:{padding:{top:22,right:16}},
       plugins:{legend:{display:false},
-        datalabels:{align:'top',anchor:'end',clamp:true,clip:false,color:'#52796F',font:{size:10},formatter:v=>v.nombre},
+        datalabels:{align:'top',anchor:'end',clamp:true,clip:false,color:'#3F7D58',font:{size:10},formatter:v=>v.nombre},
         tooltip:{callbacks:{label:ctx=>`${ctx.raw.nombre} (${ctx.raw.x}, ${ctx.raw.y})${ctx.raw.zona?' · '+ctx.raw.zona:''}`}},
-        refLines:{lines:[{axis:'x',value:ind.ref_x??0,color:'#C7CDC8'},{axis:'y',value:ind.ref_y??0,color:'#C7CDC8'}].concat(ind.ref_extra||[])}},
+        refLines:{lines:[{axis:'x',value:ind.ref_x??0,color:'#CFC6B4'},{axis:'y',value:ind.ref_y??0,color:'#CFC6B4'}].concat(ind.ref_extra||[])}},
       scales:{
-        x:{min:ind.x_min,max:ind.x_max,title:{display:!!ind.eje_x_label,text:ind.eje_x_label||''},grid:{color:'#F2F4F1'}},
-        y:{min:ind.y_min,max:ind.y_max,title:{display:!!ind.eje_y_label,text:ind.eje_y_label||''},grid:{color:'#F2F4F1'}}
+        x:{min:ind.x_min,max:ind.x_max,title:{display:!!ind.eje_x_label,text:ind.eje_x_label||''},grid:{color:'#F1EBDE'}},
+        y:{min:ind.y_min,max:ind.y_max,title:{display:!!ind.eje_y_label,text:ind.eje_y_label||''},grid:{color:'#F1EBDE'}}
       }}
   });
 }
@@ -1134,12 +1427,13 @@ function renderPercentil(ind,idx){
   const cardId=`percCard-${idx}`;
   // ind.cortes=[a,b,c] usa límites estrictos (ej. IMC OMS: <P3, P3–<P85, P85–<P97, ≥P97); ind.neutro pinta todo en un solo color
   const c3=ind.cortes;
-  const zonaDe=c3?(v=>v<c3[0]?'debajo':v<c3[1]?'dentro':v<c3[2]?'vigilar':'encima'):(v=>v<10?'debajo':v<=85?'dentro':v<=97?'vigilar':'encima');
-  const getColor=v=>ind.neutro?'#52796F':ZONA[zonaDe(v)].color;
+  const cortes=c3||[2.3,84.1,97.7]; // por defecto: −2, +1 y +2 DE (criterios SAP para IMC/edad)
+  const zonaDe=v=>v<cortes[0]?'debajo':v<cortes[1]?'dentro':v<cortes[2]?'vigilar':'encima';
+  const getColor=v=>ind.neutro?'#3F7D58':ZONA[zonaDe(v)].color;
   const etiquetas=(ind.zonas||[]).map(z=>z.label);
-  const nombres=etiquetas.length===4?etiquetas:['Bajo (<P10)','Normal (P10–P85)','Elevado (P85–P97)','Muy elevado (>P97)'];
+  const nombres=etiquetas.length===4?etiquetas:['Bajo peso (< −2 DE)','Adecuado (−2 a +1 DE)','Sobrepeso (+1 a +2 DE)','Obesidad (≥ +2 DE)'];
   const zonas=['debajo','dentro','vigilar','encima'].map((k,i)=>({label:nombres[i],color:ZONA[k].color}));
-  const refLines=(ind.ref_lines||[10,85,97]).map(v=>({axis:'x',value:v,color:'#B8C2BC'}));
+  const refLines=(ind.ref_lines||cortes).map(v=>({axis:'x',value:v,color:'#C9C0AE'}));
 
   document.getElementById(`ind-${idx}`).innerHTML=`
     <div class="chart-card-full" id="${cardId}">
@@ -1164,11 +1458,11 @@ function renderPercentil(ind,idx){
     options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,
       plugins:{legend:{display:false},
         datalabels:{anchor:'end',align:'right',
-          color:ctx=>ind.neutro?'#354F52':ZONA[zonaDe(ctx.dataset.data[ctx.dataIndex])].ink,
+          color:ctx=>ind.neutro?'#2D6A48':ZONA[zonaDe(ctx.dataset.data[ctx.dataIndex])].ink,
           font:{size:10.5,weight:'700'},formatter:v=>`P${v}`},
         refLines:{lines:refLines}},
       scales:{
-        x:{min:0,max:110,title:{display:!!ind.eje_x_label,text:ind.eje_x_label||''},grid:{color:'#F2F4F1'}},
+        x:{min:0,max:110,title:{display:!!ind.eje_x_label,text:ind.eje_x_label||''},grid:{color:'#F1EBDE'}},
         y:{ticks:{font:{size:10.5}},grid:{display:false}}
       },layout:{padding:{right:40}}}
   });
@@ -1392,7 +1686,7 @@ async function segLoad(){
     if(pl!=null) (pj.pls=pj.pls||[]).push({date,ses,val:pl,i});
     if(peso==null&&talla==null) return;
     const pf=k=>segNum(segCol(r,k));
-    pj.meds.push({date,ses,peso,talla,pl,obs:String(segCol(r,'observaciones','observacion')??'').trim(),
+    pj.meds.push({date,ses,peso,talla,pl,imc:(peso&&talla)?peso/Math.pow(talla/100,2):null,obs:String(segCol(r,'observaciones','observacion')??'').trim(),
       sh:pf('talla sentado'),pt:pf('triceps'),pse:pf('subescapular'),psi:pf('supraespinal'),pab:pf('abdominal'),pm:pf('muslo'),pp:pf('pierna')});
   });
   players.forEach(p=>{p.pls=p.pls||[];p.meds.sort((a,b)=>(a.date??Infinity)-(b.date??Infinity));});
@@ -1407,39 +1701,62 @@ async function segLoad(){
   return {list,all,ref,crit,orphans:[...orphans]};
 }
 
-// ── LMS: interpolación por edad, percentil ↔ valor ──
+// ── Referencias: interpolación por edad, percentil ↔ valor ──
+// Cada fila de una tabla puede ser:
+//   LMS        [edad, L, M, S]                         (OMS 2007, IMC)
+//   Percentilos [edad, P3, P10, P25, P50, P75, P90, P97] (tablas SAP, talla)
 function segLMS(table,age){
   if(!table||!table.length||age<table[0][0]||age>table[table.length-1][0]) return null;
   let i=0; while(i<table.length-2&&table[i+1][0]<age) i++;
   const a=table[i],b=table[i+1],t=(age-a[0])/(b[0]-a[0]);
-  return [a[1]+(b[1]-a[1])*t,a[2]+(b[2]-a[2])*t,a[3]+(b[3]-a[3])*t];
+  return a.slice(1).map((v,j)=>v+(b[j+1]-v)*t);
 }
-function segValueAt(lms,z){const[L,M,S]=lms;return Math.abs(L)<1e-6?M*Math.exp(S*z):M*Math.pow(1+L*S*z,1/L);}
+const PCT_ZS=[3,10,25,50,75,90,97].map(p=>PCT_Z[p]);
+function segValueAt(row,z){
+  if(row.length===3){const[L,M,S]=row;return Math.abs(L)<1e-6?M*Math.exp(S*z):M*Math.pow(1+L*S*z,1/L);}
+  let j=0; while(j<PCT_ZS.length-2&&z>PCT_ZS[j+1]) j++;
+  return row[j]+(row[j+1]-row[j])*(z-PCT_ZS[j])/(PCT_ZS[j+1]-PCT_ZS[j]);
+}
 function segNormCdf(z){ // Abramowitz-Stegun 7.1.26
   const t=1/(1+0.3275911*Math.abs(z)/Math.SQRT2);
   const e=1-(((((1.061405429*t-1.453152027)*t)+1.421413741)*t-0.284496736)*t+0.254829592)*t*Math.exp(-z*z/2);
   return z>=0?(1+e)/2:(1-e)/2;
 }
+function segZ(table,age,x){
+  const row=segLMS(table,age); if(!row||x==null) return null;
+  if(row.length===3){const[L,M,S]=row; return Math.abs(L)<1e-6?Math.log(x/M)/S:(Math.pow(x/M,L)-1)/(L*S);}
+  let j=0; while(j<row.length-2&&x>row[j+1]) j++;
+  return PCT_ZS[j]+(x-row[j])*(PCT_ZS[j+1]-PCT_ZS[j])/(row[j+1]-row[j]);
+}
 function segPercentile(table,age,x){
-  const lms=segLMS(table,age); if(!lms||x==null) return null;
-  const[L,M,S]=lms;
-  const z=Math.abs(L)<1e-6?Math.log(x/M)/S:(Math.pow(x/M,L)-1)/(L*S);
+  const z=segZ(table,age,x); if(z==null) return null;
   return Math.min(99.9,Math.max(0.1,segNormCdf(z)*100));
 }
-function segPctChip(p){
+// Criterios SAP (Comité de Nutrición): IMC/edad con referencia OMS 2007; talla/edad con tablas SAP
+const CRIT={
+  imc:{bajo:-2,sobre:1,obes:2},   // puntaje Z: bajo peso < −2 · adecuado −2 a +1 · sobrepeso +1 a +2 · obesidad ≥ +2
+  tallaBaja:3,                    // percentilo: talla baja < P3
+  texto:'Talla para la edad: tablas SAP (talla baja por debajo de P3). IMC para la edad: referencia OMS 2007 con los puntos de corte de la SAP: bajo peso por debajo de −2 DE, adecuado entre −2 y +1 DE, sobrepeso entre +1 y +2 DE, obesidad desde +2 DE.'
+};
+function segPctChip(p){ // percentilo de talla
   if(p==null) return '<span style="color:var(--text-3)">—</span>';
-  const r=Math.round(p), z=ZONA[p<3?'debajo':p>97?'encima':'dentro'];
+  const r=Math.round(p), z=ZONA[p<CRIT.tallaBaja?'debajo':'dentro'];
   const label=p<1?'&lt;P1':p>99?'&gt;P99':'P'+r;
-  return `<span class="pct-chip" style="background:${z.soft};color:${z.ink}">${label}</span>`;
+  return `<span class="pct-chip" style="background:${z.soft};color:${z.ink}"${p<CRIT.tallaBaja?' title="Talla baja (por debajo de P3)"':''}>${label}</span>`;
 }
+function segEstadoChip(e){
+  if(!e) return '<span style="color:var(--text-3)">—</span>';
+  const z=ZONA[ZONA_DE_ESTADO[e]]; return `<span class="pct-chip" style="background:${z.soft};color:${z.ink}">${e}</span>`;
+}
+function segFuenteTalla(ref){ return ref?.talla?.fuente||ref?.nombre||''; }
 
 // ── Vista ──
 async function showSeguimiento(){
   setActiveTab('seguimiento');
   document.getElementById('main').innerHTML=`
     <div class="seg-intro">
-      <h2>Seguimiento</h2>
-      <p>Buscá un jugador para ver su evolución de peso y talla sobre las curvas de percentilos, o revisá el plantel completo.</p>
+      <h2>Jugadores</h2>
+      <p>Buscá un jugador para ver cómo crece (talla para la edad, tablas SAP) y su peso para la talla (IMC para la edad), o revisá el plantel completo.</p>
     </div>
     <div class="seg-search">
       <svg class="seg-search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
@@ -1463,7 +1780,7 @@ async function showSeguimiento(){
     input.placeholder='Sin datos cargados'; return;
   }
   segDataCache=data;
-  input.disabled=false; input.placeholder=`Buscar jugador · ej: felipe`;
+  input.disabled=false; input.placeholder=`Escribí un nombre o apellido`;
   segWireSearch(input,data);
   const cur=segCurrent&&data.list.find(p=>p.key===segCurrent);
   if(cur){ input.value=cur.name; segRenderPlayer(cur,data.ref); }
@@ -1471,11 +1788,10 @@ async function showSeguimiento(){
   if(window.innerWidth>800&&!cur) input.focus();
 }
 
-function segWireSearch(input,data){
-  const box=document.getElementById('segResults');
+function segWireSearch(input,data,box=document.getElementById('segResults'),onPick=null){
   let matches=[],hl=0;
   const close=()=>{box.classList.remove('open');input.setAttribute('aria-expanded','false');};
-  const pick=p=>{segCurrent=p.key;input.value=p.name;close();segRenderPlayer(p,data.ref);};
+  const pick=p=>{segCurrent=p.key;input.value=p.name;close();if(onPick) onPick(p); else segRenderPlayer(p,data.ref);};
   const draw=()=>{
     const q=segNorm(input.value);
     if(q.length<2){close();return;}
@@ -1514,14 +1830,14 @@ function segWireSearch(input,data){
 // Última medición de cada jugador y sus percentilos (se calcula una vez y se guarda)
 function segUltimos(p,ref){
   if(p._ult) return p._ult;
-  const refT={peso:ref?.peso?.varones,talla:ref?.talla?.varones};
   const last=k=>{let b=null; p.meds.forEach(m=>{ if(m[k]==null) return; if(!b||(m.date&&(!b.date||m.date>=b.date))) b=m; }); return b;};
-  const mp=last('peso'), mt=last('talla');
+  const mp=last('peso'), mt=last('talla'), mi=last('imc');
   const ultima=p.meds.reduce((a,m)=>m.date&&(!a||m.date>a)?m.date:a,null);
-  const pc=(m,k)=>(m&&p.dob&&m.date)?segPercentile(refT[k],segAge(p.dob,m.date),m[k]):null;
-  const pp=pc(mp,'peso'), pt=pc(mt,'talla');
-  return p._ult={peso:mp?mp.peso:null,talla:mt?mt.talla:null,pp,pt,ultima,edad:segAge(p.dob,ultima),
-    fuera:[pp,pt].some(v=>v!=null&&(v<3||v>97))};
+  const ok=m=>m&&p.dob&&m.date;
+  const pt=ok(mt)?segPercentile(ref?.talla?.varones,segAge(p.dob,mt.date),mt.talla):null;
+  const zi=ok(mi)?segZ(ref?.imc?.varones,segAge(p.dob,mi.date),mi.imc):null, est=segEstadoZ(zi);
+  return p._ult={peso:mp?mp.peso:null,talla:mt?mt.talla:null,imc:mi?mi.imc:null,pt,est,ultima,edad:segAge(p.dob,ultima),
+    fuera:(est&&est!=='Adecuado')||(pt!=null&&pt<CRIT.tallaBaja)};
 }
 
 function segVolverPlantel(){
@@ -1547,24 +1863,24 @@ function segRenderPlantel(data){
     </div>
     <div class="plantel-summary">
       <span><b>${total}</b> jugadores</span>
-      <span class="${nFuera?'is-fuera':''}"><b>${nFuera}</b> fuera del rango P3–P97</span>
+      <span class="${nFuera?'is-fuera':''}" title="Talla baja o IMC fuera de lo adecuado"><b>${nFuera}</b> para mirar con atención</span>
       ${sinFecha?`<span><b>${sinFecha}</b> sin fecha de nacimiento</span>`:''}
       <label class="seg-toggle"><input type="checkbox" ${segSoloFuera?'checked':''}
-        onchange="segSoloFuera=this.checked;segRenderPlantel(segDataCache)">Solo fuera de rango</label>
+        onchange="segSoloFuera=this.checked;segRenderPlantel(segDataCache)">Solo para mirar con atención</label>
     </div>
     <div class="table-card seg-table plantel-table"><table>
       <thead><tr><th>Jugador</th><th class="hm">Cat.</th><th class="hm">Última medición</th><th class="num hm">Edad</th>
-        <th class="num hm">Peso (kg)</th><th>Pc peso</th><th class="num hm">Talla (cm)</th><th>Pc talla</th></tr></thead>
+        <th class="num hm">Peso (kg)</th><th class="num hm">Talla (cm)</th><th>Pc talla</th><th>Peso para la talla (IMC)</th></tr></thead>
       <tbody>${rows.length?rows.map(({p,u})=>`<tr class="plantel-row${u.fuera?' fuera':''}" tabindex="0" data-key="${segEsc(p.key)}">
           <td><span class="plantel-name">${segEsc(p.name)}</span><span class="plantel-sub">Cat. ${segEsc(p.cat||'—')} · ${segFmt(u.peso)} kg · ${segFmt(u.talla)} cm${p.dob?'':' · sin fecha nac.'}</span></td>
           <td class="hm">${segEsc(p.cat||'—')}</td>
           <td class="hm">${u.ultima?segFmtDate(u.ultima):'sin fecha'}</td>
           <td class="num hm">${u.edad!=null?segFmt(u.edad):(p.dob?'—':'<span class="muted" title="Falta la fecha de nacimiento">s/ fecha nac.</span>')}</td>
-          <td class="num hm">${segFmt(u.peso)}</td><td>${segPctChip(u.pp)}</td>
-          <td class="num hm">${segFmt(u.talla)}</td><td>${segPctChip(u.pt)}</td></tr>`).join('')
-        :`<tr><td colspan="8" class="no-rows">No hay jugadores fuera del rango P3–P97 en esta selección.</td></tr>`}</tbody>
+          <td class="num hm">${segFmt(u.peso)}</td>
+          <td class="num hm">${segFmt(u.talla)}</td><td>${segPctChip(u.pt)}</td><td>${segEstadoChip(u.est)}</td></tr>`).join('')
+        :`<tr><td colspan="8" class="no-rows">No hay jugadores para mirar con atención en esta selección.</td></tr>`}</tbody>
     </table></div>
-    <div class="seg-ref-note">Primero aparecen los jugadores fuera de rango. Tocá un jugador para ver su evolución.${data.ref?' Percentilos: '+segEsc(data.ref.nombre)+'.':''}</div>`;
+    <div class="seg-ref-note">Primero aparecen los jugadores para mirar con atención (talla baja o IMC fuera de lo adecuado). Tocá un jugador para ver su evolución. ${CRIT.texto}</div>`;
   body.querySelectorAll('.plantel-row').forEach(tr=>{
     const go=()=>{const p=data.list.find(x=>x.key===tr.dataset.key); if(!p) return;
       segCurrent=p.key; const i=document.getElementById('segInput'); if(i) i.value=p.name;
@@ -1585,36 +1901,44 @@ function segRenderPlayer(p,ref){
   if(p.meds.length>dated.length) warns.push(`${p.meds.length-dated.length} medición(es) sin <b>fecha de medición</b>: aparecen en la tabla pero no en los gráficos.`);
   if(!ref) warns.push('No se encontró el archivo de referencias de percentilos (referencias.json): los gráficos se muestran sin bandas.');
 
-  const refT={peso:ref?.peso?.varones, talla:ref?.talla?.varones};
-  const prov=ref&&/provisori/i.test(ref.nombre||'');
+  const refT={imc:ref?.imc?.varones, talla:ref?.talla?.varones};
+  const prov=ref&&/provisori/i.test(segFuenteTalla(ref));
+  if(ref&&ref.talla&&!/sap|lejarraga/i.test(segFuenteTalla(ref))) warns.push('La tabla de talla cargada en referencias.json no figura como SAP. Para usar los criterios de la SAP, cargá las tablas SAP de talla (ver nota al pie).');
   const canChart=p.dob&&dated.length>0;
 
   const hayPl=p.meds.some(m=>m.pl!=null);
   let prevP=null,prevT=null;
   const rows=p.meds.map(m=>{
     const age=segAge(p.dob,m.date);
-    const pp=age!=null?segPercentile(refT.peso,age,m.peso):null;
+    const est=age!=null?segEstadoZ(segZ(refT.imc,age,m.imc)):null;
     const pt=age!=null?segPercentile(refT.talla,age,m.talla):null;
     const dP=(m.peso!=null&&prevP!=null)?m.peso-prevP:null, dT=(m.talla!=null&&prevT!=null)?m.talla-prevT:null;
     if(m.peso!=null) prevP=m.peso; if(m.talla!=null) prevT=m.talla;
     const sg=v=>v==null?'<span style="color:var(--text-3)">—</span>':(v>0?'+':'')+segFmt(v);
     return `<tr><td>${segFmtDate(m.date)}</td><td class="num">${age!=null?segFmt(age):'—'}</td>
-      <td class="num">${segFmt(m.peso)}</td><td class="num">${sg(dP)}</td><td>${segPctChip(pp)}</td>
+      <td class="num">${segFmt(m.peso)}</td><td class="num">${sg(dP)}</td>
       <td class="num">${segFmt(m.talla)}</td><td class="num">${sg(dT)}</td><td>${segPctChip(pt)}</td>
+      <td class="num">${segFmt(m.imc)}</td><td>${segEstadoChip(est)}</td>
       ${hayPl?`<td class="num">${segFmt(m.pl)}</td>`:''}
       <td style="white-space:normal;color:var(--text-2);font-size:12.5px">${segEsc(m.obs)}</td></tr>`;
   }).join('');
 
   const key=`<div class="seg-key">
-      <span><i style="background:rgba(82,121,111,.30)"></i>P25–P75</span>
-      <span><i style="background:rgba(82,121,111,.17)"></i>P10–P90</span>
-      <span><i style="background:rgba(82,121,111,.10)"></i>P3–P97</span>
+      <span><i style="background:rgba(45,106,72,.30)"></i>P25–P75</span>
+      <span><i style="background:rgba(45,106,72,.17)"></i>P10–P90</span>
+      <span><i style="background:rgba(45,106,72,.10)"></i>P3–P97</span>
       <span><i style="height:0;border-top:1.5px dashed rgba(53,79,82,.7);border-radius:0"></i>P50</span>
-      <span><i style="width:10px;height:10px;border-radius:50%;background:#2F3E46"></i>${segEsc(p.name.split(' ')[0])}</span>
+      <span><i style="width:10px;height:10px;border-radius:50%;background:#15211B"></i>${segEsc(p.name.split(' ')[0])}</span>
     </div>`;
-  const card=(id,title)=>`<div class="chart-card-full" id="segCard-${id}">
+  const keyImc=`<div class="seg-key">
+      <span><i style="background:${zonaTint(ZONA.dentro.color,.22)}"></i>Adecuado (−2 a +1 DE)</span>
+      <span><i style="background:${zonaTint(ZONA.vigilar.color,.30)}"></i>Sobrepeso (+1 a +2)</span>
+      <span><i style="background:${zonaTint(ZONA.encima.color,.22)}"></i>Obesidad (desde +2)</span>
+      <span><i style="width:10px;height:10px;border-radius:50%;background:#15211B"></i>${segEsc(p.name.split(' ')[0])}</span>
+    </div>`;
+  const card=(id,title,k=key)=>`<div class="chart-card-full" id="segCard-${id}">
       <button class="ampliar-btn" onclick="toggleFullscreen('segCard-${id}')">⛶ Ampliar</button>
-      <div class="chart-card-title">${title}</div>${key}
+      <div class="chart-card-title">${title}</div>${k}
       <div class="seg-canvas"><canvas id="segChart-${id}"></canvas></div></div>`;
 
   body.innerHTML=`
@@ -1628,24 +1952,24 @@ function segRenderPlayer(p,ref){
       </div>
     </div>
     ${warns.map(w=>`<div class="seg-warn">${w}</div>`).join('')}
-    ${canChart?`<div class="seg-charts">${card('peso','Peso para la edad')}${card('talla','Talla para la edad')}</div>`:''}
+    ${canChart?`<div class="seg-charts">${card('talla','Talla para la edad (SAP)')}${card('imc','Peso para la talla: IMC para la edad',keyImc)}</div>`:''}
     <div class="section-label">Mediciones</div>
     <div class="table-card seg-table"><table>
-      <thead><tr><th>Fecha</th><th class="num">Edad (años)</th><th class="num">Peso (kg)</th><th class="num">Δ peso</th><th>Pc peso</th>
-        <th class="num">Talla (cm)</th><th class="num">Δ talla</th><th>Pc talla</th>${hayPl?'<th class="num">Σ6 pliegues (mm)</th>':''}<th>Observaciones</th></tr></thead>
+      <thead><tr><th>Fecha</th><th class="num">Edad (años)</th><th class="num">Peso (kg)</th><th class="num">Δ peso</th>
+        <th class="num">Talla (cm)</th><th class="num">Δ talla</th><th>Pc talla</th><th class="num">IMC</th><th>Estado (IMC/edad)</th>${hayPl?'<th class="num">Σ6 pliegues (mm)</th>':''}<th>Observaciones</th></tr></thead>
       <tbody>${rows}</tbody></table></div>
-    ${ref?`<div class="seg-ref-note${prov?' prov':''}">Percentilos calculados con ${segEsc(ref.nombre)} (método LMS).${ref.nota?' '+segEsc(ref.nota):''}</div>`:''}`;
+    ${ref?`<div class="seg-ref-note${prov?' prov':''}">${CRIT.texto}${segFuenteTalla(ref)?' Tabla de talla cargada: '+segEsc(segFuenteTalla(ref))+'.':''}${ref.nota?' '+segEsc(ref.nota):''}</div>`:''}`;
 
   if(canChart){
-    segCharts.push(segChart('peso',p,refT.peso,'kg','Peso'));
     segCharts.push(segChart('talla',p,refT.talla,'cm','Talla'));
+    segCharts.push(segChart('imc',p,refT.imc,'kg/m²','IMC',{cortes:true}));
   }
 }
 
-function segChart(kind,p,table,unit,label){
+function segChart(kind,p,table,unit,label,opt={}){
   const obs=p.meds.filter(m=>m.date&&m[kind]!=null).map(m=>{
     const age=segAge(p.dob,m.date);
-    return {x:age,y:m[kind],date:m.date,pct:segPercentile(table,age,m[kind])};
+    return {x:age,y:m[kind],date:m.date,pct:segPercentile(table,age,m[kind]),z:segZ(table,age,m[kind])};
   });
   const ages=p.meds.filter(m=>m.date).map(m=>segAge(p.dob,m.date));
   let lo=Math.min(...ages)-0.6, hi=Math.max(...ages)+0.6;
@@ -1655,21 +1979,27 @@ function segChart(kind,p,table,unit,label){
 
   const curve=z=>{const out=[]; for(let a=lo;a<=hi+1e-9;a+=0.05){const l=segLMS(table,a); if(l) out.push({x:+a.toFixed(3),y:segValueAt(l,z)});} return out;};
   const band='82,121,111';
-  const refDs=(pc,fill,bg,extra={})=>({label:'P'+pc,data:table?curve(PCT_Z[pc]):[],_ref:pc,
+  const refDs=(z,lab,fill,bg,extra={})=>({label:lab,data:table?curve(z):[],_ref:lab,
     borderColor:`rgba(${band},.28)`,borderWidth:1,pointRadius:0,pointHitRadius:0,tension:0.2,
     fill:fill,backgroundColor:bg,order:2,...extra});
-  const datasets=[
-    refDs(3,false,'transparent'),
-    refDs(97,0,`rgba(${band},.10)`),
-    refDs(10,false,'transparent'),
-    refDs(90,2,`rgba(${band},.09)`),
-    refDs(25,false,'transparent'),
-    refDs(75,4,`rgba(${band},.13)`),
-    refDs(50,false,'transparent',{borderColor:'rgba(53,79,82,.7)',borderWidth:1.5,borderDash:[5,4]}),
-    {label:p.name,data:obs,_player:true,order:1,borderColor:'#2F3E46',borderWidth:2,tension:0,
-      pointRadius:5.5,pointHoverRadius:7,pointHitRadius:14,pointBackgroundColor:'#2F3E46',
+  const datasets=(opt.cortes?[
+    refDs(-2,'−2 DE',false,'transparent',{borderColor:zonaTint(ZONA.debajo.color,.6)}),
+    refDs(1,'+1 DE',0,zonaTint(ZONA.dentro.color,.12),{borderColor:zonaTint(ZONA.dentro.color,.6)}),
+    refDs(2,'+2 DE',1,zonaTint(ZONA.vigilar.color,.16),{borderColor:zonaTint(ZONA.vigilar.color,.7)}),
+    refDs(3,'+3 DE',2,zonaTint(ZONA.encima.color,.10),{borderColor:zonaTint(ZONA.encima.color,.5)}),
+    refDs(0,'P50',false,'transparent',{borderColor:'rgba(53,79,82,.6)',borderWidth:1.2,borderDash:[5,4]})
+  ]:[
+    refDs(PCT_Z[3],'P3',false,'transparent'),
+    refDs(PCT_Z[97],'P97',0,`rgba(${band},.10)`),
+    refDs(PCT_Z[10],'P10',false,'transparent'),
+    refDs(PCT_Z[90],'P90',2,`rgba(${band},.09)`),
+    refDs(PCT_Z[25],'P25',false,'transparent'),
+    refDs(PCT_Z[75],'P75',4,`rgba(${band},.13)`),
+    refDs(0,'P50',false,'transparent',{borderColor:'rgba(53,79,82,.7)',borderWidth:1.5,borderDash:[5,4]})]).concat([
+    {label:p.name,data:obs,_player:true,order:1,borderColor:'#15211B',borderWidth:2,tension:0,
+      pointRadius:5.5,pointHoverRadius:7,pointHitRadius:14,pointBackgroundColor:'#15211B',
       pointBorderColor:'#FFFFFF',pointBorderWidth:2,fill:false}
-  ];
+  ]);
   const last=datasets[0].data.length-1;
   return new Chart(document.getElementById('segChart-'+kind),{
     type:'line',
@@ -1679,28 +2009,28 @@ function segChart(kind,p,table,unit,label){
       layout:{padding:{right:30,top:18}},
       interaction:{mode:'nearest',intersect:false},
       scales:{
-        x:{type:'linear',min:lo,max:hi,title:{display:true,text:'Edad (años)',color:'#6B7B72',font:{size:11}},
-          ticks:{stepSize:0.5,color:'#6B7B72',font:{size:11},callback:v=>segFmt(v)},grid:{color:'#EFF2EE'}},
-        y:{title:{display:true,text:`${label} (${unit})`,color:'#6B7B72',font:{size:11}},
-          ticks:{color:'#6B7B72',font:{size:11}},grid:{color:'#EFF2EE'}}
+        x:{type:'linear',min:lo,max:hi,title:{display:true,text:'Edad (años)',color:'#4D5A51',font:{size:11}},
+          ticks:{stepSize:0.5,color:'#4D5A51',font:{size:11},callback:v=>segFmt(v)},grid:{color:'#EEE7D8'}},
+        y:{title:{display:true,text:`${label} (${unit})`,color:'#4D5A51',font:{size:11}},
+          ticks:{color:'#4D5A51',font:{size:11}},grid:{color:'#EEE7D8'}}
       },
       plugins:{
         legend:{display:false},
         tooltip:{
-          filter:it=>!!it.dataset._player,displayColors:false,backgroundColor:'#2F3E46',padding:10,
-          titleFont:{family:'Inter',size:12,weight:'600'},bodyFont:{family:'Inter',size:12},
+          filter:it=>!!it.dataset._player,displayColors:false,backgroundColor:'#15211B',padding:10,
+          titleFont:{family:'Figtree',size:12,weight:'600'},bodyFont:{family:'Figtree',size:12},
           callbacks:{
             title:its=>its[0]?segFmtDate(its[0].raw.date):'',
-            label:it=>[`Edad: ${segFmt(it.raw.x)} años`,`${label}: ${segFmt(it.raw.y)} ${unit}`+(it.raw.pct!=null?` · P${Math.round(it.raw.pct)}`:'')]
+            label:it=>[`Edad: ${segFmt(it.raw.x)} años`,`${label}: ${segFmt(it.raw.y)} ${unit}`+(opt.cortes?(it.raw.z!=null?` · Z ${it.raw.z>0?'+':''}${segFmt(it.raw.z)} · ${segEstadoZ(it.raw.z)}`:''):(it.raw.pct!=null?` · P${Math.round(it.raw.pct)}`:''))]
           }
         },
         datalabels:{
           display:ctx=>ctx.dataset._player||(ctx.dataset._ref&&ctx.dataIndex===last),
-          formatter:(v,ctx)=>ctx.dataset._player?segFmt(v.y):'P'+ctx.dataset._ref,
+          formatter:(v,ctx)=>ctx.dataset._player?segFmt(v.y):ctx.dataset._ref,
           align:ctx=>ctx.dataset._player?'top':'right',
           anchor:'center',offset:ctx=>ctx.dataset._player?6:2,clamp:true,
-          color:ctx=>ctx.dataset._player?'#2F3E46':'#9FACA3',
-          font:ctx=>({family:'Inter',size:ctx.dataset._player?11:9.5,weight:ctx.dataset._player?'600':'500'})
+          color:ctx=>ctx.dataset._player?'#15211B':'#69746B',
+          font:ctx=>({family:'Figtree',size:ctx.dataset._player?11:9.5,weight:ctx.dataset._player?'600':'500'})
         }
       }
     }
@@ -1719,7 +2049,11 @@ const MESES=['Ene','Feb','Mar','Abr','May','Jun','Jul','Ago','Sep','Oct','Nov','
 const MESES_LARGO=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
 let infCat=null, infCharts=[];
 
-function infEstado(pc){ return pc<3?'Bajo peso':pc>=97?'Obesidad':pc>=85?'Sobrepeso':'Adecuado'; }
+// Recibe el percentilo de IMC/edad y clasifica con los cortes en puntaje Z de la SAP
+function infEstado(pc){ const z=pc==null?null:(pc>=99.9?3.1:pc<=0.1?-3.1:segZInv(pc/100));
+  return z<CRIT.imc.bajo?'Bajo peso':z>=CRIT.imc.obes?'Obesidad':z>=CRIT.imc.sobre?'Sobrepeso':'Adecuado'; }
+function segZInv(p){ let lo=-6,hi=6; for(let i=0;i<60;i++){const m=(lo+hi)/2; segNormCdf(m)<p?lo=m:hi=m;} return (lo+hi)/2; }
+function segEstadoZ(z){ return z==null?null:z<CRIT.imc.bajo?'Bajo peso':z>=CRIT.imc.obes?'Obesidad':z>=CRIT.imc.sobre?'Sobrepeso':'Adecuado'; }
 
 function infSesiones(players){
   const ds=[...new Set(players.flatMap(p=>p.meds.filter(m=>m.date).map(m=>+m.date)))].sort((a,b)=>a-b);
@@ -1743,9 +2077,9 @@ function infAnalisis(players,ref){
       if(!ms.length) return;
       const m=ms[ms.length-1];
       if(!p.dob||m.peso==null||m.talla==null){ sinDatos.push(p.name); return; }
-      const pc=segPercentile(tabla,segAge(p.dob,m.date),m.peso/Math.pow(m.talla/100,2));
-      if(pc==null){ sinDatos.push(p.name); return; }
-      est[p.key]=infEstado(pc);
+      const z=segZ(tabla,segAge(p.dob,m.date),m.peso/Math.pow(m.talla/100,2));
+      if(z==null){ sinDatos.push(p.name); return; }
+      est[p.key]=segEstadoZ(z);
     });
     const cuenta={}; ESTADOS.forEach(e=>cuenta[e.k]=0); Object.values(est).forEach(v=>cuenta[v]++);
     return {...x,est,cuenta,n:Object.keys(est).length,sinDatos};
@@ -1760,7 +2094,7 @@ async function showInforme(){
   main.innerHTML=`<div class="loading-state"><div class="spinner"></div><div>Preparando el informe…</div></div>`;
   let data=null;
   try{ if(!segDataPromise) segDataPromise=segLoad(); data=await segDataPromise; }catch(e){ segDataPromise=null; }
-  if(!document.querySelector('#tab-informe.active')) return;
+  if(vistaActual!=='informe') return;
   if(!data||data.missing||!data.list.length){
     segDataPromise=null;
     main.innerHTML=`<div class="seg-empty">Para el informe hace falta la planilla <b>seguimiento.xlsx</b> en la carpeta <b>archivos</b>.</div>`; return;
@@ -1843,7 +2177,7 @@ function infGeneral(cats,todas,data){
           <tr class="inf-total"><td>Total</td><td></td><td class="num">${N}</td>${ESTADOS.map(e=>`<td class="num">${tot[e.k]} <span class="muted">(${fp(pc(tot[e.k],N))})</span></td>`).join('')}
           <td class="num">${fp(pc(exT,N))}</td>${conPrev.length?'<td></td>':''}</tr></tbody>
       </table></div>
-      <div class="seg-ref-note" style="margin-top:12px">Se toma la medición más reciente de cada categoría, por eso las fechas pueden no coincidir.
+      <div class="seg-ref-note" style="margin-top:12px">${CRIT.texto} Se toma la medición más reciente de cada categoría, por eso las fechas pueden no coincidir.
         ${conPrev.length?'* Sobrepeso + obesidad en la primera medición de la categoría → en la última, contando sólo a los jugadores medidos en ambas (n).':''}
         ${sin.length?`Cat. ${sin.map(f=>segEsc(f.cat)).join(' y ')} no ${sin.length===1?'entra':'entran'} en el total.`:''}</div>
     </div>`;
@@ -1921,7 +2255,7 @@ function infRender(cat,a,data){
       </table></div>
     </div>
 
-    <div class="seg-ref-note">Clasificación por IMC para la edad (OMS 2007): bajo peso por debajo de P3, adecuado entre P3 y P85, sobrepeso entre P85 y P97, obesidad desde P97.
+    <div class="seg-ref-note">${CRIT.texto}
       Las fechas de medición cercanas (menos de 45 días) cuentan como una misma medición.
       ${sinDatos.length?`No se cuentan en esas fechas por falta de peso, talla o fecha de nacimiento: ${sinDatos.map(segEsc).join('; ')}.`:''}</div>`;
 
@@ -1934,8 +2268,8 @@ function infRender(cat,a,data){
         data:a.ses.map(x=>x.cuenta[e.k]/x.n*100),backgroundColor:ZONA[e.z].color,
         borderColor:'#FFFFFF',borderWidth:{right:2},borderSkipped:false,barThickness:32}))},
     options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,animation:false,
-      scales:{x:{stacked:true,min:0,max:100,ticks:{callback:v=>v+'%',color:'#6B7B72',font:{size:11}},grid:{color:'#EFF2EE'}},
-              y:{stacked:true,ticks:{color:'#2F3E46',font:{size:12,weight:'600'}},grid:{display:false}}},
+      scales:{x:{stacked:true,min:0,max:100,ticks:{callback:v=>v+'%',color:'#4D5A51',font:{size:11}},grid:{color:'#EEE7D8'}},
+              y:{stacked:true,ticks:{color:'#15211B',font:{size:12,weight:'600'}},grid:{display:false}}},
       plugins:{legend:{display:false},
         tooltip:{callbacks:{label:ctx=>`${ctx.dataset.label}: ${ctx.dataset.cnt[ctx.dataIndex]} ${ctx.dataset.cnt[ctx.dataIndex]===1?'jugador':'jugadores'} (${Math.round(ctx.raw)}%)`}},
         datalabels:{display:ctx=>ctx.raw>=7,formatter:(v,ctx)=>ctx.dataset.cnt[ctx.dataIndex],
@@ -2118,15 +2452,18 @@ const PASAJE={
   }
 };
 const CUAD={
-  A:{t:'Grandes y todavía no llegaron a su pico',c:'#2F6F8F',lect:'Ya están en la mitad alta de talla y todavía no llegaron a su pico de crecimiento: es el grupo con mayor proyección física. Si además rinden técnicamente, son los candidatos más sólidos.'},
-  B:{t:'Grandes porque ya maduraron',c:'#AF5234',lect:'Hoy ganan duelos por tamaño y potencia porque maduraron antes. Los compañeros los van a alcanzar: necesitan desarrollar recursos técnicos y no depender solo de lo físico.'},
-  C:{t:'Chicos hoy, todavía no llegaron a su pico',c:'#84A98C',lect:'Más chicos de tamaño hoy, con el pico de crecimiento por delante. Sus desventajas físicas actuales son en gran parte cuestión de tiempo: evaluarlos por técnica y lectura de juego.'},
-  D:{t:'Chicos y ya en su pico',c:'#9FACA3',lect:'Más chicos y ya en su pico: el grupo con menos margen de crecimiento.'}
+  A:{t:'Grandes y todavía no llegaron a su pico',c:'#3E6E8E',lect:'Ya están en la mitad alta de talla y todavía no llegaron a su pico de crecimiento: es el grupo con mayor proyección física. Si además rinden técnicamente, son los candidatos más sólidos.'},
+  B:{t:'Grandes porque ya maduraron',c:'#B83A28',lect:'Hoy ganan duelos por tamaño y potencia porque maduraron antes. Los compañeros los van a alcanzar: necesitan desarrollar recursos técnicos y no depender solo de lo físico.'},
+  C:{t:'Chicos hoy, todavía no llegaron a su pico',c:'#8FB79A',lect:'Más chicos de tamaño hoy, con el pico de crecimiento por delante. Sus desventajas físicas actuales son en gran parte cuestión de tiempo: evaluarlos por técnica y lectura de juego.'},
+  D:{t:'Chicos y ya en su pico',c:'#69746B',lect:'Más chicos y ya en su pico: el grupo con menos margen de crecimiento.'}
 };
-const MOM={'Antes del estirón':'#4A8CC1','En el estirón':'#CA933E','Después del estirón':'#7E3520'};
-const SEM={Verde:{c:'#167F5C',t:'Bien encaminado'},Amarillo:{c:'#CA933E',t:'Seguir de cerca'},Rojo:{c:'#AF5234',t:'Prioridad'},Gris:{c:'#9FACA3',t:'Sin dato reciente'}};
+const MOM={'Antes del estirón':'#3E6E8E','En el estirón':'#C98A12','Después del estirón':'#8E2C1E'};
+const SEM={Verde:{c:'#2D6A48',t:'Bien encaminado'},Amarillo:{c:'#C98A12',t:'Seguir de cerca'},Rojo:{c:'#B83A28',t:'Prioridad'},Gris:{c:'#69746B',t:'Sin dato reciente'}};
 let pasCharts=[], pasData=null, pasFiltro={sem:'',mom:'',cuad:''};
+window.addEventListener('beforeprint',()=>document.querySelectorAll('details.pas-det').forEach(d=>d.open=true));
 
+const VEL_MIN_MESES=6; // por debajo, anualizar multiplica el error de medición y pesa la variación estacional
+function pasMeses(d0,d1){ let m=(d1.getFullYear()-d0.getFullYear())*12+(d1.getMonth()-d0.getMonth()); if(d1.getDate()<d0.getDate()) m--; return m; }
 function pasMean(a){return a.length?a.reduce((x,y)=>x+y,0)/a.length:null;}
 function pasSd(a){const m=pasMean(a);return a.length>1?Math.sqrt(a.reduce((x,y)=>x+(y-m)**2,0)/(a.length-1)):null;}
 function pasMedian(a){const b=[...a].sort((x,y)=>x-y),n=b.length;return n?(n%2?b[(n-1)/2]:(b[n/2-1]+b[n/2])/2):null;}
@@ -2163,21 +2500,23 @@ function pasCalcular(catId,data){
     const serie=k=>ses.map(s=>by[s]?.[k]??null);
     r.tallas=serie('talla'); r.pesos=serie('peso'); r.pls=serie('pl');
     const ests=[];
-    ses.forEach(s=>{const m=by[s]; if(m&&m.peso&&m.talla&&p.dob){const a=segAge(p.dob,m.date);const pc=segPercentile(ref.imc?.varones,a,m.peso/((m.talla/100)**2)); if(pc!=null) ests.push(infEstado(pc));}});
+    ses.forEach(s=>{const m=by[s]; if(m&&m.peso&&m.talla&&p.dob){const a=segAge(p.dob,m.date);const z=segZ(ref.imc?.varones,a,m.peso/((m.talla/100)**2)); if(z!=null) ests.push(segEstadoZ(z));}});
     r.evol=pasTrayectoria(r.pls.filter(v=>v!=null),ests,crit);
     // velocidad de crecimiento
     const ts=ses.map(s=>by[s]).filter(m=>m&&m.talla&&m.date);
-    if(ts.length>=2){const yrs=(ts[ts.length-1].date-ts[0].date)/MS_YEAR; if(yrs>0.2){r.vel=(ts[ts.length-1].talla-ts[0].talla)/yrs; r.meses=yrs*12;}}
+    if(ts.length>=2){const a=ts[0],b=ts[ts.length-1], yrs=(b.date-a.date)/MS_YEAR; r.mesesT=pasMeses(a.date,b.date);
+      if(r.mesesT>=VEL_MIN_MESES){r.vel=(b.talla-a.talla)/yrs; r.meses=yrs*12;} else r.velCorta=true;}
     if(o&&o.peso&&o.talla){
       r.edad=segAge(p.dob,o.date); r.imc=o.peso/((o.talla/100)**2);
-      const pc=r.edad!=null?segPercentile(ref.imc?.varones,r.edad,r.imc):null; r.estado=pc!=null?infEstado(pc):null;
+      r.zImc=r.edad!=null?segZ(ref.imc?.varones,r.edad,r.imc):null; r.estado=segEstadoZ(r.zImc);
       r.pctT=r.edad!=null?segPercentile(ref.talla?.varones,r.edad,o.talla):null;
       r.zona=plZona(o.pl,crit);
       if(o.sh&&r.edad!=null){r.mo=pasMirwald(r.edad,o.talla,o.sh,o.peso); r.phv=r.edad-r.mo;
         r.mom=r.mo<-1?'Antes del estirón':r.mo<=1?'En el estirón':'Después del estirón';}
       if(o.pt&&o.pp){r.grasa=0.735*(o.pt+o.pp)+1.0; r.mlg=o.peso*(1-r.grasa/100); r.imlg=r.mlg/((o.talla/100)**2);}
       const f=ses.map(s=>by[s]).find(m=>m&&m.pt&&m.pp&&m.peso);
-      if(f&&r.mlg!=null&&f!==o){const g0=0.735*(f.pt+f.pp)+1.0,m0=f.peso*(1-g0/100); r.dMlg=r.mlg-m0; r.dMg=(o.peso-r.mlg)-(f.peso-m0); r.dPeso=o.peso-f.peso;}
+      if(f&&r.mlg!=null&&f!==o){const g0=0.735*(f.pt+f.pp)+1.0,m0=f.peso*(1-g0/100); r.dMlg=r.mlg-m0; r.dMg=(o.peso-r.mlg)-(f.peso-m0); r.dPeso=o.peso-f.peso;
+        r.mesesMlg=(f.date&&o.date)?pasMeses(f.date,o.date):null;}
       const RV=PASAJE.river; r.z9t=(o.talla-RV.r9.talla[0])/RV.r9.talla[1]; r.z9p=(o.peso-RV.r9.peso[0])/RV.r9.peso[1];
       r.z10t=(o.talla-RV.r10.talla[0])/RV.r10.talla[1];
       r.vsNov=r.z9t>=0?'Ya en la media de Novena':r.z9t>=-1?'Dentro de 1 DE':'Más de 1 DE por debajo';
@@ -2245,19 +2584,14 @@ function pasRender(soloFiltro){
     <div class="pas-fcount">${filtrando?`Mostrando <b>${visM.length}</b> de ${n} · <button type="button" class="pas-flimpiar" onclick="pasFiltro={sem:'',mom:'',cuad:''};pasRender(true)">Quitar filtros</button>`:`${n} jugadores medidos en ${L}`}</div>
   </div>`;
 
-  // ── KPIs ──
+  // ── KPIs: lo primero que mira un profe ──
   const kpi=(l,v,s,cls='')=>`<div class="stat-card"><div class="stat-card-label">${l}</div><div class="stat-card-value ${cls}">${v}</div><div class="stat-card-sub">${s}</div></div>`;
+  const medVel=pasMedian(vels);
   const kpis=[
-    kpi(`Jugadores medidos (${L.split(' ')[0].toLowerCase()})`,`${n} <span class="stat-unit">de ${tot}</span>`,aus.length?`${aus.length} ausentes: ${aus.map(pasCorto).join(', ')}`:'todos medidos'),
-    kpi('Talla media',`${segFmt(tL)}<span class="stat-unit"> cm</span>`,`${segFmt(tF)} cm en ${F} · grupos no idénticos`),
-    kpi('Peso medio',`${segFmt(pL)}<span class="stat-unit"> kg</span>`,`${segFmt(pF)} kg en ${F}`),
-    kpi('Crecimiento típico',`${segFmt(pasMedian(vels))}<span class="stat-unit"> cm/año</span>`,'mediana · referencia: 5–6 antes del estirón, 8–10 en pleno estirón'),
-    kpi('En el estirón',`${nEn} <span class="stat-unit">de ${n}</span>`,`${nAntes} todavía no llegaron${nDesp?`, ${nDesp} ya lo pasaron`:''}`),
-    kpi('Diferencia de maduración',`${segFmt(Math.max(...phvs)-Math.min(...phvs))}<span class="stat-unit"> años</span>`,'entre compañeros de la misma edad'),
-    kpi('Grasa en zona óptima',`${nOpt} <span class="stat-unit">de ${n} (${pc(nOpt,n)}%)</span>`,`${nExc} en exceso (≥${c?c.acc+1:70} mm)`),
-    kpi('Semáforo rojo',`${nSem('Rojo')}`,'prioridad de intervención nutricional 2027','warn'),
-    kpi('Brecha con River 10ª',`${pasSigno(tL-RV.r10.talla[0],0)} cm / ${pasSigno(pL-RV.r10.peso[0],0)} kg`,`misma edad · vs. River 9ª: ${pasSigno(tL-RV.r9.talla[0],0)} cm / ${pasSigno(pL-RV.r9.peso[0],0)} kg`),
-    kpi('Obesidad por IMC',`${pc(est['Obesidad'],nEst)}%`,`River 2022: ${RV.estado['Obesidad']}%`,'warn')
+    kpi(`Medidos en ${L}`,`${n} <span class="stat-unit">de ${tot}</span>`,aus.length?`Faltaron: ${aus.map(pasCorto).join(', ')}`:'Estuvieron todos'),
+    kpi('En pleno estirón',`${nEn} <span class="stat-unit">de ${n}</span>`,`${nAntes} todavía no llegaron${nDesp?` · ${nDesp} ya lo pasaron`:''}`),
+    kpi('Crece por año el chico típico',medVel!=null?`${segFmt(medVel)}<span class="stat-unit"> cm</span>`:'—',vels.length?`Mediana de ${vels.length} chicos con ${VEL_MIN_MESES} meses o más de seguimiento`:`Hacen falta ${VEL_MIN_MESES} meses o más entre mediciones`),
+    kpi('Peso adecuado para su talla',`${pc(est['Adecuado'],nEst)}%`,`${est['Sobrepeso']} con sobrepeso · ${est['Obesidad']} con obesidad${est['Bajo peso']?` · ${est['Bajo peso']} con bajo peso`:''} (IMC/edad, SAP)`)
   ].join('');
 
   // ── B · Mapa de proyección ──
@@ -2271,6 +2605,7 @@ function pasRender(soloFiltro){
     ['proteger','Proteger: maduran tarde','Les falta más de un año para el pico y están en la mitad baja de talla para su edad. Son los que más riesgo tienen de quedar afuera por razones que se corrigen solas.']]
     .map(([k,t,d])=>{const js=M.filter(r=>r.badges.some(b=>b[0]===k)); return `<div class="pas-dest"><div class="pas-dest-h"><span class="pas-badge pas-b-${k}">${BADGE_ICO[k]}</span> ${t} <span class="muted">· ${js.length}</span></div><div class="pas-dest-d">${d}</div><div class="pas-names">${js.map(r=>`<button type="button" class="pas-nm pas-open" data-key="${segEsc(r.key)}">${segEsc(pasCorto(r.name))}</button>`).join('')||'<span class="muted">Ninguno</span>'}</div></div>`;}).join('');
 
+  const destacadosRes=[['estrella','con proyección física'],['robusto','robustos para su madurez'],['proteger','maduran tarde']].map(([k,t])=>`${M.filter(r=>r.badges.some(b=>b[0]===k)).length} ${t}`).join(' · ');
   // ── River ──
   const novDe=lista(novena.map(r=>pasCorto(r.name)));
   const tablaRiver=`<table><thead><tr><th></th><th class="num">Talla (cm)</th><th class="num">Peso (kg)</th></tr></thead><tbody>
@@ -2283,11 +2618,12 @@ function pasRender(soloFiltro){
   // ── Masa magra ──
   const conMlg=R.filter(r=>r.dMlg!=null).sort((a,b)=>b.dMlg-a.dMlg);
   const topMlg=conMlg.slice(0,6).map(r=>`${pasCorto(r.name)} ${pasSigno(r.dMlg)} kg`);
-  const pocos=conMlg.filter(r=>r.dMlg<1.5).map(r=>`${pasCorto(r.name)} ${pasSigno(r.dMlg)}${r.meses&&r.meses<6?' (4 meses)':''}`);
+  const pocos=conMlg.filter(r=>r.dMlg<1.5).map(r=>`${pasCorto(r.name)} ${pasSigno(r.dMlg)}${r.mesesMlg!=null&&r.mesesMlg<VEL_MIN_MESES?` (${r.mesesMlg} ${r.mesesMlg===1?'mes':'meses'} de datos)`:''}`);
   const masGrasa=conMlg.filter(r=>r.dMg>0&&r.dMg>=0.5*r.dMlg).map(r=>pasCorto(r.name));
 
   // ── Crecimiento ──
   const lentos=R.filter(r=>r.vel!=null&&r.vel>=0&&r.vel<3).map(r=>pasCorto(r.name));
+  const sinVel=R.filter(r=>r.velCorta).map(r=>`${pasCorto(r.name)} (${r.mesesT} ${r.mesesT===1?'mes':'meses'})`);
   const revisar=R.filter(r=>r.vel!=null&&(r.vel<0||r.vel>12)).map(r=>`${pasCorto(r.name)} (${segFmt(r.vel)})`);
 
   // ── Grasa ──
@@ -2300,7 +2636,23 @@ function pasRender(soloFiltro){
   const kanban=EVOL.map(([k,z])=>{const js=R.filter(r=>r.evol===k).sort((a,b)=>a.name.localeCompare(b.name,'es'));
     return `<div class="pas-kcol"><div class="pas-kh" style="border-top-color:${ZONA[z].color}">${k}<span>${js.length}</span></div>${js.map(r=>`<button type="button" class="pas-kcard pas-open${pasCumple(r)?'':' dim'}" data-key="${segEsc(r.key)}"><b>${segEsc(pasCorto(r.name))}</b><small>Σ6 ${r.pls.filter(v=>v!=null).map(v=>Math.round(v)).join(' → ')||'—'}</small></button>`).join('')}</div>`;}).join('');
   const una=R.filter(r=>r.evol==='Una sola medición').map(r=>pasCorto(r.name));
-  const estanc=R.filter(r=>r.vel!=null&&r.vel<3&&r.vel>=0).map(r=>`<li><b>${segEsc(r.name)}</b>: ${segFmt(r.vel)} cm/año${r.dMlg!=null?`, ${pasSigno(r.dMlg)} kg de masa magra`:''}${r.meses&&r.meses<6?' (solo 4 meses de datos)':''}${r.mom==='Antes del estirón'?'; todavía no llegó a su pico, es esperable':''}${r.estado==='Obesidad'?'; además pasó a obesidad: es el caso que más conviene seguir':''}.</li>`).join('');
+  const estanc=R.filter(r=>r.vel!=null&&r.vel<3&&r.vel>=0).map(r=>`<li><b>${segEsc(r.name)}</b>: ${segFmt(r.vel)} cm/año en ${Math.round(r.meses)} meses${r.dMlg!=null?`, ${pasSigno(r.dMlg)} kg de masa magra`:''}${r.mom==='Antes del estirón'?'; todavía no llegó a su pico, es esperable':''}${r.estado==='Obesidad'?'; además pasó a obesidad: es el caso que más conviene seguir':''}.</li>`).join('');
+
+  // ── Qué hacer esta semana ──
+  const ACC={
+    'Antes del estirón':{h:['Técnica de carrera, coordinación y velocidad','Fuerza con el propio peso','Evaluarlos por cómo juegan, no por cómo chocan'],o:'Que hoy pierdan duelos físicos es cuestión de tiempo, no de talento.'},
+    'En el estirón':{h:['Menos volumen de saltos y sprints repetidos','No subir todas las cargas a la vez; sostener fuerza y movilidad','Si aparece dolor de rodilla o de talón (Osgood-Schlatter, Sever), avisar'],o:'La coordinación puede empeorar unas semanas: no leerlo como falta de nivel.'},
+    'Después del estirón':{h:['Exigir recursos técnicos y lectura de juego','Que no resuelvan todo con el cuerpo'],o:'Su ventaja física se va a achicar cuando los compañeros crezcan.'}};
+  const chipsN=js=>`<div class="pas-names">${js.map(r=>`<button type="button" class="pas-nm pas-open${pasCumple(r)?'':' dim'}" data-key="${segEsc(r.key)}"><span class="dot" style="background:${SEM[r.sem].c}"></span>${segEsc(pasCorto(r.name))}</button>`).join('')||'<span class="muted">Ninguno</span>'}</div>`;
+  const porNom=(a,b)=>a.name.localeCompare(b.name,'es');
+  const acciones=Object.keys(MOM).map(k=>{const js=M.filter(r=>r.mom===k).sort(porNom); if(!js.length) return '';
+    return `<div class="pas-acc" style="--qc:${MOM[k]}"><div class="pas-acc-h"><span class="dot" style="background:${MOM[k]}"></span>${k}<span class="pas-qn">${js.length}</span></div>
+      <ul>${ACC[k].h.map(x=>`<li>${x}</li>`).join('')}</ul><p class="pas-acc-o"><b>Ojo:</b> ${ACC[k].o}</p>${chipsN(js)}</div>`;}).join('')
+    +`<div class="pas-acc" style="--qc:${SEM.Rojo.c}"><div class="pas-acc-h"><span class="dot" style="background:${SEM.Rojo.c}"></span>Seguimiento con nutrición<span class="pas-qn">${rojos.length}</span></div>
+      <ul><li>Control de pliegues cada 6–8 semanas y charla con la familia</li><li>Si faltan seguido o los ves sin energía, avisar a nutrición</li><li>Nadie hace dietas restrictivas: el objetivo es comer mejor, no menos</li>${R.filter(r=>r.estado==='Bajo peso').map(r=>`<li>${segEsc(pasCorto(r.name))}: asegurar que coma suficiente (bajo peso)</li>`).join('')}</ul>
+      <p class="pas-acc-o"><b>Ojo:</b> no hace falta hablar de peso ni de cuerpo con los chicos; eso lo trabaja nutrición.</p>${chipsN(rojos.slice().sort(porNom))}</div>`;
+  const det=(id,t,sub,body)=>`<details class="pas-det" id="pasD-${id}"><summary><span class="pas-det-t">${t}</span><span class="pas-det-s">${sub}</span></summary><div class="pas-det-b">${body}</div></details>`;
+  const nEvol=k=>cnt(R,r=>r.evol===k);
 
   // ── Semáforo (tabla) ──
   const ordenS={Rojo:0,Amarillo:1,Verde:2,Gris:3};
@@ -2311,110 +2663,111 @@ function pasRender(soloFiltro){
     <td>${r.mom?`<span class="dot" style="background:${MOM[r.mom]}"></span>${r.mom}`:'<span class="muted">—</span>'}</td>
     <td>${r.cuad?`<b style="color:${CUAD[r.cuad].c}">${r.cuad}</b>`:'—'}</td><td>${r.evol}</td><td class="pas-com">${segEsc(pasComentario(r))}</td></tr>`).join('');
 
+  const abiertos=new Set([...box.querySelectorAll('details[open]')].map(d=>d.id));
   box.innerHTML=`
   <div class="pas-head">
     <div class="pas-kicker">Categoría ${D.catId} → ${PASAJE.destino}</div>
     <h3 class="pas-h">Cómo llega la ${D.catId} a Novena desde lo físico</h3>
-    <p class="pas-intro">Tamaño, crecimiento, maduración, masa magra (una aproximación a la fuerza) y grasa, con las tres mediciones de 2026 (${D.ses.map(s=>s+(D.fe[s]?' ('+D.fe[s].getDate()+'/'+(D.fe[s].getMonth()+1)+')':'')).join(', ')}). Sirve para dar contexto a las decisiones, no para reemplazarlas. Tocá cualquier jugador para ver su ficha.</p>
+    <p class="pas-intro">Tamaño, crecimiento, maduración, masa magra y grasa, con ${D.ses.length} ${D.ses.length===1?'medición':'mediciones'} (${D.ses.map(s=>s+(D.fe[s]?' ('+D.fe[s].getDate()+'/'+(D.fe[s].getMonth()+1)+')':'')).join(', ')}). La página responde tres preguntas; tocá cualquier tema para ver el detalle y cualquier jugador para ver su ficha.</p>
     <div class="pas-lema">Más desarrollado hoy no es lo mismo que mejor jugador.<span>La antropometría da contexto físico; no mide técnica, inteligencia de juego ni actitud.</span></div>
   </div>
-  <div class="stat-cards-grid pas-kpis">${kpis}</div>
-  <p class="seg-ref-note" style="margin:-6px 0 18px">Las medias de cada fecha comparan grupos que no son exactamente los mismos (ausencias e incorporaciones).</p>
+  <nav class="pas-qnav" aria-label="Las tres preguntas">${[['pasQ1','¿Cómo está mi grupo?'],['pasQ2','¿Quién necesita algo?'],['pasQ3','¿Qué hago esta semana?']].map(([id,t],i)=>`<button type="button" class="pas-qbtn" data-go="${id}"><span>${i+1}</span>${t}</button>`).join('')}</nav>
   ${filtros}
 
-  <section class="pas-sec"><div class="pas-sec-n">1</div><h3 class="pas-sec-t">Mapa de proyección física</h3>
-    ${qm(`Cada punto es un jugador. Hacia la derecha, los que ya están en su pico de crecimiento o cerca; hacia la izquierda, a los que todavía les falta. Hacia arriba, los más altos del plantel. El color es el semáforo y el tamaño, la masa magra para su talla.`)}
-    <div class="chart-card-full"><div class="pas-map-wrap"><canvas id="pasMapa" aria-label="Mapa de proyección física"></canvas></div>
-      <div class="chart-card-legend">${Object.entries(SEM).filter(([k])=>k!=='Gris').map(([k,v])=>`<div class="evolucion-legend-item"><span class="evolucion-legend-dot" style="background:${v.c}"></span>${v.t}</div>`).join('')}<div class="evolucion-legend-item muted">Punto más grande = más masa magra para su talla</div></div>
-      <p class="seg-ref-note">Línea vertical: medio año antes del pico estimado (ecuación de Mirwald, margen ±0,5–1 año). Línea horizontal: talla promedio del plantel en ${L}.</p></div>
-    <div class="pas-cuads">${cuadCards}</div>
-    <div class="inf-conclusion">De los ${novena.length} jugadores que ya tienen la talla media de la Novena de River, ${novena.length-novA.length} son grandes porque ya maduraron (cuadrante B)${novA.length?` y ${novA.length===1?'solo uno':novA.length} todavía no ${novA.length===1?'llegó':'llegaron'} a su pico: <b>${lista(novA.map(r=>r.name))}</b>`:''}. ${rojosB.length} de los ${rojos.length} jugadores en rojo están en el cuadrante B: su ventaja física actual convive con exceso de grasa.</div>
-    <h4 class="pas-sub">Destacados</h4><div class="pas-dests">${destacados}</div>
-    ${qh(`Este mapa no dice quién va a ser jugador. Dice quién tiene hoy una ventaja física prestada por la maduración (B) y quién la tiene por delante (A y C). Usarlo para no confundir "más desarrollado" con "mejor".`)}
-  </section>
+  <section class="pas-q" id="pasQ1">
+    <div class="pas-q-h"><span class="pas-sec-n">1</span><h3 class="pas-q-t">¿Cómo está mi grupo?</h3></div>
+    <div class="inf-conclusion">De ${tot} jugadores, ${n} se midieron en ${L}. <b>${nEn} están en pleno estirón</b> y ${nAntes} todavía no llegaron${nDesp?`; ${nDesp} ya lo pasaron`:''}. ${medVel!=null?`El chico típico crece ${segFmt(medVel)} cm por año. `:''}El <b>${pc(est['Adecuado'],nEst)}% tiene peso adecuado para su talla</b> y ${nOpt} de ${n} tienen la grasa en zona óptima.</div>
+    <div class="stat-cards-grid pas-kpis">${kpis}</div>
 
-  <section class="pas-sec"><div class="pas-sec-n">2</div><h3 class="pas-sec-t">¿Cómo llegan a Novena? Comparación con River Plate 2022</h3>
-    ${qm(`La talla y el peso del plantel frente a una inferior de élite: River 10ª (chicos de su misma edad) y River 9ª (la Novena, un año mayores). Datos de la tesis de M. Pudelka (UNLP, 2026).`)}
-    <div class="pas-two">
-      <div class="chart-card-full"><div class="chart-card-title">Talla y peso promedio</div><div class="chart-card-subtitle">Media ± 1 desvío estándar</div><div style="height:260px"><canvas id="pasRiverBar"></canvas></div>${tablaRiver}</div>
-      <div class="chart-card-full"><div class="chart-card-title">Cada jugador frente a River</div><div class="chart-card-subtitle">Rectángulos: media ± 1 DE de River 10ª y 9ª. Color: momento madurativo.</div><div style="height:330px"><canvas id="pasRiverScatter"></canvas></div>
-        <div class="chart-card-legend">${Object.entries(MOM).filter(([k])=>cnt(M,r=>r.mom===k)).map(([k,v])=>`<div class="evolucion-legend-item"><span class="evolucion-legend-dot" style="background:${v}"></span>${k}</div>`).join('')}</div></div>
-    </div>
-    <div class="inf-conclusion">Frente a chicos de su misma edad de una inferior de élite (River 10ª), la ${D.catId} está casi a la par en promedio: ${pasSigno(tL-RV.r10.talla[0],0)} cm de talla y ${pasSigno(pL-RV.r10.peso[0],0)} kg de peso. La brecha grande aparece contra la Novena de River: ${pasSigno(tL-RV.r9.talla[0],0)} cm y ${pasSigno(pL-RV.r9.peso[0],0)} kg. Gran parte de esa diferencia es tiempo: ${nAntes} chicos todavía no llegaron al estirón. Ya tienen la talla media de esa Novena: ${novDe||'ninguno'}.</div>
-    <div class="pas-two">
-      <div class="chart-card-full"><div class="chart-card-title">Estado nutricional (IMC para la edad)</div><div class="chart-card-subtitle">Riestra: una categoría · River: todas las categorías 2022 (bajo peso no informado)</div>
+    ${det('mapa','Tamaño y maduración',`${cuadN('A')} grandes con el pico por delante · ${cuadN('B')} grandes porque ya maduraron · ${cuadN('C')} chicos hoy con el pico por delante`,`
+      ${qm(`Cada punto es un jugador. Hacia la derecha, los que ya están en su pico de crecimiento o cerca; hacia la izquierda, a los que todavía les falta. Hacia arriba, los más altos del plantel. El color es el semáforo y el tamaño, la masa magra para su talla.`)}
+      <div class="chart-card-full"><div class="pas-map-wrap"><canvas id="pasMapa" aria-label="Mapa de proyección física"></canvas></div>
+        <div class="chart-card-legend">${Object.entries(SEM).filter(([k])=>k!=='Gris').map(([k,v])=>`<div class="evolucion-legend-item"><span class="evolucion-legend-dot" style="background:${v.c}"></span>${v.t}</div>`).join('')}<div class="evolucion-legend-item muted">Punto más grande = más masa magra para su talla</div></div>
+        <p class="seg-ref-note">Línea vertical: medio año antes del pico estimado (ecuación de Mirwald, margen ±0,5–1 año). Línea horizontal: talla promedio del plantel en ${L}.</p></div>
+      <div class="pas-cuads">${cuadCards}</div>
+      <div class="inf-conclusion">De los ${novena.length} jugadores que ya tienen la talla media de la Novena de River, ${novena.length-novA.length} son grandes porque ya maduraron (cuadrante B)${novA.length?` y ${novA.length===1?'solo uno':novA.length} todavía no ${novA.length===1?'llegó':'llegaron'} a su pico: <b>${lista(novA.map(r=>r.name))}</b>`:''}. ${rojosB.length} de los ${rojos.length} jugadores en rojo están en el cuadrante B: su ventaja física actual convive con exceso de grasa.</div>
+      <div class="pas-two">
+        <div class="chart-card-full"><div class="chart-card-title">Edad estimada del pico de crecimiento</div><div class="chart-card-subtitle">Franja rosada: antes de 13 años · celeste: después de 15${phvM!=null?` · línea: promedio ${segFmt(phvM)}`:''}</div><div style="height:150px"><canvas id="pasPhv"></canvas></div>
+          <p class="pas-p">${phvs.length>1?`Entre el que madura antes y el que madura después hay ${segFmt(Math.max(...phvs)-Math.min(...phvs))} años de diferencia biológica, aunque tengan la misma edad. `:''}Comparar a uno con otro en lo físico es comparar edades biológicas distintas.</p></div>
+        <div class="chart-card-full"><div class="chart-card-title">Mes de nacimiento</div><div class="chart-card-subtitle">Línea punteada: lo esperado si fuera parejo</div><div style="height:150px"><canvas id="pasTri"></canvas></div>
+          <p class="pas-p">Efecto de la edad relativa: los nacidos de octubre a diciembre (${lista(R.filter(r=>r.tri===4).map(r=>pasCorto(r.name)))||'ninguno'}) compiten con hasta 11 meses menos de vida que los de enero.</p></div>
+      </div>
+      ${qh(`Este mapa no dice quién va a ser jugador. Dice quién tiene hoy una ventaja física prestada por la maduración (B) y quién la tiene por delante (A y C). Usarlo para no confundir "más desarrollado" con "mejor".`)}`)}
+
+    ${det('crec','Crecimiento',vels.length?`El chico típico crece ${segFmt(medVel)} cm por año${lentos.length?` · ${lentos.length} con crecimiento lento`:''}${sinVel.length?` · ${sinVel.length} sin dato todavía`:''}`:`Todavía no hay ${VEL_MIN_MESES} meses entre mediciones`,`
+      ${qm(`Cuántos centímetros por año crece cada jugador, entre su primera y su última medición. Solo se calcula con ${VEL_MIN_MESES} meses o más de diferencia: con menos tiempo, el error de medición y la época del año pesan demasiado. Franja verde: 5 a 10 cm por año. Barras rayadas: valores a revisar.`)}
+      ${vels.length?`<div class="chart-card-full"><div style="height:${Math.max(360,vels.length*17)}px"><canvas id="pasVel"></canvas></div></div>`:''}
+      <div class="inf-conclusion">${vels.length?`La mitad del plantel crece ${segFmt(medVel)} cm por año o más. `:''}${lentos.length?`Crecimiento lento (menos de 3 cm por año): ${lista(lentos)}. `:''}${revisar.length?`Revisar medición: ${lista(revisar)}; una talla que baja es imposible y más de 12 cm por año es poco frecuente. `:''}${sinVel.length?`Sin velocidad todavía, por tener menos de ${VEL_MIN_MESES} meses entre mediciones: ${lista(sinVel)}.`:''}</div>
+      ${estanc?`<div class="box-alerta"><b>Crecimiento lento (alerta suave).</b><ul>${estanc}</ul><p>Ninguno es alarma por sí solo. Se confirma en la próxima medición.</p></div>`:''}`)}
+
+    ${det('grasa','Peso y grasa',`${pc(est['Adecuado'],nEst)}% con peso adecuado · ${nOpt} de ${n} con grasa óptima · ${nExc} en exceso`,`
+      ${qm(`Dos miradas que se complementan. El IMC para la edad compara el peso con la talla (criterios SAP). Los pliegues miden la grasa directamente: en un chico musculoso el IMC puede dar alto con poca grasa.`)}
+      <div class="chart-card-full"><div class="chart-card-title">Peso para la talla (IMC para la edad)</div><div class="chart-card-subtitle">Riestra: esta categoría · River: todas las categorías 2022 (bajo peso no informado)</div>
         <div class="vg-rows" style="margin-top:12px">${barraEst(est,nEst,`Riestra ${D.catId}`,`${L} · n=${nEst}`)}${barraEst(riverEst,riverTot,'River 2022','todas las categorías',true)}</div>
-        <div class="chart-card-legend" style="margin-top:10px">${ESTADOS.map(e=>`<div class="evolucion-legend-item"><span class="evolucion-legend-dot" style="background:${ZONA[e.z].color}"></span>${e.k}</div>`).join('')}</div>
-        <p class="pas-p">La diferencia más marcada no es el tamaño, es la grasa: ${pc(est['Obesidad'],nEst)}% de obesidad por IMC contra ${RV.estado['Obesidad']}% en River. Es lo que más rápido se puede corregir y la mejor forma de achicar la brecha física antes de Novena sin esperar al crecimiento.</p></div>
+        <div class="chart-card-legend" style="margin-top:10px">${ESTADOS.map(e=>`<div class="evolucion-legend-item"><span class="evolucion-legend-dot" style="background:${ZONA[e.z].color}"></span>${e.k}</div>`).join('')}</div></div>
+      <div class="inf-conclusion">El promedio de grasa del plantel ${Math.abs(dFL)<1?'no cambió':dFL<0?'bajó':'subió'} en el año (${pasSigno(dFL)} mm en los mismos ${coFL.length} chicos)${bajaron.length||subieron.length?`, pero esconde movimientos fuertes: ${lista(bajaron.map(r=>`${pasCorto(r.name)} bajó ${segFmt(-r.dPl,0)} mm`))}${subieron.length?`${bajaron.length?'; ':''}${lista(subieron.map(r=>`${pasCorto(r.name)} subió ${segFmt(r.dPl,0)}`))}`:''}`:''}. Hoy ${nOpt} de ${n} están en zona óptima y ${nExc} en exceso.</div>
+      <button type="button" class="viewer-close" onclick="catMostrar('${D.catId}','pliegues')">Ver la subpestaña Pliegues →</button>
+      ${qh(`En Novena el juego es más intenso. El exceso de grasa es "peso muerto" que penaliza aceleraciones, saltos y repetición de esfuerzos: mejorar la composición corporal es la forma más rápida de achicar la brecha física sin esperar al crecimiento.`)}`)}
+
+    ${det('magra','Masa magra (una aproximación a la fuerza)',topMlg.length?`Los que más ganaron: ${lista(topMlg.slice(0,3))}`:'Sin datos suficientes',`
+      ${qm(`En 2026 no hubo tests de fuerza. Esto es una estimación: masa libre de grasa = peso − grasa, con el % de grasa calculado por la ecuación de Slaughter (pliegues tríceps y pierna). Incluye músculo, hueso, órganos y agua: es un indicador del "motor" disponible, no una medición de fuerza.`)}
+      <div class="chart-card-full"><div class="chart-card-title">Peso ganado en el año: ¿masa magra o grasa?</div><div class="chart-card-subtitle">Entre la primera medición con pliegues y ${L}. Verde: masa magra · terracota: masa grasa (hacia abajo si bajó)</div>
+        <div style="height:${Math.max(360,conMlg.length*17)}px"><canvas id="pasMlg"></canvas></div></div>
+      <div class="inf-conclusion">Los que más masa magra ganaron: ${lista(topMlg)}. ${pocos.length?`Poca ganancia, a confirmar: ${lista(pocos)}.`:''} ${masGrasa.length?`Sumaron grasa a un ritmo parecido al de la masa magra: ${lista(masGrasa)}.`:''}</div>
+      ${qh(`Ganar masa magra mientras se crece es lo esperable y deseable. En jugadores con mucha grasa la ecuación tiende a sobrestimar la masa magra. Para saber quién es realmente fuerte o potente hay que sumar tests (salto, sprint): está propuesto para 2027.`)}`)}
+
+    ${det('river','Comparación con River Plate 2022',`Frente a River 10ª: ${pasSigno(tL-RV.r10.talla[0],0)} cm y ${pasSigno(pL-RV.r10.peso[0],0)} kg · frente a River 9ª: ${pasSigno(tL-RV.r9.talla[0],0)} cm y ${pasSigno(pL-RV.r9.peso[0],0)} kg`,`
+      ${qm(`La talla y el peso del plantel frente a una inferior de élite: River 10ª (chicos de su misma edad) y River 9ª (la Novena, un año mayores). Datos de la tesis de M. Pudelka (UNLP, 2026).`)}
+      <div class="pas-two">
+        <div class="chart-card-full"><div class="chart-card-title">Talla y peso promedio</div><div class="chart-card-subtitle">Media ± 1 desvío estándar</div><div style="height:260px"><canvas id="pasRiverBar"></canvas></div>${tablaRiver}</div>
+        <div class="chart-card-full"><div class="chart-card-title">Cada jugador frente a River</div><div class="chart-card-subtitle">Rectángulos: media ± 1 DE de River 10ª y 9ª. Color: momento madurativo.</div><div style="height:330px"><canvas id="pasRiverScatter"></canvas></div>
+          <div class="chart-card-legend">${Object.entries(MOM).filter(([k])=>cnt(M,r=>r.mom===k)).map(([k,v])=>`<div class="evolucion-legend-item"><span class="evolucion-legend-dot" style="background:${v}"></span>${k}</div>`).join('')}</div></div>
+      </div>
+      <div class="inf-conclusion">Frente a chicos de su misma edad de una inferior de élite (River 10ª), la ${D.catId} está casi a la par en promedio: ${pasSigno(tL-RV.r10.talla[0],0)} cm de talla y ${pasSigno(pL-RV.r10.peso[0],0)} kg de peso. La brecha grande aparece contra la Novena de River: ${pasSigno(tL-RV.r9.talla[0],0)} cm y ${pasSigno(pL-RV.r9.peso[0],0)} kg. Gran parte de esa diferencia es tiempo: ${nAntes} chicos todavía no llegaron al estirón. Ya tienen la talla media de esa Novena: ${novDe||'ninguno'}. La diferencia más marcada no es el tamaño sino la grasa: ${pc(est['Obesidad'],nEst)}% de obesidad por IMC contra ${RV.estado['Obesidad']}% en River.</div>
       <div class="chart-card-full pas-tesis"><div class="chart-card-title">Lo que dice la tesis y le sirve al técnico</div><ol>
         <li>En River, 10ª, 9ª y 8ª (13 a 15 años) son las divisiones donde más cambia el cuerpo: un <b>período crítico de especialización morfológica</b>. La ${D.catId} entra justo en esa ventana.</li>
         <li>Entre 2002 y 2022 los juveniles de River se volvieron más altos, con más masa muscular y menos grasa subcutánea: <b>el estándar de los clubes de Primera sube</b>.</li>
         <li>La tesis no midió maduración biológica. Riestra sí la mide: es una ventaja para no confundir maduración temprana con talento.</li></ol>
         <p class="seg-ref-note">Todavía no se puede comparar con River la masa muscular, la masa adiposa ni los índices de Kerr (hacen falta perímetros y diámetros), ni la Σ6 pliegues (la tesis no publica esos valores en la presentación).</p></div>
-    </div>
-    <div class="pas-two">
-      <div class="chart-card-full"><div class="chart-card-title">Edad estimada del pico de crecimiento</div><div class="chart-card-subtitle">Franja rosada: antes de 13 años · celeste: después de 15 · línea: promedio ${segFmt(phvM)}</div><div style="height:150px"><canvas id="pasPhv"></canvas></div>
-        <p class="pas-p">En la misma categoría hay chicos que ya pasaron su estirón y otros a los que les faltan más de dos años. Comparar a uno con otro en lo físico es comparar edades biológicas distintas.</p></div>
-      <div class="chart-card-full"><div class="chart-card-title">Mes de nacimiento</div><div class="chart-card-subtitle">Línea punteada: lo esperado si fuera parejo</div><div style="height:150px"><canvas id="pasTri"></canvas></div>
-        <p class="pas-p">Efecto de la edad relativa: los nacidos de octubre a diciembre (${lista(R.filter(r=>r.tri===4).map(r=>pasCorto(r.name)))}) compiten con hasta 11 meses menos de vida que los de enero.</p></div>
-    </div>
-    ${qh(`Al arrancar Novena, en los duelos físicos van a estar en desventaja frente a rivales un año más maduros y más seleccionados. Es una comparación de tamaño contra chicos mayores: no mide calidad.`)}
+      ${qh(`Al arrancar Novena, en los duelos físicos van a estar en desventaja frente a rivales un año más maduros y más seleccionados. Es una comparación de tamaño contra chicos mayores: no mide calidad.`)}`)}
   </section>
 
-  <section class="pas-sec"><div class="pas-sec-n">3</div><h3 class="pas-sec-t">Masa magra: la aproximación a la "fuerza"</h3>
-    ${qm(`En 2026 no hubo tests de fuerza. Esto es una estimación: masa libre de grasa = peso − grasa, con el % de grasa calculado por la ecuación de Slaughter (pliegues tríceps y pierna). Incluye músculo, hueso, órganos y agua: es un indicador del "motor" disponible, no una medición de fuerza.`)}
-    <div class="chart-card-full"><div class="chart-card-title">Peso ganado en el año: ¿masa magra o grasa?</div><div class="chart-card-subtitle">Entre la primera medición con pliegues y ${L}. Verde: masa magra · terracota: masa grasa (hacia abajo si bajó)</div>
-      <div style="height:${Math.max(360,conMlg.length*17)}px"><canvas id="pasMlg"></canvas></div></div>
-    <div class="inf-conclusion">Los que más masa magra ganaron: ${lista(topMlg)}. ${pocos.length?`Poca ganancia, a confirmar: ${lista(pocos)}.`:''} ${masGrasa.length?`Sumaron grasa a un ritmo parecido al de la masa magra: ${lista(masGrasa)}.`:''}</div>
-    ${qh(`Ganar masa magra mientras se crece es lo esperable y deseable. En jugadores con mucha grasa la ecuación tiende a sobrestimar la masa magra. Para saber quién es realmente fuerte o potente hay que sumar tests (salto, sprint): está propuesto para 2027.`)}
-  </section>
-
-  <section class="pas-sec"><div class="pas-sec-n">4</div><h3 class="pas-sec-t">Crecimiento</h3>
-    ${qm(`Cuántos centímetros por año crece cada jugador, entre su primera y su última medición. Franja verde: 5 a 10 cm por año. Barras rayadas: valores a revisar.`)}
-    <div class="chart-card-full"><div style="height:${Math.max(360,vels.length*17)}px"><canvas id="pasVel"></canvas></div></div>
-    <div class="inf-conclusion">La mitad del plantel crece ${segFmt(pasMedian(vels))} cm por año o más: muchos están entrando en el estirón. ${lentos.length?`Crecimiento lento (menos de 3 cm por año): ${lista(lentos)}.`:''} ${revisar.length?`Revisar medición: ${lista(revisar)}; una talla que baja es imposible y más de 12 cm por año es poco frecuente.`:''}</div>
-    ${qh(`Los ${nEn} jugadores en pleno estirón: cuidar volúmenes de saltos y sprints, atención a dolores de rodilla y talón (Osgood-Schlatter, Sever) y paciencia con la coordinación, que puede empeorar transitoriamente.`)}
-  </section>
-
-  <section class="pas-sec"><div class="pas-sec-n">5</div><h3 class="pas-sec-t">Grasa corporal (Σ6 pliegues)</h3>
-    ${qm(`La evolución de la grasa está desarrollada en la subpestaña Pliegues. Acá, lo esencial para el pasaje.`)}
-    <div class="inf-conclusion">El promedio de grasa del plantel ${Math.abs(dFL)<1?'no cambió':dFL<0?'bajó':'subió'} en el año (${pasSigno(dFL)} mm en los mismos ${coFL.length} chicos), pero esconde movimientos fuertes: ${lista(bajaron.map(r=>`${pasCorto(r.name)} bajó ${segFmt(-r.dPl,0)} mm`))}${subieron.length?`; ${lista(subieron.map(r=>`${pasCorto(r.name)} subió ${segFmt(r.dPl,0)}`))}`:''}. Hoy ${nOpt} de ${n} están en zona óptima y ${nExc} en exceso.</div>
-    <button type="button" class="viewer-close" onclick="catMostrar('${D.catId}','pliegues')">Ver la subpestaña Pliegues →</button>
-    ${qh(`En Novena el juego es más intenso. El exceso de grasa es "peso muerto" que penaliza aceleraciones, saltos y repetición de esfuerzos: mejorar la composición corporal es la forma más rápida de achicar la brecha física sin esperar al crecimiento.`)}
-  </section>
-
-  <section class="pas-sec"><div class="pas-sec-n">6</div><h3 class="pas-sec-t">Evolución: quién mejoró, quién se estancó, quién retrocedió</h3>
-    ${qm(`Cada jugador según cómo cambiaron sus pliegues y su estado nutricional entre su primera y su última medición del año.`)}
-    <div class="pas-kanban">${kanban}</div>
-    ${una.length?`<p class="seg-ref-note">Con una sola medición: ${lista(una)}.</p>`:''}
-    ${estanc?`<div class="box-alerta"><b>Estancados en lo físico (alerta suave).</b><ul>${estanc}</ul><p>Ninguno es alarma por sí solo: con pocos meses de datos el error pesa mucho. Se confirma en la medición de marzo 2027.</p></div>`:''}
-  </section>
-
-  <section class="pas-sec"><div class="pas-sec-n">7</div><h3 class="pas-sec-t">Semáforo para el pasaje</h3>
-    ${qm(`Estado actual y cómo llegó cada jugador. ${['Verde','Amarillo','Rojo','Gris'].map(k=>`<span class="dot" style="background:${SEM[k].c}"></span>${SEM[k].t}: ${nSem(k)}`).join(' · ')}.`)}
-    <div class="table-card seg-table"><table><thead><tr><th>Jugador</th><th>Estado IMC</th><th class="num">Σ6 ${L.split(' ')[0].toLowerCase()}</th><th>Zona</th><th>Momento</th><th>Cuad.</th><th>Evolución</th><th>Comentario</th></tr></thead><tbody>${filasSem||'<tr><td colspan="8" class="muted">Ningún jugador con estos filtros.</td></tr>'}</tbody></table></div>
+  <section class="pas-q" id="pasQ2">
+    <div class="pas-q-h"><span class="pas-sec-n">2</span><h3 class="pas-q-t">¿Quién necesita algo?</h3></div>
+    ${qm(`Estado actual y cómo llegó cada jugador, ordenados por prioridad. ${['Verde','Amarillo','Rojo','Gris'].map(k=>`<span class="dot" style="background:${SEM[k].c}"></span>${SEM[k].t}: ${nSem(k)}`).join(' · ')}.`)}
+    <div class="table-card seg-table"><table><thead><tr><th>Jugador</th><th>Peso para la talla</th><th class="num">Σ6 ${L.split(' ')[0].toLowerCase()}</th><th>Grasa</th><th>Momento</th><th>Cuad.</th><th>Evolución</th><th>Comentario</th></tr></thead><tbody>${filasSem||'<tr><td colspan="8" class="muted">Ningún jugador con estos filtros.</td></tr>'}</tbody></table></div>
     <p class="seg-ref-note">Verde: peso adecuado + pliegues óptimos + evolución estable o en mejora. Rojo: obesidad, pliegues en exceso o empeoramiento con sobrepeso. Amarillo: el resto. <b>No es un criterio de selección deportiva.</b></p>
+    ${det('evol','Cómo evolucionó cada uno en el año',EVOL.map(([k])=>`${k}: ${nEvol(k)}`).join(' · '),`
+      ${qm(`Cada jugador según cómo cambiaron sus pliegues y su estado nutricional entre su primera y su última medición del año.`)}
+      <div class="pas-kanban">${kanban}</div>
+      ${una.length?`<p class="seg-ref-note">Con una sola medición: ${lista(una)}.</p>`:''}`)}
+    ${det('perfiles','Perfiles a tener en cuenta',destacadosRes,`<div class="pas-dests">${destacados}</div>`)}
   </section>
 
-  <section class="pas-sec"><div class="pas-sec-n">8</div><h3 class="pas-sec-t">Recomendaciones para ${PASAJE.destino}</h3>
-    <div class="pas-reco">
-      <div><h4>Cuerpo técnico</h4><ul><li>Usar el mapa y el semáforo como contexto, no como filtro. Un chico de baja talla y maduración tardía puede estar entre los más altos en dos años.</li><li>Comparar a cada jugador con su propia evolución, no solo con el más desarrollado.</li><li>Considerar actividades agrupadas por maduración (<i>bio-banding</i>) en algunos juegos: los tardíos muestran técnica y los adelantados tienen un desafío real. Es un complemento, no un reemplazo de la categoría.</li></ul></div>
-      <div><h4>Preparación física</h4><ul><li>Antes del estirón: técnica de carrera, coordinación, velocidad y fuerza con el propio peso.</li><li>En el estirón: sostener fuerza y movilidad, controlar volúmenes de impacto, no aumentar todo a la vez.</li><li>Cuadrante B en rojo: capacidad aeróbica y fuerza junto con la intervención nutricional.</li></ul></div>
-      <div><h4>Nutrición y familias</h4><ul><li>Seguimiento individual de los ${rojos.length} en rojo: control de pliegues cada 6–8 semanas y revisión de hábitos con la familia.</li><li>Nadie de la categoría debe hacer dietas restrictivas: el objetivo es la calidad de lo que comen, no comer menos.</li>${R.filter(r=>r.estado==='Bajo peso').map(r=>`<li>${segEsc(r.name)}: asegurar energía suficiente (bajo peso).</li>`).join('')}</ul></div>
-    </div>
-    <div class="box-pasos"><b>Próximos pasos de medición</b><ol>
-      <li><b>Posición</b> de cada jugador (las referencias cambian por puesto). Se carga en la hoja Jugadores de la planilla.</li>
-      <li><b>Tests físicos</b> junto con la antropometría: salto (CMJ), sprint 10 y 30 m, Yo-Yo IR1.</li>
-      <li><b>Perfil ISAK completo</b> (perímetros y diámetros) para los 5 componentes de Kerr y la comparación directa con River.</li>
-      <li><b>Talla de los padres</b> para estimar la talla adulta (Khamis-Roche), más precisa que la ecuación actual.</li>
-      <li><b>Referencia propia:</b> medir la Novena actual de Riestra (cat. 2012).</li>
-      <li>Próxima medición: <b>marzo 2027</b>, mismo protocolo.</li></ol></div>
+  <section class="pas-q" id="pasQ3">
+    <div class="pas-q-h"><span class="pas-sec-n">3</span><h3 class="pas-q-t">¿Qué hago esta semana?</h3></div>
+    ${qm(`Chicos de la misma edad están en momentos de crecimiento distintos. Lo que conviene para cada grupo, con sus nombres.`)}
+    <div class="pas-acts">${acciones}</div>
+    ${det('plan',`Plan para ${PASAJE.destino}`,'Cuerpo técnico · preparación física · nutrición · próximos pasos de medición',`
+      <div class="pas-reco">
+        <div><h4>Cuerpo técnico</h4><ul><li>Usar el mapa y el semáforo como contexto, no como filtro. Un chico de baja talla y maduración tardía puede estar entre los más altos en dos años.</li><li>Comparar a cada jugador con su propia evolución, no solo con el más desarrollado.</li><li>Considerar actividades agrupadas por maduración (<i>bio-banding</i>) en algunos juegos: los tardíos muestran técnica y los adelantados tienen un desafío real. Es un complemento, no un reemplazo de la categoría.</li></ul></div>
+        <div><h4>Preparación física</h4><ul><li>Antes del estirón: técnica de carrera, coordinación, velocidad y fuerza con el propio peso.</li><li>En el estirón: sostener fuerza y movilidad, controlar volúmenes de impacto, no aumentar todo a la vez.</li><li>Cuadrante B en rojo: capacidad aeróbica y fuerza junto con la intervención nutricional.</li></ul></div>
+        <div><h4>Nutrición y familias</h4><ul><li>Seguimiento individual de los ${rojos.length} en rojo: control de pliegues cada 6–8 semanas y revisión de hábitos con la familia.</li><li>Nadie de la categoría debe hacer dietas restrictivas: el objetivo es la calidad de lo que comen, no comer menos.</li>${R.filter(r=>r.estado==='Bajo peso').map(r=>`<li>${segEsc(r.name)}: asegurar energía suficiente (bajo peso).</li>`).join('')}</ul></div>
+      </div>
+      <div class="box-pasos"><b>Próximos pasos de medición</b><ol>
+        <li><b>Posición</b> de cada jugador (las referencias cambian por puesto). Se carga en la hoja Jugadores de la planilla.</li>
+        <li><b>Tests físicos</b> junto con la antropometría: salto (CMJ), sprint 10 y 30 m, Yo-Yo IR1.</li>
+        <li><b>Perfil ISAK completo</b> (perímetros y diámetros) para los 5 componentes de Kerr y la comparación directa con River.</li>
+        <li><b>Talla de los padres</b> para estimar la talla adulta (Khamis-Roche), más precisa que la ecuación actual.</li>
+        <li><b>Referencia propia:</b> medir la Novena actual de Riestra (cat. 2012).</li>
+        <li>Próxima medición: <b>marzo 2027</b>, mismo protocolo.</li></ol></div>`)}
   </section>
 
   <details class="pas-met"><summary>Metodología y notas</summary>
     <ul>
       <li>Mediciones ISAK: talla, talla sentado, peso y 6 pliegues (tríceps, subescapular, supraespinal, abdominal, muslo frontal, pierna medial).</li>
-      <li>Estado nutricional: IMC para la edad, OMS 2007 (bajo peso &lt;P3; adecuado P3–P85; sobrepeso P85–P97; obesidad ≥P97). Tamizaje, no diagnóstico. Percentil de talla: SAP (Lejarraga y col., 2009).</li>
+      <li>${CRIT.texto} Tamizaje, no diagnóstico. No se usa el peso para la edad: después de los 10 años no es un buen indicador.</li>
+      <li>Velocidad de crecimiento: (última talla − primera talla) / años entre ambas. Solo se calcula con ${VEL_MIN_MESES} meses o más entre mediciones.</li>
       <li>Maduración: offset madurativo de Mirwald y col. (2002) con los datos de ${L}. La ecuación acerca a todos al promedio (a los tempranos les asigna un pico algo más tardío y a los tardíos uno algo más temprano), así que los extremos son conservadores. Margen ±0,5–1 año. Antes del estirón: offset &lt; −1; en el estirón: −1 a +1.</li>
       <li>Cuadrantes: corte vertical en ${segFmt(PASAJE.corteX)} años respecto del pico y horizontal en la talla promedio del plantel (z = 0).</li>
       <li>% grasa: Slaughter y col. (1988), %G = 0,735 × (tríceps + pierna) + 1,0. Masa libre de grasa = peso × (1 − %G/100). IMLG = MLG / talla². Error individual alto: sirve para seguir tendencias.</li>
@@ -2423,7 +2776,10 @@ function pasRender(soloFiltro){
     </ul></details>`;
 
   box.innerHTML=box.innerHTML.replace(/\.\.(?=[\s<])/g,'.');
+  abiertos.forEach(id=>{const d=document.getElementById(id); if(d) d.open=true;});
   box.querySelectorAll('.pas-open').forEach(b=>b.addEventListener('click',()=>pasFicha(b.dataset.key)));
+  box.querySelectorAll('.pas-qbtn').forEach(b=>b.addEventListener('click',()=>document.getElementById(b.dataset.go)?.scrollIntoView({behavior:'smooth',block:'start'})));
+  box.querySelectorAll('details.pas-det').forEach(d=>d.addEventListener('toggle',()=>{ if(d.open) pasCharts.forEach(c=>{try{c.resize();}catch(e){}}); }));
   pasGraficos(visM);
 }
 
@@ -2446,8 +2802,8 @@ function pasComentario(r){
 function pasGraficos(visM){
   const D=pasData, M=D.med, RV=PASAJE.river, sel=new Set(visM.map(r=>r.key));
   const movil=window.innerWidth<640, base={responsive:true,maintainAspectRatio:false,animation:false};
-  const tick={font:{family:'Inter',size:11},color:'#6B7B72'};
-  const grid={color:'#EEF1EE'};
+  const tick={font:{family:'Figtree',size:11},color:'#4D5A51'};
+  const grid={color:'#EFE8DA'};
   const alfa=(hex,a)=>{const n=parseInt(hex.slice(1),16);return `rgba(${n>>16},${(n>>8)&255},${n&255},${a})`;};
   const clickFicha=(evt,els,chart)=>{ if(els.length){const p=chart.data.datasets[els[0].datasetIndex].data[els[0].index]; if(p&&p.key) pasFicha(p.key);} };
   // 1 · mapa
@@ -2463,9 +2819,9 @@ function pasGraficos(visM){
       z.forEach(([q,x0,y0,x1,y1])=>{ctx.fillStyle=alfa(CUAD[q].c,pasFiltro.cuad&&pasFiltro.cuad!==q?0.03:0.08); ctx.fillRect(x0,y0,x1-x0,y1-y0);
         ctx.fillStyle=alfa(CUAD[q].c,0.95); ctx.font='600 12px Inter'; ctx.textAlign=q==='A'||q==='C'?'left':'right';
         ctx.fillText((a.right-a.left)<520?q:q+' · '+CUAD[q].t,q==='A'||q==='C'?x0+8:x1-8,q==='A'||q==='B'?y0+16:y1-8);});
-      ctx.strokeStyle='#9FACA3'; ctx.setLineDash([4,4]); ctx.beginPath(); ctx.moveTo(cx,a.top); ctx.lineTo(cx,a.bottom); ctx.moveTo(a.left,cy); ctx.lineTo(a.right,cy); ctx.stroke(); ctx.restore();}};
+      ctx.strokeStyle='#69746B'; ctx.setLineDash([4,4]); ctx.beginPath(); ctx.moveTo(cx,a.top); ctx.lineTo(cx,a.bottom); ctx.moveTo(a.left,cy); ctx.lineTo(a.right,cy); ctx.stroke(); ctx.restore();}};
     const etiquetas={id:'pasEtiq',afterDatasetsDraw(ch){ if(movil) return; const {ctx,chartArea:a}=ch, meta=ch.getDatasetMeta(0), puestas=[];
-      ctx.save(); ctx.font='10.5px Inter'; ctx.fillStyle='#2F3E46'; ctx.textBaseline='middle';
+      ctx.save(); ctx.font='10.5px Inter'; ctx.fillStyle='#15211B'; ctx.textBaseline='middle';
       const orden=meta.data.map((el,i)=>({el,p:pts[i]})).filter(o=>sel.has(o.p.key)).sort((x,y)=>y.p.r.zt-x.p.r.zt);
       meta.data.forEach((el,i)=>puestas.push({x0:el.x-el.options.radius,x1:el.x+el.options.radius,y0:el.y-el.options.radius,y1:el.y+el.options.radius}));
       const choca=b=>b.x0<a.left||b.x1>a.right||b.y0<a.top||b.y1>a.bottom||puestas.some(o=>b.x0<o.x1&&b.x1>o.x0&&b.y0<o.y1&&b.y1>o.y0);
@@ -2477,8 +2833,8 @@ function pasGraficos(visM){
       backgroundColor:pts.map(p=>alfa(SEM[p.r.sem].c,sel.has(p.key)?0.85:0.12)),borderColor:pts.map(p=>sel.has(p.key)?'#fff':'transparent'),borderWidth:1.5,
       pointRadius:pts.map(p=>p.r.zi==null?6:Math.max(4,Math.min(13,8+p.r.zi*3))),pointHoverRadius:pts.map(p=>p.r.zi==null?8:Math.max(6,Math.min(15,10+p.r.zi*3)))}]},
       options:{...base,onClick:clickFicha,layout:{padding:{top:4,right:8}},
-        scales:{x:{min:xmin,max:xmax,title:{display:true,text:'Años respecto del pico de crecimiento (negativo = todavía no llegó)',color:'#6B7B72',font:{family:'Inter',size:11}},ticks:{...tick,callback:v=>segFmt(v,1)},grid},
-                y:{min:ymin,max:ymax,title:{display:true,text:'Talla respecto del promedio del plantel',color:'#6B7B72',font:{family:'Inter',size:11}},ticks:{...tick,callback:v=>v===0?'promedio':(v>0?'+':'')+segFmt(v,1)},grid}},
+        scales:{x:{min:xmin,max:xmax,title:{display:true,text:'Años respecto del pico de crecimiento (negativo = todavía no llegó)',color:'#4D5A51',font:{family:'Figtree',size:11}},ticks:{...tick,callback:v=>segFmt(v,1)},grid},
+                y:{min:ymin,max:ymax,title:{display:true,text:'Talla respecto del promedio del plantel',color:'#4D5A51',font:{family:'Figtree',size:11}},ticks:{...tick,callback:v=>v===0?'promedio':(v>0?'+':'')+segFmt(v,1)},grid}},
         plugins:{legend:{display:false},
           datalabels:{display:false},
           tooltip:{callbacks:{label:ctx=>{const r=ctx.raw.r;return [r.name,`Talla ${segFmt(r.o.talla)} cm${r.pctT!=null?' (P'+Math.round(r.pctT)+' para la edad)':''} · ${r.vsNov.toLowerCase()} de River`,`Pico estimado a los ${segFmt(r.phv)} años (${pasSigno(r.mo)} años)`,`Semáforo: ${SEM[r.sem].t}`];}}}}}}));
@@ -2487,14 +2843,14 @@ function pasGraficos(visM){
   const rb=document.getElementById('pasRiverBar');
   if(rb){
     const tL=D.mt, sdT=D.sdt, pL=pasMean(M.map(r=>r.o.peso)), sdP=pasSd(M.map(r=>r.o.peso));
-    const grupos=[{n:'Riestra '+D.catId,t:[tL,sdT],p:[pL,sdP],c:'#354F52'},{n:'River 10ª',t:RV.r10.talla,p:RV.r10.peso,c:'#A9C2B8'},{n:'River 9ª',t:RV.r9.talla,p:RV.r9.peso,c:'#84A98C'}];
-    const whisk={id:'pasWhisk',afterDatasetsDraw(ch){const {ctx}=ch; ctx.save(); ctx.strokeStyle='#2F3E46'; ctx.lineWidth=1.2;
+    const grupos=[{n:'Riestra '+D.catId,t:[tL,sdT],p:[pL,sdP],c:'#2D6A48'},{n:'River 10ª',t:RV.r10.talla,p:RV.r10.peso,c:'#B9CDB8'},{n:'River 9ª',t:RV.r9.talla,p:RV.r9.peso,c:'#8FB79A'}];
+    const whisk={id:'pasWhisk',afterDatasetsDraw(ch){const {ctx}=ch; ctx.save(); ctx.strokeStyle='#15211B'; ctx.lineWidth=1.2;
       ch.data.datasets.forEach((ds,di)=>{ch.getDatasetMeta(di).data.forEach((bar,i)=>{if(ds.data[i]==null) return; const sd=ds.sd[i], y=ch.scales[ds.yAxisID]; const t=y.getPixelForValue(ds.data[i]+sd), b=y.getPixelForValue(ds.data[i]-sd);
         ctx.beginPath(); ctx.moveTo(bar.x,t); ctx.lineTo(bar.x,b); ctx.moveTo(bar.x-5,t); ctx.lineTo(bar.x+5,t); ctx.moveTo(bar.x-5,b); ctx.lineTo(bar.x+5,b); ctx.stroke();});}); ctx.restore();}};
     pasCharts.push(new Chart(rb,{type:'bar',plugins:[whisk],data:{labels:['Talla (cm)','Peso (kg)'],datasets:grupos.map(g=>({label:g.n,data:[g.t[0],null],sd:[g.t[1],0],backgroundColor:g.c,yAxisID:'y',barPercentage:.85,categoryPercentage:.7}))
       .concat(grupos.map(g=>({label:g.n,data:[null,g.p[0]],sd:[0,g.p[1]],backgroundColor:g.c,yAxisID:'y2',barPercentage:.85,categoryPercentage:.7})))},
-      options:{...base,scales:{x:{ticks:tick,grid:{display:false},stacked:false},y:{min:130,max:185,position:'left',ticks:{...tick},grid,title:{display:true,text:'cm',color:'#6B7B72'}},y2:{min:30,max:80,position:'right',ticks:tick,grid:{display:false},title:{display:true,text:'kg',color:'#6B7B72'}}},
-        plugins:{legend:{labels:{font:{family:'Inter',size:11},boxWidth:12,filter:(it,d)=>it.datasetIndex<3}},datalabels:{display:ctx=>ctx.dataset.data[ctx.dataIndex]!=null,anchor:'start',align:'end',offset:4,color:ctx=>ctx.datasetIndex%3===0?'#fff':'#2F3E46',font:{family:'Inter',size:10,weight:'600'},formatter:v=>v==null?'':segFmt(v,1)},
+      options:{...base,scales:{x:{ticks:tick,grid:{display:false},stacked:false},y:{min:130,max:185,position:'left',ticks:{...tick},grid,title:{display:true,text:'cm',color:'#4D5A51'}},y2:{min:30,max:80,position:'right',ticks:tick,grid:{display:false},title:{display:true,text:'kg',color:'#4D5A51'}}},
+        plugins:{legend:{labels:{font:{family:'Figtree',size:11},boxWidth:12,filter:(it,d)=>it.datasetIndex<3}},datalabels:{display:ctx=>ctx.dataset.data[ctx.dataIndex]!=null,anchor:'start',align:'end',offset:4,color:ctx=>ctx.datasetIndex%3===0?'#fff':'#15211B',font:{family:'Figtree',size:10,weight:'600'},formatter:v=>v==null?'':segFmt(v,1)},
           tooltip:{callbacks:{label:ctx=>`${ctx.dataset.label}: ${segFmt(ctx.raw,1)} ± ${segFmt(ctx.dataset.sd[ctx.dataIndex],1)}`}}}}}));
   }
   // 2b · scatter talla vs peso con cajas de River
@@ -2502,13 +2858,13 @@ function pasGraficos(visM){
   if(rs){
     const pts=M.map(r=>({x:r.o.peso,y:r.o.talla,key:r.key,r}));
     const cajas={id:'pasCajas',beforeDatasetsDraw(ch){const {ctx,scales:{x,y}}=ch; ctx.save();
-      [[RV.r10,'#A9C2B8','10ª'],[RV.r9,'#52796F','9ª']].forEach(([g,col,t])=>{const x0=x.getPixelForValue(g.peso[0]-g.peso[1]),x1=x.getPixelForValue(g.peso[0]+g.peso[1]),y0=y.getPixelForValue(g.talla[0]+g.talla[1]),y1=y.getPixelForValue(g.talla[0]-g.talla[1]);
+      [[RV.r10,'#B9CDB8','10ª'],[RV.r9,'#3F7D58','9ª']].forEach(([g,col,t])=>{const x0=x.getPixelForValue(g.peso[0]-g.peso[1]),x1=x.getPixelForValue(g.peso[0]+g.peso[1]),y0=y.getPixelForValue(g.talla[0]+g.talla[1]),y1=y.getPixelForValue(g.talla[0]-g.talla[1]);
         ctx.fillStyle=alfa(col,0.14); ctx.strokeStyle=alfa(col,0.8); ctx.setLineDash([4,3]); ctx.fillRect(x0,y0,x1-x0,y1-y0); ctx.strokeRect(x0,y0,x1-x0,y1-y0);
         const cx=x.getPixelForValue(g.peso[0]),cy=y.getPixelForValue(g.talla[0]); ctx.setLineDash([]); ctx.beginPath(); ctx.moveTo(cx-5,cy); ctx.lineTo(cx+5,cy); ctx.moveTo(cx,cy-5); ctx.lineTo(cx,cy+5); ctx.stroke();
         ctx.fillStyle=col; ctx.font='600 11px Inter'; ctx.fillText('River '+t,x1-48,y0+13);}); ctx.restore();}};
-    pasCharts.push(new Chart(rs,{type:'scatter',plugins:[cajas],data:{datasets:[{data:pts,backgroundColor:pts.map(p=>alfa(MOM[p.r.mom]||'#9FACA3',sel.has(p.key)?0.85:0.12)),
+    pasCharts.push(new Chart(rs,{type:'scatter',plugins:[cajas],data:{datasets:[{data:pts,backgroundColor:pts.map(p=>alfa(MOM[p.r.mom]||'#69746B',sel.has(p.key)?0.85:0.12)),
       borderColor:pts.map(p=>sel.has(p.key)?SEM[p.r.sem].c:'transparent'),borderWidth:2,pointRadius:5.5,pointHoverRadius:8}]},
-      options:{...base,onClick:clickFicha,scales:{x:{title:{display:true,text:'Peso (kg)',color:'#6B7B72'},ticks:tick,grid},y:{title:{display:true,text:'Talla (cm)',color:'#6B7B72'},ticks:tick,grid}},
+      options:{...base,onClick:clickFicha,scales:{x:{title:{display:true,text:'Peso (kg)',color:'#4D5A51'},ticks:tick,grid},y:{title:{display:true,text:'Talla (cm)',color:'#4D5A51'},ticks:tick,grid}},
         plugins:{legend:{display:false},datalabels:{display:false},tooltip:{callbacks:{label:ctx=>{const r=ctx.raw.r;return [r.name,`${segFmt(r.o.talla)} cm · ${segFmt(r.o.peso)} kg`,`vs. River 9ª: talla ${pasSigno(r.z9t,1)} DE, peso ${pasSigno(r.z9p,1)} DE`,`Pico estimado: ${segFmt(r.phv)} años`];}}}}}}));
   }
   // 2c · strip del pico
@@ -2517,9 +2873,9 @@ function pasGraficos(visM){
     const pts=M.filter(r=>r.phv!=null).map((r,i)=>({x:r.phv,y:((i*37)%11)/10-0.5,key:r.key,r}));
     const media=pasMean(pts.map(p=>p.x));
     const band={id:'pasBand',beforeDatasetsDraw(ch){const {ctx,chartArea:a,scales:{x}}=ch; ctx.save();
-      ctx.fillStyle='#F5E1DA'; ctx.fillRect(a.left,a.top,x.getPixelForValue(13)-a.left,a.bottom-a.top);
-      ctx.fillStyle='#E1ECF5'; const x15=x.getPixelForValue(15); ctx.fillRect(x15,a.top,a.right-x15,a.bottom-a.top);
-      ctx.strokeStyle='#2F3E46'; ctx.setLineDash([3,3]); const xm=x.getPixelForValue(media); ctx.beginPath(); ctx.moveTo(xm,a.top); ctx.lineTo(xm,a.bottom); ctx.stroke(); ctx.restore();}};
+      ctx.fillStyle='#F6E0DA'; ctx.fillRect(a.left,a.top,x.getPixelForValue(13)-a.left,a.bottom-a.top);
+      ctx.fillStyle='#E2EBF1'; const x15=x.getPixelForValue(15); ctx.fillRect(x15,a.top,a.right-x15,a.bottom-a.top);
+      ctx.strokeStyle='#15211B'; ctx.setLineDash([3,3]); const xm=x.getPixelForValue(media); ctx.beginPath(); ctx.moveTo(xm,a.top); ctx.lineTo(xm,a.bottom); ctx.stroke(); ctx.restore();}};
     pasCharts.push(new Chart(ph,{type:'scatter',plugins:[band],data:{datasets:[{data:pts,backgroundColor:pts.map(p=>alfa(MOM[p.r.mom],sel.has(p.key)?0.9:0.15)),pointRadius:5,pointHoverRadius:7}]},
       options:{...base,onClick:clickFicha,scales:{x:{min:12.3,max:16.2,ticks:{...tick,callback:v=>segFmt(v,1)},grid},y:{display:false,min:-0.8,max:0.8}},
         plugins:{legend:{display:false},datalabels:{display:false},tooltip:{callbacks:{label:ctx=>`${ctx.raw.r.name}: ${segFmt(ctx.raw.x)} años`}}}}}));
@@ -2528,33 +2884,33 @@ function pasGraficos(visM){
   const tr=document.getElementById('pasTri');
   if(tr){
     const v=[1,2,3,4].map(q=>D.rows.filter(r=>r.tri===q).length), esp=v.reduce((a,b)=>a+b,0)/4;
-    const lin={id:'pasEsp',afterDatasetsDraw(ch){const {ctx,chartArea:a,scales:{y}}=ch; const yy=y.getPixelForValue(esp); ctx.save(); ctx.strokeStyle='#6B7B72'; ctx.setLineDash([3,3]); ctx.beginPath(); ctx.moveTo(a.left,yy); ctx.lineTo(a.right,yy); ctx.stroke(); ctx.restore();}};
-    pasCharts.push(new Chart(tr,{type:'bar',plugins:[lin],data:{labels:['Ene–Mar','Abr–Jun','Jul–Sep','Oct–Dic'],datasets:[{data:v,backgroundColor:['#354F52','#52796F','#84A98C','#A9C2B8'],barPercentage:.6}]},
-      options:{...base,scales:{x:{ticks:tick,grid:{display:false}},y:{beginAtZero:true,grace:'15%',ticks:{...tick,precision:0},grid}},plugins:{legend:{display:false},tooltip:{enabled:false},datalabels:{anchor:'end',align:'top',font:{family:'Inter',size:11,weight:'700'},color:'#2F3E46'}}}}));
+    const lin={id:'pasEsp',afterDatasetsDraw(ch){const {ctx,chartArea:a,scales:{y}}=ch; const yy=y.getPixelForValue(esp); ctx.save(); ctx.strokeStyle='#4D5A51'; ctx.setLineDash([3,3]); ctx.beginPath(); ctx.moveTo(a.left,yy); ctx.lineTo(a.right,yy); ctx.stroke(); ctx.restore();}};
+    pasCharts.push(new Chart(tr,{type:'bar',plugins:[lin],data:{labels:['Ene–Mar','Abr–Jun','Jul–Sep','Oct–Dic'],datasets:[{data:v,backgroundColor:['#2D6A48','#3F7D58','#8FB79A','#B9CDB8'],barPercentage:.6}]},
+      options:{...base,scales:{x:{ticks:tick,grid:{display:false}},y:{beginAtZero:true,grace:'15%',ticks:{...tick,precision:0},grid}},plugins:{legend:{display:false},tooltip:{enabled:false},datalabels:{anchor:'end',align:'top',font:{family:'Figtree',size:11,weight:'700'},color:'#15211B'}}}}));
   }
   // 3 · masa magra
   const mg=document.getElementById('pasMlg');
   if(mg){
     const rs=D.rows.filter(r=>r.dMlg!=null).sort((a,b)=>b.dMlg-a.dMlg);
     pasCharts.push(new Chart(mg,{type:'bar',data:{labels:rs.map(r=>pasCorto(r.name)),datasets:[
-      {label:'Masa magra',data:rs.map(r=>r.dMlg),backgroundColor:rs.map(r=>alfa('#167F5C',sel.has(r.key)?0.9:0.2)),stack:'s',key:rs.map(r=>r.key)},
-      {label:'Masa grasa',data:rs.map(r=>r.dMg),backgroundColor:rs.map(r=>alfa('#AF5234',sel.has(r.key)?0.85:0.2)),stack:'s'}]},
+      {label:'Masa magra',data:rs.map(r=>r.dMlg),backgroundColor:rs.map(r=>alfa('#2D6A48',sel.has(r.key)?0.9:0.2)),stack:'s',key:rs.map(r=>r.key)},
+      {label:'Masa grasa',data:rs.map(r=>r.dMg),backgroundColor:rs.map(r=>alfa('#B83A28',sel.has(r.key)?0.85:0.2)),stack:'s'}]},
       options:{...base,indexAxis:'y',onClick:(e,els)=>{if(els.length) pasFicha(rs[els[0].index].key);},
-        scales:{x:{stacked:true,ticks:{...tick,callback:v=>(v>0?'+':'')+segFmt(v,0)},grid,title:{display:true,text:'kg ganados (o perdidos) en el año',color:'#6B7B72'}},y:{stacked:true,ticks:{...tick,autoSkip:false,font:{family:'Inter',size:10.5}},grid:{display:false}}},
-        plugins:{legend:{position:'top',align:'start',labels:{font:{family:'Inter',size:11},boxWidth:12}},datalabels:{display:false},
+        scales:{x:{stacked:true,ticks:{...tick,callback:v=>(v>0?'+':'')+segFmt(v,0)},grid,title:{display:true,text:'kg ganados (o perdidos) en el año',color:'#4D5A51'}},y:{stacked:true,ticks:{...tick,autoSkip:false,font:{family:'Figtree',size:10.5}},grid:{display:false}}},
+        plugins:{legend:{position:'top',align:'start',labels:{font:{family:'Figtree',size:11},boxWidth:12}},datalabels:{display:false},
           tooltip:{callbacks:{label:ctx=>`${ctx.dataset.label}: ${pasSigno(ctx.raw)} kg`,afterBody:items=>{const r=rs[items[0].dataIndex];return [`Peso: ${pasSigno(r.dPeso)} kg`,`${r.meses?Math.round(r.meses)+' meses de seguimiento':''}`];}}}}}}));
   }
   // 4 · velocidad
   const ve=document.getElementById('pasVel');
   if(ve){
     const rs=D.rows.filter(r=>r.vel!=null).sort((a,b)=>b.vel-a.vel);
-    const franja={id:'pasFranja',beforeDatasetsDraw(ch){const {ctx,chartArea:a,scales:{x}}=ch; ctx.save(); ctx.fillStyle='#EEF3F0'; const x0=x.getPixelForValue(5),x1=x.getPixelForValue(10); ctx.fillRect(x0,a.top,x1-x0,a.bottom-a.top); ctx.restore();}};
-    const rayado=(()=>{const c=document.createElement('canvas');c.width=c.height=8;const g=c.getContext('2d');g.strokeStyle='#52796F';g.lineWidth=1.5;g.beginPath();g.moveTo(0,8);g.lineTo(8,0);g.stroke();return g.createPattern(c,'repeat');})();
+    const franja={id:'pasFranja',beforeDatasetsDraw(ch){const {ctx,chartArea:a,scales:{x}}=ch; ctx.save(); ctx.fillStyle='#E9F0E6'; const x0=x.getPixelForValue(5),x1=x.getPixelForValue(10); ctx.fillRect(x0,a.top,x1-x0,a.bottom-a.top); ctx.restore();}};
+    const rayado=(()=>{const c=document.createElement('canvas');c.width=c.height=8;const g=c.getContext('2d');g.strokeStyle='#3F7D58';g.lineWidth=1.5;g.beginPath();g.moveTo(0,8);g.lineTo(8,0);g.stroke();return g.createPattern(c,'repeat');})();
     pasCharts.push(new Chart(ve,{type:'bar',plugins:[franja],data:{labels:rs.map(r=>pasCorto(r.name)),datasets:[{data:rs.map(r=>r.vel),
-      backgroundColor:rs.map(r=>(r.vel<0||r.vel>12)?rayado:alfa('#52796F',sel.has(r.key)?0.9:0.2)),borderColor:'#52796F',borderWidth:rs.map(r=>(r.vel<0||r.vel>12)?1:0)}]},
+      backgroundColor:rs.map(r=>(r.vel<0||r.vel>12)?rayado:alfa('#3F7D58',sel.has(r.key)?0.9:0.2)),borderColor:'#3F7D58',borderWidth:rs.map(r=>(r.vel<0||r.vel>12)?1:0)}]},
       options:{...base,indexAxis:'y',onClick:(e,els)=>{if(els.length) pasFicha(rs[els[0].index].key);},
-        scales:{x:{ticks:{...tick,callback:v=>segFmt(v,0)},grid,title:{display:true,text:'cm por año',color:'#6B7B72'}},y:{ticks:{...tick,autoSkip:false,font:{family:'Inter',size:10.5}},grid:{display:false}}},
-        plugins:{legend:{display:false},datalabels:{anchor:'end',align:ctx=>ctx.raw<0?'start':'end',font:{family:'Inter',size:10},color:'#2F3E46',formatter:v=>segFmt(v,1)},
+        scales:{x:{ticks:{...tick,callback:v=>segFmt(v,0)},grid,title:{display:true,text:'cm por año',color:'#4D5A51'}},y:{ticks:{...tick,autoSkip:false,font:{family:'Figtree',size:10.5}},grid:{display:false}}},
+        plugins:{legend:{display:false},datalabels:{anchor:'end',align:ctx=>ctx.raw<0?'start':'end',font:{family:'Figtree',size:10},color:'#15211B',formatter:v=>segFmt(v,1)},
           tooltip:{callbacks:{label:ctx=>{const r=rs[ctx.dataIndex];return `${segFmt(r.vel)} cm/año · ${Math.round(r.meses)} meses de seguimiento`;}}}}}}));
   }
 }
@@ -2565,8 +2921,8 @@ function pasSpark(vals,labels,zonas,unidad){
   const W=170,H=56,pad=10, vs=pts.map(p=>p.v); let lo=Math.min(...vs),hi=Math.max(...vs);
   if(zonas){lo=Math.min(lo,zonas[0]-8);hi=Math.max(hi,zonas[1]+5);} if(hi-lo<2){lo-=1;hi+=1;}
   const X=i=>pad+(vals.length>1?i/(vals.length-1):0.5)*(W-2*pad), Y=v=>H-6-(v-lo)/(hi-lo)*(H-20);
-  let bg=''; if(zonas){bg=`<rect x="0" y="${Y(zonas[0])}" width="${W}" height="${H-Y(zonas[0])}" fill="#E3F0EA"/><rect x="0" y="${Y(zonas[1])}" width="${W}" height="${Y(zonas[0])-Y(zonas[1])}" fill="#F7ECD9"/><rect x="0" y="0" width="${W}" height="${Y(zonas[1])}" fill="#F5E1DA"/>`;}
-  return `<svg viewBox="0 0 ${W} ${H+14}" width="100%" role="img" aria-label="evolución">${bg}<polyline fill="none" stroke="#354F52" stroke-width="2" points="${pts.map(p=>X(p.i)+','+Y(p.v)).join(' ')}"/>${pts.map(p=>`<circle cx="${X(p.i)}" cy="${Y(p.v)}" r="3.2" fill="#354F52"/><text x="${X(p.i)}" y="${Y(p.v)-6}" text-anchor="middle" font-size="9" fill="#2F3E46" font-family="Inter">${segFmt(p.v,p.v%1?1:0)}</text>`).join('')}${labels.map((l,i)=>`<text x="${X(i)}" y="${H+11}" text-anchor="middle" font-size="8.5" fill="#9FACA3" font-family="Inter">${l.split(' ')[0]}</text>`).join('')}</svg>`;
+  let bg=''; if(zonas){bg=`<rect x="0" y="${Y(zonas[0])}" width="${W}" height="${H-Y(zonas[0])}" fill="#E2EEE3"/><rect x="0" y="${Y(zonas[1])}" width="${W}" height="${Y(zonas[0])-Y(zonas[1])}" fill="#F7EBCF"/><rect x="0" y="0" width="${W}" height="${Y(zonas[1])}" fill="#F6E0DA"/>`;}
+  return `<svg viewBox="0 0 ${W} ${H+14}" width="100%" role="img" aria-label="evolución">${bg}<polyline fill="none" stroke="#2D6A48" stroke-width="2" points="${pts.map(p=>X(p.i)+','+Y(p.v)).join(' ')}"/>${pts.map(p=>`<circle cx="${X(p.i)}" cy="${Y(p.v)}" r="3.2" fill="#2D6A48"/><text x="${X(p.i)}" y="${Y(p.v)-6}" text-anchor="middle" font-size="9" fill="#15211B" font-family="Inter">${segFmt(p.v,p.v%1?1:0)}</text>`).join('')}${labels.map((l,i)=>`<text x="${X(i)}" y="${H+11}" text-anchor="middle" font-size="8.5" fill="#69746B" font-family="Inter">${l.split(' ')[0]}</text>`).join('')}</svg>`;
 }
 function pasLectura(r){
   const q={A:'Grande para su edad y todavía no llegó a su pico',B:'Grande porque ya maduró: ventaja física que se va a achicar',C:'Más chico hoy, con el pico de crecimiento por delante',D:'Más chico y ya en su pico'}[r.cuad]||'';
@@ -2590,25 +2946,25 @@ function pasFicha(key){
       <div class="pas-fchips">${pasChipSem(r.sem)}${r.cuad?`<span class="pas-qchip" style="--qc:${CUAD[r.cuad].c}">${r.cuad} · ${CUAD[r.cuad].t}</span>`:''}${pasBadges(r)}</div></div>
     ${o?`<p class="pas-lect">${pasLectura(r)}</p>
     <div class="pas-minis">
-      ${mini('Talla',`${segFmt(o.talla)} cm`,`${r.pctT!=null?'P'+Math.round(r.pctT)+' para la edad · ':''}${r.vsNov} de River`)}
+      ${mini('Talla',`${segFmt(o.talla)} cm`,`${r.pctT!=null?'P'+Math.round(r.pctT)+' para la edad (SAP) · ':''}${r.vsNov} de River`)}
       ${mini('Peso',`${segFmt(o.peso)} kg`,'')}
-      ${mini('IMC',`${segFmt(r.imc)}`,r.estado||'')}
+      ${mini('IMC',`${segFmt(r.imc)}`,r.estado?`${r.estado}${r.zImc!=null?' · Z '+(r.zImc>0?'+':'')+segFmt(r.zImc):''}`:'')}
       ${mini('Σ6 pliegues',o.pl!=null?`${segFmt(o.pl,0)} mm`:'—',r.zona||'')}
       ${mini('% grasa estimado',r.grasa!=null?`${segFmt(r.grasa)}%`:'—','Slaughter')}
       ${mini('Masa magra',r.mlg!=null?`${segFmt(r.mlg)} kg`:'—',r.imlg!=null?`IMLG ${segFmt(r.imlg)} kg/m²`:'')}
     </div>
     ${r.mo!=null?`<div class="pas-fsec"><h4>Maduración</h4><p>Pico de crecimiento estimado a los <b>${segFmt(r.phv)} años</b>; hoy está a ${segFmt(Math.abs(r.mo))} años ${r.mo<0?'antes':'después'} del pico (${r.mom.toLowerCase()}). Margen de error ±0,5–1 año.</p>
-      <div class="pas-mbar"><span style="flex:2;background:#E1ECF5">Antes del estirón</span><span style="flex:2;background:#F7ECD9">En el estirón</span><span style="flex:1;background:#F5E1DA">Después</span><i style="left:${pos}%"></i></div></div>`:''}
+      <div class="pas-mbar"><span style="flex:2;background:#E2EBF1">Antes del estirón</span><span style="flex:2;background:#F7EBCF">En el estirón</span><span style="flex:1;background:#F6E0DA">Después</span><i style="left:${pos}%"></i></div></div>`:''}
     <div class="pas-fsec"><h4>Evolución en el año</h4><div class="pas-sparks">
       <div><div class="l">Talla (cm)</div>${pasSpark(r.tallas,D.ses)}</div><div><div class="l">Peso (kg)</div>${pasSpark(r.pesos,D.ses)}</div><div><div class="l">Σ6 pliegues (mm)</div>${pasSpark(r.pls,D.ses,c?[c.opt,c.acc]:null)}</div></div>
-      <p>Velocidad de crecimiento: ${r.vel!=null?`<b>${segFmt(r.vel)} cm/año</b> (${Math.round(r.meses)} meses de seguimiento; referencia 5–10)`:'—'}. Cambio en el año: peso ${pasSigno(r.dPeso)} kg · masa magra ${pasSigno(r.dMlg)} kg · masa grasa ${pasSigno(r.dMg)} kg · Σ6 ${pasSigno(r.dPl,0)} mm.</p></div>
+      <p>Velocidad de crecimiento: ${r.vel!=null?`<b>${segFmt(r.vel)} cm/año</b> (${Math.round(r.meses)} meses de seguimiento; referencia 5–10)`:r.velCorta?`todavía no se calcula: hay ${r.mesesT} ${r.mesesT===1?'mes':'meses'} entre su primera y su última medición y hacen falta ${VEL_MIN_MESES}`:'—'}. Cambio en el año: peso ${pasSigno(r.dPeso)} kg · masa magra ${pasSigno(r.dMlg)} kg · masa grasa ${pasSigno(r.dMg)} kg · Σ6 ${pasSigno(r.dPl,0)} mm.</p></div>
     <div class="pas-fsec"><h4>Comparación por posición</h4>${posTxt}</div>`:`<p class="muted">No se midió en ${D.L}.</p>`}
     <div class="pas-fsec"><h4>Datos del cuerpo técnico</h4><div class="pas-ct">
       <div><span>Posición</span>${segEsc(ex.pos)||'<i>completar en la planilla</i>'}</div><div><span>Pie hábil</span>${segEsc(ex.pie)||'<i>completar</i>'}</div>
       <div><span>Talla padre / madre</span>${ex.padre||ex.madre?`${ex.padre?segFmt(ex.padre,0):'—'} / ${ex.madre?segFmt(ex.madre,0):'—'} cm`:'<i>completar</i>'}</div>
       <div><span>Tests físicos 2027</span><i>CMJ, sprint 10 y 30 m, Yo-Yo IR1</i></div>
       <div style="grid-column:1/-1"><span>Observaciones</span>${segEsc(ex.obsCT)||'<i>completar en la hoja Jugadores</i>'}</div></div></div>
-    <div class="pas-factions"><button type="button" class="guia-btn" onclick="document.getElementById('pasFicha').remove();segCurrent='${segEsc(r.key)}';segCatFilter='${D.catId}';showSeguimiento()">Ver percentiles en Seguimiento</button></div>
+    <div class="pas-factions"><button type="button" class="guia-btn" onclick="document.getElementById('pasFicha').remove();segCurrent='${segEsc(r.key)}';segCatFilter='${D.catId}';showSeguimiento()">Ver sus percentiles</button></div>
   </div>`;
   document.body.appendChild(ov);
   const cerrar=()=>{ov.remove();document.removeEventListener('keydown',esc);};
@@ -2644,13 +3000,13 @@ function abrirGuia(paso){
       <h3 id="guiaT">Qué vas a encontrar</h3>
       <dl class="guia-list">
         <div><dt>Inicio</dt><dd>El resumen del plantel, siempre al día.</dd></div>
-        <div><dt>Seguimiento</dt><dd>Buscá un jugador y mirá su peso y talla sobre las curvas de percentilos, o revisá la categoría entera.</dd></div>
-        <div><dt>Informe final</dt><dd>Cómo cambió el estado nutricional de cada categoría a lo largo del año, listo para imprimir.</dd></div>
-        <div><dt>Categorías</dt><dd>Arriba, los informes y planillas. Abajo, los gráficos del grupo.</dd></div>
+        <div><dt>Jugadores</dt><dd>Buscá un jugador y mirá su peso y talla sobre las curvas de percentilos, o revisá la categoría entera.</dd></div>
+        <div><dt>Informe</dt><dd>Cómo cambió el estado nutricional de cada categoría a lo largo del año, listo para imprimir.</dd></div>
+        <div><dt>Categorías</dt><dd>Elegí el año arriba. Primero están los informes y planillas, después los gráficos del grupo.</dd></div>
       </dl>
       <div class="guia-colors">${['dentro','vigilar','encima','debajo'].map(k=>`<span><i style="background:${ZONA[k].color}"></i>${ZONA[k].label}</span>`).join('')}</div>
       <div class="guia-actions"><button type="button" class="guia-btn primary" onclick="guiaGuardar('vista');cerrarGuia()">Entendido</button></div>
-      <div class="guia-foot">Podés volver a verlo con el botón “Guía”, arriba a la derecha.</div>
+      <div class="guia-foot">Podés volver a verlo con el botón “Guía” (el signo de pregunta, arriba).</div>
     </div>`;
   ov.addEventListener('click',e=>{ if(e.target===ov){ guiaGuardar(guiaLeer()||'omitida'); cerrarGuia(); } });
   document.body.appendChild(ov);
