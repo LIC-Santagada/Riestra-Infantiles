@@ -496,6 +496,13 @@ tbody td:first-child{font-weight:600;color:var(--c5)}
 .plantel-table thead th{cursor:pointer}
 .plantel-table thead th:focus-visible{outline:2px solid #fff;outline-offset:-3px}
 .ia{max-width:980px}
+.ia-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;background:var(--card);border:1.5px solid var(--border);border-radius:14px;padding:10px 14px;margin-bottom:22px;max-width:980px}
+.ia-bar-t{font:700 15px var(--serif);color:var(--ink)}
+.ia-btns{display:flex;gap:8px}.ia-btns .guia-btn{flex:none;min-height:42px;padding:8px 18px}
+.ia-hoja{position:absolute;left:0;top:0;width:980px;z-index:-1;background:#fff}
+.ia-pdf{width:980px;max-width:none;background:#fff;padding:4px 8px}
+.ia-pdf .table-card{overflow:visible}.ia-pdf td,.ia-pdf th{white-space:normal;padding:7px 8px;font-size:12px}
+@media(max-width:600px){.ia-btns{width:100%}.ia-btns .guia-btn{flex:1}}
 .ia-top{display:flex;justify-content:space-between;gap:16px;border-bottom:2px solid var(--ink);padding-bottom:12px;margin-bottom:6px}
 .ia-meta{font-size:13px;color:#4D5A51}
 .ia-h{font-family:var(--serif);font-size:19px;font-weight:700;color:var(--ink);margin:26px 0 10px;letter-spacing:-.01em}
@@ -1280,8 +1287,9 @@ function infAuto(catId,data){
   const lentos=A.vel.filter(x=>x.v>=0&&x.v<3).map(x=>x.p.name), revisar=A.vel.filter(x=>x.v<0||x.v>12).map(x=>`${x.p.name} (${segFmt(x.v)})`);
 
   box.innerHTML=`
-    <div class="inf-head"><span></span>
-      <button type="button" class="viewer-close inf-print" onclick="window.print()">Imprimir o guardar PDF</button></div>
+    <div class="inf-head ia-bar"><span class="ia-bar-t">Informe de la categoría ${segEsc(catId)}</span>
+      <span class="ia-btns"><button type="button" class="guia-btn" onclick="window.print()">Imprimir</button>
+      <button type="button" class="guia-btn primary" id="iaPdf" onclick="infDescargarPDF('${segEsc(catId)}')">Descargar PDF</button></span></div>
     <div class="ia">
       <div class="ia-top"><div><div class="pas-kicker">Informe antropométrico</div><h3 class="pas-h">${segEsc(cat.nombre)}</h3>
         <div class="ia-meta">Deportivo Riestra · Fútbol infantil · ${manifest.creador?segEsc(manifest.creador)+' · ':''}actualizado al ${segFmtDate(hoy)}</div></div></div>
@@ -1343,6 +1351,28 @@ function infAuto(catId,data){
     </div>`;
 }
 
+// ── Descargar el informe como PDF (sin pasar por la impresora) ──
+function infCargarLib(){
+  if(window.html2pdf) return Promise.resolve();
+  return new Promise((ok,mal)=>{const sc=document.createElement('script');
+    sc.src='https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js'; sc.onload=ok; sc.onerror=()=>mal(new Error('No se pudo cargar el generador de PDF'));
+    document.head.appendChild(sc);});
+}
+async function infDescargarPDF(catId){
+  const b=document.getElementById('iaPdf'), el=document.querySelector('#catInforme .ia'); if(!el) return;
+  let hoja=null; const txt=b.textContent; b.disabled=true; b.textContent='Armando el PDF…';
+  try{
+    await infCargarLib();
+    const f=new Date(), fecha=`${f.getFullYear()}-${String(f.getMonth()+1).padStart(2,'0')}-${String(f.getDate()).padStart(2,'0')}`;
+    hoja=document.createElement('div'); hoja.className='ia-hoja'; const copia=el.cloneNode(true); copia.classList.add('ia-pdf'); hoja.appendChild(copia); document.body.appendChild(hoja);
+    window.scrollTo(0,0);
+    await html2pdf().set({margin:[20,20,24,20],filename:`Informe_Categoria_${catId}_${fecha}.pdf`,image:{type:'jpeg',quality:0.95},
+      html2canvas:{scale:2,useCORS:true,backgroundColor:'#ffffff',scrollX:0,scrollY:0},
+      jsPDF:{unit:'px',format:[1020,1443],orientation:'portrait',hotfixes:['px_scaling']},
+      pagebreak:{mode:['css','legacy'],avoid:['.ia-pl li','.ia-h','tr','.vg-row','.stat-card','.inf-conclusion','.box-alerta','.pas-lema']}}).from(copia).save();
+  }catch(e){ alert(e.message+'. Probá con el botón Imprimir y elegí "Guardar como PDF".'); }
+  finally{ hoja?.remove(); b.disabled=false; b.textContent=txt; }
+}
 // ── Datos de cada jugador para el informe ──
 function infJugadores(A){
   return A.jug.map(p=>{
