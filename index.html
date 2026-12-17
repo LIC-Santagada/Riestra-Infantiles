@@ -503,6 +503,24 @@ tbody td:first-child{font-weight:600;color:var(--c5)}
 .ia-hoja{position:absolute;left:0;top:0;width:980px;z-index:-1;background:#fff}
 .ia-pdf{width:980px;max-width:none;background:#fff;padding:4px 8px}
 .ia-pdf .ia,.ia-pdf .rv-col{max-width:none;display:block!important}
+/* Comparación con River: tarjetas simples */
+.rv-ia{max-width:980px}
+.rv-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin-bottom:8px}
+.rv-card{background:#fff;border:1.5px solid var(--border);border-radius:14px;padding:14px 16px}
+.rv-card-h{font:700 15px var(--serif);color:var(--ink);margin-bottom:8px}
+.rv-vs{display:flex;align-items:flex-end;justify-content:space-between;gap:8px}
+.rv-vs>div{display:flex;flex-direction:column;min-width:0}
+.rv-vs span{font-size:12px;font-weight:700;color:#4D5A51;text-transform:uppercase;letter-spacing:.06em}
+.rv-vs b{font:800 30px/1.05 var(--serif);color:var(--ink);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.rv-vs-v b{color:#354F52}
+.rv-vs small{font-size:12px;color:#4D5A51}
+.rv-vs-x{align-self:center;font-size:13px;color:#69746B;font-weight:600}
+.rv-vs-v{text-align:right;align-items:flex-end}
+.rv-ver{display:inline-block;margin-top:10px;font:700 13.5px var(--sans);padding:5px 12px;border-radius:999px;background:#E6ECE8;color:#354F52}
+.rv-ver.ojo{background:#F6E0DA;color:#8E2C1E}.rv-ver.bien{background:#E2EEE3;color:#1F5236}.rv-ver.neutro{background:#EFE8DA;color:#4D5A51}
+.rv-ver.sm{margin-top:0;font-size:12.5px;padding:3px 10px}
+.rv-txt{font-size:12.5px;color:#4D5A51;margin-top:8px;line-height:1.45}
+@media print{.rv-card{break-inside:avoid}}
 /* Informe en dos columnas: Riestra | River */
 .ia-dual{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px;align-items:start;
   width:min(1500px,calc(100vw - 56px));position:relative;left:50%;transform:translateX(-50%)}
@@ -1119,6 +1137,7 @@ function showCategory(catId){
     <div id="catPliegues" hidden></div>
     <div id="catPasaje" hidden></div>
     <div id="catInforme" hidden></div>
+    <div id="catRiver" hidden></div>
     <div id="catGeneral">
     <div class="ia-bar" id="catInfBar" hidden><span class="ia-bar-t">Informe de la categoría ${segEsc(String(cat.nombre).replace(/^Categor[ií]a\s*/i,''))}<small class="ia-bar-s">Se arma con las últimas mediciones</small></span>
       <span class="ia-btns"><button type="button" class="guia-btn" onclick="catInforme('${catId}','ver')">Ver</button>
@@ -1153,7 +1172,7 @@ async function catSubtabsInit(catId,vista){
   if(conDatos){ const bar=document.getElementById('catInfBar'); if(bar) bar.hidden=false; }
   if(!jug.length&&!conPasaje&&!conDatos) return;
   nav.hidden=false;
-  const subs=[['general','General']]; if(jug.length) subs.push(['pliegues','Pliegues']); if(conPasaje) subs.push(['pasaje',PASAJE.titulo]); if(conDatos) subs.push(['informe','Informe']);
+  const subs=[['general','General']]; if(jug.length) subs.push(['pliegues','Pliegues']); if(conPasaje) subs.push(['pasaje',PASAJE.titulo]); if(conDatos) subs.push(['informe','Informe'],['river','Comparación con River']);
   if(!subs.some(x=>x[0]===vista)) vista='general';
   nav.innerHTML=subs.map(([k,t])=>
     `<button type="button" role="tab" class="cat-subtab" id="sub-${k}" aria-selected="false" onclick="catMostrar('${catId}','${k}')">${t}</button>`).join('');
@@ -1166,6 +1185,8 @@ function catMostrar(catId,vista){
   g.hidden=vista!=='general'; pl.hidden=vista!=='pliegues'; if(pa) pa.hidden=vista!=='pasaje';
   const inf=document.getElementById('catInforme'); if(inf) inf.hidden=vista!=='informe';
   if(vista==='informe'&&inf&&!inf.dataset.ok){ inf.dataset.ok='1'; segDataPromise.then(d=>infAuto(catId,d)); }
+  const rvb=document.getElementById('catRiver'); if(rvb) rvb.hidden=vista!=='river';
+  if(vista==='river'&&rvb&&!rvb.dataset.ok){ rvb.dataset.ok='1'; segDataPromise.then(d=>rivTab(catId,d)); }
   if(vista==='pliegues'&&!pl.dataset.ok){ pl.dataset.ok='1'; segDataPromise.then(d=>plRender(catId,d)); }
   if(vista==='pasaje'&&pa&&!pa.dataset.ok){ pa.dataset.ok='1'; segDataPromise.then(d=>pasInit(catId,d)); }
 }
@@ -1328,9 +1349,7 @@ function infAuto(catId,data){
   box.innerHTML=`
     <div class="inf-head ia-bar"><span class="ia-bar-t">Informe de la categoría ${segEsc(catId)}</span>
       <span class="ia-btns"><button type="button" class="guia-btn" onclick="window.print()">Imprimir</button>
-      <button type="button" class="guia-btn primary" id="iaPdf" onclick="infDescargarPDF('${segEsc(catId)}')">Descargar PDF</button></span>
-      <span class="rv-sw" role="group" aria-label="Qué ver"><button type="button" class="seg-filter active" aria-pressed="true" onclick="rvVer(this,'r')">Nuestro informe</button><button type="button" class="seg-filter" aria-pressed="false" onclick="rvVer(this,'rv')">Comparativa con River</button></span></div>
-    <div class="ia-dual ver-r">
+      <button type="button" class="guia-btn primary" id="iaPdf" onclick="infDescargarPDF('${segEsc(catId)}')">Descargar PDF</button></span></div>
     <div class="ia">
       <div class="ia-top"><div><div class="pas-kicker">Informe antropométrico</div><h3 class="pas-h">${segEsc(cat.nombre)}</h3>
         <div class="ia-meta">Deportivo Riestra · Fútbol infantil · ${manifest.creador?segEsc(manifest.creador)+' · ':''}actualizado al ${segFmtDate(hoy)}</div></div></div>
@@ -1389,13 +1408,19 @@ function infAuto(catId,data){
 
       <h4 class="ia-h">Criterios</h4>
       <p class="seg-ref-note">${CRIT.texto} Velocidad de crecimiento: solo con ${VEL_MIN_MESES} meses o más entre la primera y la última medición. Tamizaje, no diagnóstico. Más desarrollado hoy no es lo mismo que mejor jugador.</p>
-    </div>
-    <aside class="rv-col">${rivPanel(A)}</aside>
     </div>`;
 }
-function rvVer(b,k){ const d=document.querySelector('#catInforme .ia-dual'); if(!d) return;
-  d.classList.toggle('ver-r',k==='r'); d.classList.toggle('ver-rv',k==='rv');
-  b.parentNode.querySelectorAll('button').forEach(x=>{const on=x===b; x.classList.toggle('active',on); x.setAttribute('aria-pressed',on);}); }
+// Pestaña "Comparación con River"
+function rivTab(catId,data){
+  const box=document.getElementById('catRiver'); if(!box) return;
+  const A=autoDatos(catId,data);
+  if(!A.ses.length){ box.innerHTML='<div class="seg-empty">Todavía no hay mediciones con fecha de esta categoría en la planilla.</div>'; return; }
+  box.innerHTML=`
+    <div class="inf-head ia-bar"><span class="ia-bar-t">Comparación con River · Categoría ${segEsc(catId)}</span>
+      <span class="ia-btns"><button type="button" class="guia-btn" onclick="window.print()">Imprimir</button>
+      <button type="button" class="guia-btn primary" id="rvPdf" onclick="infDescargarPDF('${segEsc(catId)}','#catRiver .ia','rvPdf','Comparacion_River')">Descargar PDF</button></span></div>
+    <div class="ia rv-ia">${rivPanel(A)}</div>`;
+}
 
 const RIVER22_DIV={"8":{"edad":[[15.5,0.2],[15.4,0.2],[15.5,0.2],[15.5,0.2],[15.5,0.2]],"talla":[[174.3,5.5],[178.8,4.3],[175.4,6.9],[173.1,4.7],[172.2,3.1]],"peso":[[66.2,7.8],[74.7,4.9],[68.2,10.2],[62.2,5.0],[66.4,3.8]],"imc":[[21.7,1.8],[23.4,1.8],[22.0,2.1],[20.7,1.2],[22.4,1.1]],"s6":[[43.9,13.5],[53.1,25.7],[47.3,15.4],[40.6,8.2],[39.2,6.6]],"adip":[[14.7,3.0],[17.2,4.3],[15.5,3.8],[13.8,1.8],[13.4,1.5]],"musc":[[31.7,4.1],[36.0,3.7],[32.5,4.8],[29.5,3.0],[32.6,2.4]],"imo":[[3.8,0.4],[3.9,0.2],[3.9,0.5],[3.7,0.4],[3.9,0.4]],"iat2":[[4.8,0.8],[5.4,1.3],[5.0,0.9],[4.6,0.5],[4.5,0.4]],"imt2":[[10.4,1.1],[11.3,1.4],[10.5,1.0],[9.8,0.9],[11.0,0.8]]},"9":{"edad":[[14.5,0.2],[14.5,0.1],[14.5,0.1],[12.8,4.6],[14.5,0.1]],"talla":[[170.9,8.4],[180.3,4.5],[170.3,8.9],[168.2,7.4],[171.4,8.4]],"peso":[[63.0,9.0],[77.5,3.8],[63.2,10.0],[58.6,7.3],[62.4,4.7]],"imc":[[21.5,1.8],[23.8,0.5],[21.6,2.0],[20.6,1.5],[21.3,1.5]],"s6":[[44.1,12.4],[56.3,17.6],[46.7,15.6],[40.7,7.7],[39.4,4.7]],"adip":[[14.0,2.4],[17.7,2.7],[14.2,2.4],[12.9,1.6],[13.4,1.9]],"musc":[[29.8,5.2],[37.4,4.5],[29.8,5.8],[27.3,4.1],[29.6,3.0]],"imo":[[3.7,0.5],[4.0,0.4],[3.7,0.4],[3.6,0.4],[3.8,0.6]],"iat2":[[4.8,0.6],[5.5,1.0],[4.9,0.7],[4.6,0.3],[4.6,0.3]],"imt2":[[10.1,1.2],[11.5,0.8],[10.2,1.3],[9.6,1.0],[10.1,1.3]]},"10":{"edad":[[13.4,0.2],[13.2,0.4],[13.3,0.2],[13.4,0.2],[13.4,0.3]],"talla":[[164.8,8.7],[170.7,10.5],[166.5,7.6],[161.0,9.5],[163.4,5.3]],"peso":[[54.7,9.3],[57.7,11.4],[56.2,8.9],[49.0,7.8],[59.4,7.3]],"imc":[[20.0,2.4],[19.6,1.8],[20.2,1.8],[18.8,1.9],[22.3,3.5]],"s6":[[36.9,16.6],[41.1,7.9],[33.5,11.8],[32.4,8.9],[48.2,32.7]],"adip":[[11.8,2.7],[13.4,2.5],[11.7,2.6],[10.6,2.0],[12.8,3.7]],"musc":[[25.8,5.4],[26.7,6.8],[26.8,5.0],[22.7,4.8],[28.6,4.0]],"imo":[[3.7,0.5],[3.6,0.6],[3.8,0.6],[3.5,0.5],[3.9,0.4]],"iat2":[[4.3,0.8],[4.6,0.5],[4.2,0.7],[4.1,0.5],[4.8,1.5]],"imt2":[[9.4,1.6],[9.0,1.3],[9.6,1.2],[8.7,1.6],[10.8,1.9]]},"11":{"edad":[[12.5,0.2],[12.6,0.1],[12.4,0.3],[12.5,0.1],[12.5,0.2]],"talla":[[155.6,10.2],[164.1,11.4],[158.4,10.0],[150.7,6.5],[155.7,12.3]],"peso":[[44.7,9.1],[51.9,11.2],[48.4,9.2],[39.3,3.3],[44.5,9.9]],"imc":[[18.2,1.7],[19.2,2.3],[19.2,2.0],[17.3,0.7],[18.1,1.7]],"s6":[[40.3,13.1],[55.5,9.5],[42.7,13.7],[36.3,8.8],[38.3,16.8]],"adip":[[11.1,3.0],[14.9,2.5],[11.7,2.9],[9.7,2.1],[10.8,3.2]],"musc":[[19.3,4.6],[21.1,6.1],[21.7,4.9],[16.5,1.3],[19.2,4.6]],"imo":[[3.2,0.3],[3.1,0.4],[3.4,0.4],[3.0,0.3],[3.1,0.3]],"iat2":[[4.5,0.8],[5.5,0.3],[4.6,0.7],[4.2,0.6],[4.4,0.9]],"imt2":[[7.9,1.2],[7.8,1.6],[8.6,1.3],[7.3,0.7],[7.8,1.0]]},"12":{"edad":[[11.5,0.2],[11.4,0.4],[11.5,0.3],[11.5,0.2],[11.6,0.1]],"talla":[[147.7,6.1],[157.2,3.5],[147.2,5.3],[144.1,2.4],[148.0,6.8]],"peso":[[39.8,5.0],[44.8,6.2],[39.4,4.9],[38.2,4.0],[39.5,5.0]],"imc":[[18.2,1.8],[18.1,2.2],[18.2,2.0],[18.4,1.9],[18.0,1.5]],"s6":[[49.4,18.6],[52.9,12.1],[44.8,22.8],[52.3,21.1],[48.5,13.6]],"adip":[[10.5,2.3],[12.6,1.9],[9.9,2.7],[10.1,2.1],[10.6,2.0]],"musc":[[16.5,2.3],[18.3,3.4],[16.5,1.8],[15.9,1.8],[16.3,2.9]],"imo":[[3.1,0.3],[2.9,0.4],[3.1,0.3],[3.2,0.2],[3.1,0.4]],"iat2":[[4.8,0.9],[5.1,0.6],[4.6,1.1],[4.9,1.0],[4.8,0.7]],"imt2":[[7.6,1.0],[7.4,1.3],[7.6,1.0],[7.7,0.8],[7.4,1.1]]},"13":{"edad":[[10.5,0.3],[10.6,0.2],[10.5,0.3],[10.4,0.3],[10.5,0.2]],"talla":[[141.4,6.0],[147.6,6.3],[143.6,6.1],[137.3,4.2],[140.1,4.5]],"peso":[[35.6,4.7],[42.8,4.2],[37.0,4.1],[32.2,3.2],[34.5,3.7]],"imc":[[17.8,1.8],[19.7,2.1],[18.0,2.2],[17.1,1.3],[17.5,1.1]],"s6":[[40.4,18.8],[54.3,33.0],[44.5,20.4],[35.7,9.6],[33.6,17.1]],"adip":[[8.6,2.5],[11.9,4.6],[9.3,1.9],[7.3,1.0],[7.6,2.2]],"musc":[[15.7,2.6],[20.4,2.4],[15.8,2.1],[14.1,2.0],[15.3,1.5]],"imo":[[3.3,0.5],[3.4,0.3],[3.3,0.7],[3.2,0.3],[3.3,0.2]],"iat2":[[4.3,1.0],[5.4,1.8],[4.5,0.9],[3.9,0.6],[3.8,0.9]],"imt2":[[7.8,1.0],[9.4,0.3],[7.7,1.2],[7.5,0.9],[7.8,0.7]]},"14":{"edad":[[9.5,0.3],[9.6,0.2],[9.5,0.2],[9.5,0.3],[9.4,0.4]],"talla":[[136.8,5.8],[142.1,3.0],[138.7,5.4],[134.0,5.4],[134.0,5.4]],"peso":[[32.1,4.1],[36.9,6.0],[31.6,3.3],[31.0,3.2],[31.2,3.5]],"imc":[[17.1,1.5],[18.2,2.7],[16.4,1.2],[17.2,1.0],[17.3,1.0]],"s6":[[38.0,14.5],[54.5,31.2],[34.7,10.0],[31.5,8.6],[36.9,10.1]],"adip":[[7.6,2.0],[10.2,2.6],[7.6,1.7],[6.5,0.7],[7.0,1.5]],"musc":[[13.8,1.9],[15.1,2.8],[13.2,1.6],[13.6,1.9],[13.9,1.7]],"imo":[[3.1,0.4],[3.2,0.4],[2.9,0.2],[3.0,0.3],[3.3,0.5]],"iat2":[[4.0,0.8],[5.0,1.2],[3.9,0.6],[3.6,0.4],[3.9,0.6]],"imt2":[[7.4,0.9],[7.5,1.3],[6.9,1.0],[7.6,0.6],[7.8,0.8]]},"15":{"edad":[[8.6,0.2],[8.6,0.3],[8.7,0.2],[8.6,0.1],[8.5,0.4]],"talla":[[133.0,5.7],[139.3,5.0],[133.7,4.1],[126.9,3.7],[133.0,4.5]],"peso":[[30.6,5.6],[37.7,9.0],[29.9,3.3],[28.2,3.5],[28.0,1.7]],"imc":[[17.2,2.0],[19.2,3.1],[16.7,1.4],[17.5,1.6],[15.8,0.3]],"s6":[[38.1,18.4],[54.0,27.9],[33.4,16.5],[41.2,13.2],[27.8,7.9]],"adip":[[7.2,2.4],[9.6,3.6],[7.0,2.1],[6.5,1.3],[6.1,1.0]],"musc":[[13.0,2.5],[16.2,3.7],[12.8,1.5],[11.8,1.9],[11.8,0.5]],"imo":[[3.0,0.4],[3.3,0.6],[2.9,0.4],[2.9,0.5],[2.9,0.2]],"iat2":[[4.0,1.0],[4.9,1.4],[3.9,1.1],[4.0,0.7],[3.4,0.4]],"imt2":[[7.3,0.9],[8.3,1.3],[7.1,0.8],[7.3,0.9],[6.7,0.3]]}};
 // ═══════════════════════════════════════════
@@ -1459,90 +1484,89 @@ function rivDatos(A){
   return {xs,n:xs.length,edad,div,nivel,edadR:rivEdadDiv(div),vars,est,nE,tE,nT,porPuesto,conPos:xs.some(x=>x.pos),ses:L.label};
 }
 
+// Palabras simples para la diferencia con River (internamente se usa el desvío estándar de River)
+const RIV_PAL={talla:{n:'Altura',pl:['más altos','más bajos'],sg:['más alto','más bajo'],tono:[1,-1]},
+  peso:{n:'Peso',pl:['más pesados','más livianos'],sg:['más pesado','más liviano'],tono:[0,0]},
+  imc:{n:'Peso para la altura (IMC)',pl:['más peso para su altura','menos peso para su altura'],sg:['más peso para su altura','menos peso para su altura'],tono:[-1,0]},
+  s6:{n:'Grasa (suma de 6 pliegues)',pl:['más grasa','menos grasa'],sg:['más grasa','menos grasa'],tono:[-1,1]}};
+function rivGrado(d){ const a=Math.abs(d); return a<0.25?null:a<0.5?'un poco ':a<1?'':'bastante '; }
+function rivVeredicto(k,d,singular){ const g=rivGrado(d); if(g===null) return 'A la par';
+  const t=g+RIV_PAL[k][singular?'sg':'pl'][d>0?0:1]; return t.charAt(0).toUpperCase()+t.slice(1); }
+function rivTono(k,d){ if(rivGrado(d)===null) return 'par'; const t=RIV_PAL[k].tono[d>0?0:1]; return t>0?'bien':t<0?'ojo':'neutro'; }
+
 function rivPanel(A){
   const D=rivDatos(A);
   if(!D) return '<div class="seg-empty">Todavía no hay mediciones con fecha de nacimiento para comparar con River.</div>';
-  const N=RIVER22.niveles[D.nivel], f1=v=>segFmt(v,1), sg=(v,d=1)=>(v>0?'+':v<0?'−':'±')+segFmt(Math.abs(v),d);
+  const N=RIVER22.niveles[D.nivel], f1=v=>segFmt(v,1), sg=v=>(v>0?'+':v<0?'−':'±')+segFmt(Math.abs(v),1);
   const V=k=>D.vars.find(x=>x.k===k), pc=(a,b)=>b?Math.round(a/b*100):0;
   const exc=D.est['Sobrepeso']+D.est['Obesidad'], excR=N.sobre+N.obes;
-  // Resumen en palabras
-  const grado={algo:'diferencia leve',claramente:'diferencia clara',muy:'diferencia grande'};
-  const frase=x=>!x.n?'':(rivTam(x.d)==='a la par'?`<b>${x.t}: a la par</b> con River (${sg(x.dif)} ${x.u})`:`<b>${x.t}: ${x.d>0?'por encima':'por debajo'} de River</b>, ${grado[rivTam(x.d)]} (${sg(x.dif)} ${x.u}; ${sg(x.d,2)} DE)`);
-  const pts=[frase(V('talla')),frase(V('peso')),frase(V('imc'))];
-  if(V('s6').n) pts.push(frase(V('s6'))+`. Parte de esta diferencia puede deberse al plicómetro distinto.`);
-  if(D.nE) pts.push(`<b>Exceso de peso: ${pc(exc,D.nE)}%</b> (sobrepeso ${pc(D.est['Sobrepeso'],D.nE)}% y obesidad ${pc(D.est['Obesidad'],D.nE)}%) contra ${excR}% en River ${N.nombre} (${N.sobre}% y ${N.obes}%).`);
-  if(D.nT) pts.push(`Talla alta para la edad (OMS): ${pc(D.tE.alta,D.nT)}% contra ${N.tAlta}% en River; talla baja: ${pc(D.tE.baja,D.nT)}% contra ${N.tBaja}%.`);
-  // Tira por variable: cada chico en DE respecto de River de su misma edad
-  const X=z=>Math.max(2,Math.min(98,(z+3)/6*100));
-  const tira=x=>{ if(!x.n) return '';
-    const fuera=x.zs.filter(z=>Math.abs(z)>3).length;
-    return `<div class="rv-row">
-      <div class="rv-row-h"><b>${x.t}</b><span class="rv-chip ${rivTam(x.d)==='a la par'?'par':x.k==='talla'?(x.d>0?'bien':'ojo'):(x.d>0?'ojo':'bien')}">${rivTam(x.d)==='a la par'?'A la par':`${sg(x.d,2)} DE`}</span></div>
-      <div class="rv-nums"><span>Riestra <b>${f1(x.m)}</b>${x.sd!=null?` ± ${f1(x.sd)}`:''} ${x.u}</span><span>River <b>${f1(x.mR)}</b> ± ${f1(x.sR)} ${x.u}</span><span class="rv-dif">${sg(x.dif)} ${x.u}</span></div>
-      <div class="rv-strip" role="img" aria-label="${x.t}: cada jugador de Riestra en desvíos respecto de River de su edad">
-        <span class="rv-band"></span><span class="rv-mid"></span>
-        ${x.zs.map(z=>`<i class="rv-dot" style="left:${X(z)}%" title="${sg(z,1)} DE"></i>`).join('')}
-        <em class="rv-mean" style="left:${X(rivMean(x.zs))}%" title="Promedio de Riestra"></em></div>
-      <div class="rv-scale"><span>−3</span><span>−2</span><span>−1</span><span>River</span><span>+1</span><span>+2</span><span>+3 DE</span></div>
-      ${fuera?`<div class="rv-fuera">${fuera} ${fuera===1?'jugador queda':'jugadores quedan'} fuera de la escala (más de 3 DE).</div>`:''}
+  // Resumen en una línea por tema
+  const linea=x=>{ if(!x.n) return ''; const v=rivVeredicto(x.k,x.d);
+    return v==='A la par'?`<b>${RIV_PAL[x.k].n}:</b> están a la par de River.`:`<b>${RIV_PAL[x.k].n}:</b> ${v.toLowerCase()} que River (${sg(x.dif)} ${x.u} en promedio).`; };
+  const pts=['talla','peso','imc','s6'].map(k=>linea(V(k)));
+  if(D.nE) pts.push(`<b>Sobrepeso u obesidad:</b> ${pc(exc,D.nE)}% de nuestros chicos, contra ${excR}% en River.`);
+  if(D.nT) pts.push(`<b>Muy altos para su edad:</b> ${pc(D.tE.alta,D.nT)}% de nuestros chicos, contra ${N.tAlta}% en River.`);
+  // Tarjeta por tema: número de Riestra, número de River y la conclusión en palabras
+  const tarjeta=x=>{ if(!x.n) return '';
+    const zs=D.xs.filter(y=>y.z[x.k]!=null), arriba=zs.filter(y=>y.z[x.k]>0).length;
+    return `<div class="rv-card">
+      <div class="rv-card-h">${RIV_PAL[x.k].n}</div>
+      <div class="rv-vs"><div class="rv-vs-r"><span>Riestra</span><b>${f1(x.m)}</b><small>${x.u}</small></div>
+        <div class="rv-vs-x">vs</div>
+        <div class="rv-vs-v"><span>River</span><b>${f1(x.mR)}</b><small>${x.u}</small></div></div>
+      <div class="rv-ver ${rivTono(x.k,x.d)}">${rivVeredicto(x.k,x.d)}${rivGrado(x.d)!==null?` · ${sg(x.dif)} ${x.u}`:''}</div>
+      <p class="rv-txt">${arriba} de ${zs.length} chicos están por encima del promedio de River para su edad.</p>
     </div>`; };
   const barra=(segs)=>`<div class="vg-bar rv-bars">${segs.filter(s=>s[1]>0).map(([t,v,c,ink])=>`<span style="width:${v}%;background:${c}${ink?';color:'+ink:''}" title="${t}: ${v}%">${v>=8?v+'%':''}</span>`).join('')}</div>`;
   const s6=V('s6');
-  const posTabla=D.conPos?`<div class="table-card seg-table"><table><thead><tr><th>Puesto</th><th class="num">n</th><th class="num">Talla (cm)</th><th class="num">Peso (kg)</th><th class="num">IMC</th></tr></thead><tbody>
-      ${D.porPuesto.filter(r=>r.n).map(r=>{const i=RIVER22.puestoIdx[r.P], R=RIVER22_DIV[D.div];
-        const c=(k,dd=1)=>`${r.m[k]!=null?segFmt(r.m[k],dd):'—'} <span class="muted">/ ${segFmt(R[k][i][0],dd)}</span>`;
+  const R=RIVER22_DIV[D.div], rv=k=>`${segFmt(R[k][0][0])}`;
+  const posTabla=D.conPos?`<div class="table-card seg-table"><table><thead><tr><th>Puesto</th><th class="num">Jugadores</th><th class="num">Altura (cm)</th><th class="num">Peso (kg)</th><th class="num">IMC</th></tr></thead><tbody>
+      ${D.porPuesto.filter(r=>r.n).map(r=>{const i=RIVER22.puestoIdx[r.P];
+        const c=k=>`${r.m[k]!=null?segFmt(r.m[k]):'—'} <span class="muted">/ ${segFmt(R[k][i][0])}</span>`;
         return `<tr><td>${RIVER22.puestoNom[r.P]}</td><td class="num">${r.n}</td><td class="num">${c('talla')}</td><td class="num">${c('peso')}</td><td class="num">${c('imc')}</td></tr>`;}).join('')}
-      </tbody></table></div><p class="seg-ref-note">Riestra / River ${D.div}ª del mismo puesto.</p>`
-    :`<p class="seg-ref-note" style="margin-top:0">Cuando se cargue la posición de cada jugador en la hoja "Jugadores" de la planilla, acá aparece la comparación con los arqueros, defensores, volantes y delanteros de River ${D.div}ª.</p>`;
-  const R=RIVER22_DIV[D.div], rv=(k,dd=1)=>`${segFmt(R[k][0][0],dd)} ± ${segFmt(R[k][0][1],dd)}`;
+      </tbody></table></div><p class="seg-ref-note">Riestra / River del mismo puesto.</p>`
+    :`<p class="seg-ref-note" style="margin-top:0">Cuando se cargue el puesto de cada jugador en la planilla, acá aparece la comparación con los arqueros, defensores, volantes y delanteros de River.</p>`;
   return `
     <div class="rv">
-      <div class="ia-top"><div><div class="pas-kicker">Comparativa con una inferior de élite</div><h3 class="pas-h">River Plate 2022 · ${D.div}ª división</h3>
-        <div class="ia-meta">Misma edad: River ${segFmt(D.edadR)} años · Riestra ${segFmt(D.edad)} años (${segEsc(autoCorto(D.ses))}, n=${D.n})</div></div></div>
+      <div class="ia-top"><div><div class="pas-kicker">Comparación con una inferior de élite</div><h3 class="pas-h">Riestra ${segEsc(A.catId)} frente a River Plate</h3>
+        <div class="ia-meta">River ${D.div}ª división, chicos de la misma edad (${segFmt(D.edadR)} años) · datos de 2022 · Riestra: ${segEsc(autoCorto(D.ses))}, ${D.n} jugadores</div></div></div>
 
-      <h4 class="ia-h">Resumen</h4>
+      <h4 class="ia-h">En pocas palabras</h4>
       <div class="inf-conclusion"><ul class="ia-ul">${pts.filter(Boolean).map(x=>`<li>${x}</li>`).join('')}</ul></div>
 
-      <h4 class="ia-h">Tamaño y peso para la talla</h4>
-      <p class="seg-ref-note" style="margin:-4px 0 10px">Cada punto es un jugador de Riestra, ubicado en desvíos estándar (DE) respecto de los chicos de River de su misma edad. La franja es el ±1 DE de River y el rombo, el promedio de Riestra. Menos de 0,25 DE se lee como "a la par".</p>
-      ${tira(V('talla'))}${tira(V('peso'))}${tira(V('imc'))}
+      <h4 class="ia-h">Tamaño y peso</h4>
+      <div class="rv-cards">${tarjeta(V('talla'))}${tarjeta(V('peso'))}${tarjeta(V('imc'))}${tarjeta(s6)}</div>
+      ${s6.n?`<p class="seg-ref-note">Grasa: River midió con otro plicómetro, así que una parte de la diferencia puede venir del aparato.</p>`
+        :`<p class="seg-ref-note">Grasa: esta categoría todavía no tiene pliegues medidos. En River, la suma de 6 pliegues de esta edad es de ${rv('s6')} mm en promedio.</p>`}
 
-      <h4 class="ia-h">Grasa subcutánea (Σ6 pliegues)</h4>
-      ${s6.n?tira(s6)+`<p class="seg-ref-note">Mismos 6 sitios en los dos clubes. River midió con plicómetro Slim Guide y Riestra con Gaucho Pro: no hay una equivalencia publicada entre ambos, así que una parte de la diferencia puede ser del instrumento. Con un ETM de ${segFmt(PL_TEM)} mm, el cambio mínimo detectable de la Σ6 es ${segFmt(PL_UMBRAL)} mm.</p>`
-        :`<p class="seg-ref-note" style="margin-top:0">Esta categoría todavía no tiene pliegues medidos. Referencia de River ${D.div}ª: ${rv('s6')} mm.</p>`}
-
-      <h4 class="ia-h">Estado nutricional (IMC para la edad)</h4>
+      <h4 class="ia-h">Peso para la altura</h4>
       ${D.nE?`<div class="vg-rows">
-        <div class="vg-row"><div class="vg-row-label">Riestra<small>n=${D.nE}</small></div>${barra([['Bajo peso',pc(D.est['Bajo peso'],D.nE),ZONA.debajo.color],['Adecuado',pc(D.est['Adecuado'],D.nE),ZONA.dentro.color],['Sobrepeso',pc(D.est['Sobrepeso'],D.nE),ZONA.vigilar.color,'#3D2A08'],['Obesidad',pc(D.est['Obesidad'],D.nE),ZONA.encima.color]])}</div>
-        <div class="vg-row"><div class="vg-row-label">River<small>nivel ${N.nombre}</small></div>${barra([['Adecuado',N.normal,ZONA.dentro.color],['Sobrepeso',N.sobre,ZONA.vigilar.color,'#3D2A08'],['Obesidad',N.obes,ZONA.encima.color]])}</div></div>
-        <p class="seg-ref-note">Con los mismos cortes que la tesis (OMS 2007: sobrepeso por encima de +1 DE, obesidad por encima de +2 DE). River lo informa por nivel, no por división, y no informa el bajo peso por separado.</p>`:''}
+        <div class="vg-row"><div class="vg-row-label">Riestra<small>${D.nE} jugadores</small></div>${barra([['Bajo peso',pc(D.est['Bajo peso'],D.nE),ZONA.debajo.color],['Adecuado',pc(D.est['Adecuado'],D.nE),ZONA.dentro.color],['Sobrepeso',pc(D.est['Sobrepeso'],D.nE),ZONA.vigilar.color,'#3D2A08'],['Obesidad',pc(D.est['Obesidad'],D.nE),ZONA.encima.color]])}</div>
+        <div class="vg-row"><div class="vg-row-label">River<small>${N.nombre}</small></div>${barra([['Adecuado',N.normal,ZONA.dentro.color],['Sobrepeso',N.sobre,ZONA.vigilar.color,'#3D2A08'],['Obesidad',N.obes,ZONA.encima.color]])}</div></div>
+        <div class="chart-card-legend" style="margin-top:10px">${[['Bajo peso','debajo'],['Adecuado','dentro'],['Sobrepeso','vigilar'],['Obesidad','encima']].map(([t,z])=>`<div class="evolucion-legend-item"><span class="evolucion-legend-dot" style="background:${ZONA[z].color}"></span>${t}</div>`).join('')}</div>`:''}
 
-      <h4 class="ia-h">Talla para la edad (OMS)</h4>
+      <h4 class="ia-h">Altura para la edad</h4>
       ${D.nT?`<div class="vg-rows">
-        <div class="vg-row"><div class="vg-row-label">Riestra<small>n=${D.nT}</small></div>${barra([['Baja',pc(D.tE.baja,D.nT),ZONA.debajo.color],['Normal',pc(D.tE.normal,D.nT),'#9FB8A6','#15211B'],['Alta',pc(D.tE.alta,D.nT),'#2D6A48']])}</div>
-        <div class="vg-row"><div class="vg-row-label">River<small>nivel ${N.nombre}</small></div>${barra([['Baja',N.tBaja,ZONA.debajo.color],['Normal',N.tNormal,'#9FB8A6','#15211B'],['Alta',N.tAlta,'#2D6A48']])}</div></div>
-        <p class="seg-ref-note">Talla baja por debajo de −2 DE y alta por encima de +2 DE (OMS 2007), igual que la tesis. Para el resto del portal se usan las tablas SAP.</p>`:''}
+        <div class="vg-row"><div class="vg-row-label">Riestra<small>${D.nT} jugadores</small></div>${barra([['Baja',pc(D.tE.baja,D.nT),ZONA.debajo.color],['Normal',pc(D.tE.normal,D.nT),'#9FB8A6','#15211B'],['Muy alta',pc(D.tE.alta,D.nT),'#2D6A48']])}</div>
+        <div class="vg-row"><div class="vg-row-label">River<small>${N.nombre}</small></div>${barra([['Baja',N.tBaja,ZONA.debajo.color],['Normal',N.tNormal,'#9FB8A6','#15211B'],['Muy alta',N.tAlta,'#2D6A48']])}</div></div>
+        <div class="chart-card-legend" style="margin-top:10px"><div class="evolucion-legend-item"><span class="evolucion-legend-dot" style="background:${ZONA.debajo.color}"></span>Baja para su edad</div><div class="evolucion-legend-item"><span class="evolucion-legend-dot" style="background:#9FB8A6"></span>Normal</div><div class="evolucion-legend-item"><span class="evolucion-legend-dot" style="background:#2D6A48"></span>Muy alta para su edad</div></div>`:''}
 
-      <h4 class="ia-h">Lo que River mide y Riestra todavía no</h4>
-      <div class="table-card seg-table"><table><thead><tr><th>Variable (modelo de 5 componentes de Kerr)</th><th class="num">River ${D.div}ª</th></tr></thead><tbody>
-        <tr><td>Masa muscular (kg)</td><td class="num">${rv('musc')}</td></tr>
-        <tr><td>Masa adiposa (kg)</td><td class="num">${rv('adip')}</td></tr>
-        <tr><td>Índice músculo/óseo</td><td class="num">${rv('imo')}</td></tr>
-        <tr><td>Índice músculo/talla²</td><td class="num">${rv('imt2')}</td></tr>
-        <tr><td>Índice adiposo/talla²</td><td class="num">${rv('iat2')}</td></tr></tbody></table></div>
-      <p class="seg-ref-note">Para comparar estas variables hace falta sumar el perfil ISAK completo (perímetros y diámetros óseos). Quedan como meta de referencia.</p>
+      <h4 class="ia-h">Lo que River mide y nosotros todavía no</h4>
+      <div class="table-card seg-table"><table><thead><tr><th>Dato</th><th class="num">River (promedio)</th></tr></thead><tbody>
+        <tr><td>Masa muscular</td><td class="num">${rv('musc')} kg</td></tr>
+        <tr><td>Masa de grasa</td><td class="num">${rv('adip')} kg</td></tr>
+        <tr><td>Relación músculo / hueso</td><td class="num">${rv('imo')}</td></tr></tbody></table></div>
+      <p class="seg-ref-note">Para tener estos datos hay que sumar más medidas (perímetros y diámetros de los huesos). Quedan como meta.</p>
 
       <h4 class="ia-h">Por puesto</h4>
       ${posTabla}
 
-      <h4 class="ia-h">Cómo leer esta comparación</h4>
-      <ul class="ia-ul rv-notas">
-        <li>River es un plantel seleccionado de élite medido en 2022: sirve como vara, no como norma de la población.</li>
-        <li>Se compara con la división de River de la edad más cercana (diferencia de ${segFmt(Math.abs(D.edad-D.edadR),2)} años) y cada jugador con los valores de River interpolados a su edad exacta.</li>
-        <li>La tesis no informa cuántos jugadores tiene cada división (402 en total, unos 29 por división): la comparación es descriptiva, sin pruebas estadísticas.</li>
-        <li>La tesis no midió maduración biológica: dos chicos de la misma edad pueden estar en momentos de desarrollo muy distintos.</li>
-        <li>Fuente: ${segEsc(RIVER22.corto)}.</li>
-      </ul>
+      <details class="pas-met"><summary>Para tener en cuenta</summary><ul>
+        <li>River es un plantel de élite, ya seleccionado, medido en 2022. Sirve como vara para comparar, no como lo "normal".</li>
+        <li>Cada chico se compara con los de River de su misma edad.</li>
+        <li>"A la par" quiere decir que la diferencia es chica comparada con lo que varían entre sí los chicos de River.</li>
+        <li>Peso para la altura y altura para la edad se clasifican igual que en la tesis (OMS 2007). River lo informa por nivel (${N.nombre}), no por división.</li>
+        <li>Fuente: ${segEsc(RIVER22.corto)}.</li></ul></details>
     </div>`;
 }
 
@@ -1554,11 +1578,11 @@ function rivFicha(p,ref){
   const sg=(v,d=1)=>(v>0?'+':v<0?'−':'±')+segFmt(Math.abs(v),d);
   const fila=(t,u,k,v)=>{ if(v==null) return ''; const [mu,sd]=rivA(edad,k), z=(v-mu)/sd;
     const [mp,sp]=pos?RIVER22_DIV[div][k][i]:[null,null];
-    return `<tr><td>${t}</td><td class="num">${segFmt(v)} ${u}</td><td class="num">${segFmt(mu)} ± ${segFmt(sd)}</td><td class="num">${rivTam(z)==='a la par'?'a la par':sg(z,1)+' DE'}</td>${pos?`<td class="num">${segFmt(mp)} ± ${segFmt(sp)}</td>`:''}</tr>`; };
+    return `<tr><td>${t}</td><td class="num">${segFmt(v)} ${u}</td><td class="num">${segFmt(mu)} ${u}</td><td><span class="rv-ver sm ${rivTono(k,z)}">${rivVeredicto(k,z,true)}</span></td>${pos?`<td class="num">${segFmt(mp)} ${u}</td>`:''}</tr>`; };
   return `<div class="section-label">Frente a River Plate 2022 (chicos de su misma edad)</div>
-    <div class="table-card seg-table"><table><thead><tr><th></th><th class="num">${segEsc(p.name.split(' ')[0])} (${segFmtDate(m.date)})</th><th class="num">River a los ${segFmt(edad)} años</th><th class="num">Diferencia</th>${pos?`<th class="num">River ${div}ª · ${RIVER22.puestoNom[pos].toLowerCase()}</th>`:''}</tr></thead><tbody>
-      ${fila('Talla','cm','talla',m.talla)}${fila('Peso','kg','peso',m.peso)}${fila('IMC','kg/m²','imc',m.imc)}${fila('Σ6 pliegues','mm','s6',m.pl)}</tbody></table></div>
-    <p class="seg-ref-note">Valores de River interpolados a su edad exacta. ${pos?'':'Si se carga su posición en la planilla, también se compara con los de su puesto. '}Fuente: ${segEsc(RIVER22.corto)}. River es un plantel de élite: sirve como vara, no como norma.</p>`;
+    <div class="table-card seg-table"><table><thead><tr><th></th><th class="num">${segEsc(p.name.split(' ')[0])} (${segFmtDate(m.date)})</th><th class="num">River a los ${segFmt(edad)} años (promedio)</th><th>Comparado con River</th>${pos?`<th class="num">River ${div}ª · ${RIVER22.puestoNom[pos].toLowerCase()}</th>`:''}</tr></thead><tbody>
+      ${fila('Altura','cm','talla',m.talla)}${fila('Peso','kg','peso',m.peso)}${fila('Peso para la altura (IMC)','kg/m²','imc',m.imc)}${fila('Grasa (suma de 6 pliegues)','mm','s6',m.pl)}</tbody></table></div>
+    <p class="seg-ref-note">${pos?'':'Si se carga su puesto en la planilla, también se compara con los de su puesto. '}River es un plantel de élite: sirve como vara para comparar, no como lo "normal". Fuente: ${segEsc(RIVER22.corto)}.</p>`;
 }
 
 // ── Descargar el informe como PDF (sin pasar por la impresora) ──
@@ -1568,19 +1592,17 @@ function infCargarLib(){
     sc.src='https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js'; sc.onload=ok; sc.onerror=()=>mal(new Error('No se pudo cargar el generador de PDF'));
     document.head.appendChild(sc);});
 }
-async function infDescargarPDF(catId){
-  const b=document.getElementById('iaPdf'), el=document.querySelector('#catInforme .ia-dual > .ia'); if(!el) return;
+async function infDescargarPDF(catId,sel='#catInforme .ia',btnId='iaPdf',nombre='Informe'){
+  const b=document.getElementById(btnId), el=document.querySelector(sel); if(!el) return;
   let hoja=null; const txt=b.textContent; b.disabled=true; b.textContent='Armando el PDF…';
   try{
     await infCargarLib();
     const f=new Date(), fecha=`${f.getFullYear()}-${String(f.getMonth()+1).padStart(2,'0')}-${String(f.getDate()).padStart(2,'0')}`;
     hoja=document.createElement('div'); hoja.className='ia-hoja'; const copia=document.createElement('div'); copia.className='ia-pdf';
     copia.appendChild(el.cloneNode(true));
-    const rv=document.querySelector('#catInforme .rv-col');
-    if(rv){ const salto=document.createElement('div'); salto.className='html2pdf__page-break'; copia.appendChild(salto); const c2=rv.cloneNode(true); c2.style.display='block'; copia.appendChild(c2); }
     hoja.appendChild(copia); document.body.appendChild(hoja);
     window.scrollTo(0,0);
-    await html2pdf().set({margin:[20,20,24,20],filename:`Informe_Categoria_${catId}_${fecha}.pdf`,image:{type:'jpeg',quality:0.95},
+    await html2pdf().set({margin:[20,20,24,20],filename:`${nombre}_Categoria_${catId}_${fecha}.pdf`,image:{type:'jpeg',quality:0.95},
       html2canvas:{scale:2,useCORS:true,backgroundColor:'#ffffff',scrollX:0,scrollY:0},
       jsPDF:{unit:'px',format:[1020,1443],orientation:'portrait',hotfixes:['px_scaling']},
       pagebreak:{mode:['css','legacy'],avoid:['.ia-pl li','.ia-h','tr','.vg-row','.stat-card','.inf-conclusion','.box-alerta','.pas-lema','.rv-row','.rv-strip','.rv-bars']}}).from(copia).save();
