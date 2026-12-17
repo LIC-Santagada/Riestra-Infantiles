@@ -1540,23 +1540,17 @@ function rivPanel(A){
         :`<p class="seg-ref-note">Grasa: esta categoría todavía no tiene pliegues medidos. En River, la suma de 6 pliegues de esta edad es de ${rv('s6')} mm en promedio.</p>`}
 
       <h4 class="ia-h">Peso para la altura</h4>
+      <p class="seg-ref-note" style="margin:-4px 0 10px">La tesis da estos porcentajes juntando varias divisiones (${N.nombre}), no división por división: es el dato más cercano que hay para comparar.</p>
       ${D.nE?`<div class="vg-rows">
         <div class="vg-row"><div class="vg-row-label">Riestra<small>${D.nE} jugadores</small></div>${barra([['Bajo peso',pc(D.est['Bajo peso'],D.nE),ZONA.debajo.color],['Adecuado',pc(D.est['Adecuado'],D.nE),ZONA.dentro.color],['Sobrepeso',pc(D.est['Sobrepeso'],D.nE),ZONA.vigilar.color,'#3D2A08'],['Obesidad',pc(D.est['Obesidad'],D.nE),ZONA.encima.color]])}</div>
-        <div class="vg-row"><div class="vg-row-label">River<small>${N.nombre}</small></div>${barra([['Adecuado',N.normal,ZONA.dentro.color],['Sobrepeso',N.sobre,ZONA.vigilar.color,'#3D2A08'],['Obesidad',N.obes,ZONA.encima.color]])}</div></div>
+        <div class="vg-row"><div class="vg-row-label">River<small>todo el nivel ${N.nombre}</small></div>${barra([['Adecuado',N.normal,ZONA.dentro.color],['Sobrepeso',N.sobre,ZONA.vigilar.color,'#3D2A08'],['Obesidad',N.obes,ZONA.encima.color]])}</div></div>
         <div class="chart-card-legend" style="margin-top:10px">${[['Bajo peso','debajo'],['Adecuado','dentro'],['Sobrepeso','vigilar'],['Obesidad','encima']].map(([t,z])=>`<div class="evolucion-legend-item"><span class="evolucion-legend-dot" style="background:${ZONA[z].color}"></span>${t}</div>`).join('')}</div>`:''}
 
       <h4 class="ia-h">Altura para la edad</h4>
       ${D.nT?`<div class="vg-rows">
         <div class="vg-row"><div class="vg-row-label">Riestra<small>${D.nT} jugadores</small></div>${barra([['Baja',pc(D.tE.baja,D.nT),ZONA.debajo.color],['Normal',pc(D.tE.normal,D.nT),'#9FB8A6','#15211B'],['Muy alta',pc(D.tE.alta,D.nT),'#2D6A48']])}</div>
-        <div class="vg-row"><div class="vg-row-label">River<small>${N.nombre}</small></div>${barra([['Baja',N.tBaja,ZONA.debajo.color],['Normal',N.tNormal,'#9FB8A6','#15211B'],['Muy alta',N.tAlta,'#2D6A48']])}</div></div>
+        <div class="vg-row"><div class="vg-row-label">River<small>todo el nivel ${N.nombre}</small></div>${barra([['Baja',N.tBaja,ZONA.debajo.color],['Normal',N.tNormal,'#9FB8A6','#15211B'],['Muy alta',N.tAlta,'#2D6A48']])}</div></div>
         <div class="chart-card-legend" style="margin-top:10px"><div class="evolucion-legend-item"><span class="evolucion-legend-dot" style="background:${ZONA.debajo.color}"></span>Baja para su edad</div><div class="evolucion-legend-item"><span class="evolucion-legend-dot" style="background:#9FB8A6"></span>Normal</div><div class="evolucion-legend-item"><span class="evolucion-legend-dot" style="background:#2D6A48"></span>Muy alta para su edad</div></div>`:''}
-
-      <h4 class="ia-h">Lo que River mide y nosotros todavía no</h4>
-      <div class="table-card seg-table"><table><thead><tr><th>Dato</th><th class="num">River (promedio)</th></tr></thead><tbody>
-        <tr><td>Masa muscular</td><td class="num">${rv('musc')} kg</td></tr>
-        <tr><td>Masa de grasa</td><td class="num">${rv('adip')} kg</td></tr>
-        <tr><td>Relación músculo / hueso</td><td class="num">${rv('imo')}</td></tr></tbody></table></div>
-      <p class="seg-ref-note">Para tener estos datos hay que sumar más medidas (perímetros y diámetros de los huesos). Quedan como meta.</p>
 
       <h4 class="ia-h">Por puesto</h4>
       ${posTabla}
