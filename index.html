@@ -498,6 +498,7 @@ tbody td:first-child{font-weight:600;color:var(--c5)}
 .ia{max-width:980px}
 .ia-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;background:var(--card);border:1.5px solid var(--border);border-radius:14px;padding:10px 14px;margin-bottom:22px;max-width:980px}
 .ia-bar-t{font:700 15px var(--serif);color:var(--ink)}
+.ia-bar-s{display:block;font:400 12.5px var(--sans);color:#4D5A51;margin-top:2px}
 .ia-btns{display:flex;gap:8px}.ia-btns .guia-btn{flex:none;min-height:42px;padding:8px 18px}
 .ia-hoja{position:absolute;left:0;top:0;width:980px;z-index:-1;background:#fff}
 .ia-pdf{width:980px;max-width:none;background:#fff;padding:4px 8px}
@@ -1087,6 +1088,10 @@ function showCategory(catId){
     <div id="catPasaje" hidden></div>
     <div id="catInforme" hidden></div>
     <div id="catGeneral">
+    <div class="ia-bar" id="catInfBar" hidden><span class="ia-bar-t">Informe de la categoría ${segEsc(String(cat.nombre).replace(/^Categor[ií]a\s*/i,''))}<small class="ia-bar-s">Se arma con las últimas mediciones</small></span>
+      <span class="ia-btns"><button type="button" class="guia-btn" onclick="catInforme('${catId}','ver')">Ver</button>
+      <button type="button" class="guia-btn" onclick="catInforme('${catId}','imprimir')">Imprimir</button>
+      <button type="button" class="guia-btn primary" onclick="catInforme('${catId}','pdf')">Descargar PDF</button></span></div>
     <div class="section-label">Informes y planillas</div>
     <div class="chips doc-row">${docs.join('')}</div>
     ${(inf.length||exc.length)?'':'<div class="chip-empty" style="margin:-14px 0 24px">Todavía no hay informes ni planillas cargados en esta categoría.</div>'}
@@ -1113,6 +1118,7 @@ async function catSubtabsInit(catId,vista){
   const jug=(data.all||[]).filter(p=>p.cat===catId&&p.pls.length);
   const conPasaje=catId===PASAJE.cat&&(data.list||[]).some(p=>p.cat===catId&&p.meds.some(m=>m.sh));
   const conDatos=(data.list||[]).some(p=>p.cat===catId);
+  if(conDatos){ const bar=document.getElementById('catInfBar'); if(bar) bar.hidden=false; }
   if(!jug.length&&!conPasaje&&!conDatos) return;
   nav.hidden=false;
   const subs=[['general','General']]; if(jug.length) subs.push(['pliegues','Pliegues']); if(conPasaje) subs.push(['pasaje',PASAJE.titulo]); if(conDatos) subs.push(['informe','Informe']);
@@ -1451,6 +1457,14 @@ function infProyeccion(A,J){
   return {conMad,grupos};
 }
 
+// Botones del informe en la vista principal de cada categoría
+async function catInforme(catId,modo){
+  catMostrar(catId,'informe'); window.scrollTo(0,0);
+  for(let i=0;i<100&&!document.getElementById('iaPdf');i++) await new Promise(r=>setTimeout(r,100));
+  if(!document.getElementById('iaPdf')) return;
+  if(modo==='pdf') infDescargarPDF(catId);
+  else if(modo==='imprimir') setTimeout(()=>window.print(),150);
+}
 function closeViewer(){
   const v=document.getElementById('viewerArea'); if(v) v.innerHTML='';
   document.querySelectorAll('.chip').forEach(c=>c.classList.remove('active'));
