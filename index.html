@@ -782,6 +782,68 @@ thead th{background:var(--ink);font-size:12px;letter-spacing:.06em}
 @media(max-width:380px){.home-hero img{display:block}}
 
 
+
+/* Comparación con River (inferior de élite) */
+.riv-card .riv-lead,.riv-intro{font-size:14.5px;color:var(--ink);line-height:1.5;margin:0 0 16px;max-width:760px}
+.riv-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:18px}
+.riv-tile{border:1px solid var(--border);border-radius:10px;padding:12px 14px;background:#FCFAF5}
+.riv-tl{font-size:12px;font-weight:700;letter-spacing:.04em;color:var(--text-3);text-transform:uppercase}
+.riv-tv{font-family:var(--serif);font-size:24px;font-weight:700;color:var(--ink);letter-spacing:-.02em;font-variant-numeric:tabular-nums;margin-top:2px}
+.riv-tv small{font-family:var(--sans);font-size:12px;font-weight:600;color:var(--text-3);letter-spacing:0}
+.riv-tr{font-size:12.5px;color:#354F52}
+.riv-td{font-size:13px;font-weight:700;color:var(--ink);margin-top:6px;font-variant-numeric:tabular-nums}
+.riv-td span{font-weight:500;color:var(--text-3)}
+.riv-td.mal{color:var(--red)}.riv-td.bien{color:var(--green)}
+.riv-ts{font-size:11.5px;color:var(--text-3);margin-top:2px;line-height:1.35}
+.riv-tiras{margin:4px 0 14px}
+.riv-key{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12px;color:var(--text-2);margin-bottom:10px}
+.riv-key span{display:inline-flex;align-items:center;gap:6px}
+.riv-key i{display:inline-block}
+.riv-key .k-band{width:18px;height:10px;background:rgba(53,79,82,.14);border-radius:2px}
+.riv-key .k-mid{width:0;height:12px;border-left:2px dashed #354F52}
+.riv-key .k-dot{width:8px;height:8px;border-radius:50%;background:rgba(21,33,27,.55)}
+.riv-key .k-mean{width:10px;height:10px;background:var(--red);transform:rotate(45deg)}
+.riv-tira{display:grid;grid-template-columns:92px 1fr;align-items:center;gap:10px;margin-bottom:6px}
+.riv-tira-l{font-size:12.5px;font-weight:600;color:var(--text-2);text-align:right}
+.riv-track{position:relative;height:34px;background:#F5F0E5;border-radius:6px}
+.riv-band{position:absolute;left:33.333%;width:33.333%;top:0;bottom:0;background:rgba(53,79,82,.14)}
+.riv-mid{position:absolute;left:50%;top:0;bottom:0;border-left:2px dashed #354F52}
+.riv-dot{position:absolute;width:8px;height:8px;margin:-4px 0 0 -4px;border-radius:50%;background:rgba(21,33,27,.5);cursor:default}
+.riv-dot.fuera{background:transparent;border:1.5px solid rgba(21,33,27,.7)}
+.riv-mean{position:absolute;top:50%;width:12px;height:12px;margin:-6px 0 0 -6px;background:var(--red);transform:rotate(45deg);box-shadow:0 0 0 2px #fff}
+.riv-escala{display:grid;grid-template-columns:repeat(7,1fr);margin-left:102px;font-size:11px;color:var(--text-3);font-variant-numeric:tabular-nums}
+.riv-escala span{text-align:center}.riv-escala span:first-child{text-align:left}.riv-escala span:last-child{text-align:right}
+.riv-escala span:nth-child(4){color:#354F52;font-weight:700}
+.riv-hl{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin-bottom:18px}
+.riv-hl>div{background:var(--card);border:1px solid var(--border);border-left:3px solid #354F52;border-radius:10px;padding:12px 14px;font-size:13.5px;color:var(--text-2);line-height:1.45}
+.riv-hl b{display:block;font-family:var(--serif);font-size:15px;color:var(--ink);margin-bottom:2px}
+.riv-table td .riv-dif{font-size:12px;font-weight:700;color:#354F52;margin-left:4px}
+.riv-table td .riv-dif.mal{color:var(--red)}
+.riv-boxes{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:6px 0 10px}
+.riv-box{background:#FCFAF5;border:1px solid var(--border);border-radius:10px;padding:14px 16px;font-size:13px;color:var(--text-2);line-height:1.5}
+.riv-box-t{font-family:var(--serif);font-weight:700;font-size:15px;color:var(--ink);margin-bottom:6px}
+.riv-box ul{padding-left:18px}.riv-box li{margin-bottom:4px}
+.riv-sel{font-size:12.5px;color:var(--ink);margin-top:8px;min-height:18px}
+.riv-dot.riv-on{background:var(--red);width:11px;height:11px;margin:-5.5px 0 0 -5.5px;z-index:2}
+.riv-dot,.riv-mean{cursor:pointer}
+.riv-ficha{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:12px 16px;margin:-6px 0 18px}
+.riv-ficha-h{font-family:var(--serif);font-weight:700;font-size:15px;color:var(--ink);margin-bottom:8px}
+.riv-ficha-h span{font-family:var(--sans);font-weight:500;font-size:12px;color:var(--text-3);margin-left:6px}
+.riv-fila{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-bottom:6px}
+.riv-fila-t{font-size:12.5px;font-weight:600;color:var(--text-2);min-width:118px}
+.riv-chip{font-size:12.5px;padding:4px 10px;border-radius:999px;background:#EEF1EF;color:#354F52;white-space:nowrap}
+.riv-chip b{color:var(--ink)}
+.riv-chip.mal{background:#F6E0DA}.riv-chip.mal b{color:#8E2C1E}.riv-chip.bien{background:#E2EEE3}.riv-chip.bien b{color:#1F5236}
+.riv-ficha-n{font-size:11.5px;color:var(--text-3);margin-top:2px}
+@media (max-width:640px){
+  .riv-grid{grid-template-columns:repeat(2,1fr)}
+  .riv-tv{font-size:20px}
+  .riv-tira{grid-template-columns:62px 1fr;gap:8px}.riv-tira-l{font-size:11.5px;line-height:1.2}.riv-tile{padding:10px 12px}
+  .riv-escala{margin-left:70px;font-size:10px}
+  .riv-boxes{grid-template-columns:1fr}
+  .riv-fila-t{min-width:100%}
+}
+@media print{.riv-card,.riv-boxes,.riv-hl,.riv-ficha{break-inside:avoid}.riv-track,.riv-band,.riv-dot,.riv-mean{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 </style>
 </head>
 <body>
@@ -1100,12 +1162,21 @@ function showCategory(catId){
     ${cat.auto?'<div id="catAuto"><div class="loading-state"><div class="spinner"></div><div>Calculando con la planilla…</div></div></div>':''}
     ${minis.length?'<div class="indicadores-grid" id="indicadoresGrid"></div>':''}
     ${fulls.map((f,i)=>`<div class="evolucion-block" id="ind-${i}" data-tipo="${f.tipo}"></div>`).join('')}
+    ${cat.auto?'':'<div class="evolucion-block" id="ind-aR"></div>'}
     </div>`;
 
   if(minis.length) renderDonas(minis);
   fulls.forEach((ind,i)=>renderFull(ind,i));
   catSubtabsInit(catId,vista);
-  if(cat.auto) autoIndicadores(cat);
+  if(cat.auto) autoIndicadores(cat); else rivCardSola(catId);
+}
+async function rivCardSola(catId){ // categorías con indicadores cargados a mano: la comparación con River se calcula igual
+  let data=null;
+  try{ if(!segDataPromise) segDataPromise=segLoad(); data=await segDataPromise; }catch(e){ segDataPromise=null; }
+  if(vistaActual!==catId) return;
+  if(!data||data.missing){ document.getElementById('ind-aR')?.remove(); return; }
+  const A=autoDatos(catId,data); if(!A.ses.length){ document.getElementById('ind-aR')?.remove(); return; }
+  rivCard(A,'aR');
 }
 
 // ── Subpestañas de categoría: General | Pliegues (sólo si la planilla tiene pliegues de esa categoría) ──
@@ -1141,6 +1212,202 @@ function catMostrar(catId,vista){
 // ═══════════════════════════════════════════
 // INDICADORES E INFORME AUTOMÁTICOS (se calculan solos desde seguimiento.xlsx)
 // ═══════════════════════════════════════════
+// ═══════════════════════════════════════════
+// COMPARACIÓN CON UNA INFERIOR DE ÉLITE (River Plate 2022)
+// Pudelka M., tesis de Maestría en Nutrición Humana (UNLP, dir. F. Holway), Tablas 1–3, 6, 8, 13 y 14. Media ± DE.
+// ═══════════════════════════════════════════
+const RIVER={
+  corto:'River Plate 2022',
+  fuente:'Pudelka M. Perfil antropométrico y composición corporal de futbolistas del Club Atlético River Plate. Tesis de Maestría en Nutrición Humana, UNLP (dir. F. Holway). Datos de 2022.',
+  div:{
+    15:{edad:8.6,talla:[133,5.7],peso:[30.6,5.6],imc:[17.2,2],pl:[38.1,18.4],
+      pos:{ARQ:{talla:[139.3,5],peso:[37.7,9],imc:[19.2,3.1],pl:[54,27.9]},DEF:{talla:[133.7,4.1],peso:[29.9,3.3],imc:[16.7,1.4],pl:[33.4,16.5]},VOL:{talla:[126.9,3.7],peso:[28.2,3.5],imc:[17.5,1.6],pl:[41.2,13.2]},DEL:{talla:[133,4.5],peso:[28,1.7],imc:[15.8,0.3],pl:[27.8,7.9]}}},
+    14:{edad:9.5,talla:[136.8,5.8],peso:[32.1,4.1],imc:[17.1,1.5],pl:[38,14.5],
+      pos:{ARQ:{talla:[142.1,3],peso:[36.9,6],imc:[18.2,2.7],pl:[54.5,31.2]},DEF:{talla:[138.7,5.4],peso:[31.6,3.3],imc:[16.4,1.2],pl:[34.7,10]},VOL:{talla:[134,5.4],peso:[31,3.2],imc:[17.2,1],pl:[31.5,8.6]},DEL:{talla:[134,5.4],peso:[31.2,3.5],imc:[17.3,1],pl:[36.9,10.1]}}},
+    13:{edad:10.5,talla:[141.4,6],peso:[35.6,4.7],imc:[17.8,1.8],pl:[40.4,18.8],
+      pos:{ARQ:{talla:[147.6,6.3],peso:[42.8,4.2],imc:[19.7,2.1],pl:[54.3,33]},DEF:{talla:[143.6,6.1],peso:[37,4.1],imc:[18,2.2],pl:[44.5,20.4]},VOL:{talla:[137.3,4.2],peso:[32.2,3.2],imc:[17.1,1.3],pl:[35.7,9.6]},DEL:{talla:[140.1,4.5],peso:[34.5,3.7],imc:[17.5,1.1],pl:[33.6,17.1]}}},
+    12:{edad:11.5,talla:[147.7,6.1],peso:[39.8,5],imc:[18.2,1.8],pl:[49.4,18.6],
+      pos:{ARQ:{talla:[157.2,3.5],peso:[44.8,6.2],imc:[18.1,2.2],pl:[52.9,12.1]},DEF:{talla:[147.2,5.3],peso:[39.4,4.9],imc:[18.2,2],pl:[44.8,22.8]},VOL:{talla:[144.1,2.4],peso:[38.2,4],imc:[18.4,1.9],pl:[52.3,21.1]},DEL:{talla:[148,6.8],peso:[39.5,5],imc:[18,1.5],pl:[48.5,13.6]}}},
+    11:{edad:12.5,talla:[155.6,10.2],peso:[44.7,9.1],imc:[18.2,1.7],pl:[40.3,13.1],
+      pos:{ARQ:{talla:[164.1,11.4],peso:[51.9,11.2],imc:[19.2,2.3],pl:[55.5,9.5]},DEF:{talla:[158.4,10],peso:[48.4,9.2],imc:[19.2,2],pl:[42.7,13.7]},VOL:{talla:[150.7,6.5],peso:[39.3,3.3],imc:[17.3,0.7],pl:[36.3,8.8]},DEL:{talla:[155.7,12.3],peso:[44.5,9.9],imc:[18.1,1.7],pl:[38.3,16.8]}}},
+    10:{edad:13.4,talla:[164.8,8.7],peso:[54.7,9.3],imc:[20,2.4],pl:[36.9,16.6],
+      pos:{ARQ:{talla:[170.7,10.5],peso:[57.7,11.4],imc:[19.6,1.8],pl:[41.1,7.9]},DEF:{talla:[166.5,7.6],peso:[56.2,8.9],imc:[20.2,1.8],pl:[33.5,11.8]},VOL:{talla:[161,9.5],peso:[49,7.8],imc:[18.8,1.9],pl:[32.4,8.9]},DEL:{talla:[163.4,5.3],peso:[59.4,7.3],imc:[22.3,3.5],pl:[48.2,32.7]}}},
+    9:{edad:14.5,talla:[170.9,8.4],peso:[63,9],imc:[21.5,1.8],pl:[44.1,12.4],
+      pos:{ARQ:{talla:[180.3,4.5],peso:[77.5,3.8],imc:[23.8,0.5],pl:[56.3,17.6]},DEF:{talla:[170.3,8.9],peso:[63.2,10],imc:[21.6,2],pl:[46.7,15.6]},VOL:{talla:[168.2,7.4],peso:[58.6,7.3],imc:[20.6,1.5],pl:[40.7,7.7]},DEL:{talla:[171.4,8.4],peso:[62.4,4.7],imc:[21.3,1.5],pl:[39.4,4.7]}}},
+    8:{edad:15.5,talla:[174.3,5.5],peso:[66.2,7.8],imc:[21.7,1.8],pl:[43.9,13.5],
+      pos:{ARQ:{talla:[178.8,4.3],peso:[74.7,4.9],imc:[23.4,1.8],pl:[53.1,25.7]},DEF:{talla:[175.4,6.9],peso:[68.2,10.2],imc:[22,2.1],pl:[47.3,15.4]},VOL:{talla:[173.1,4.7],peso:[62.2,5],imc:[20.7,1.2],pl:[40.6,8.2]},DEL:{talla:[172.2,3.1],peso:[66.4,3.8],imc:[22.4,1.1],pl:[39.2,6.6]}}}
+  },
+  // Estado nutricional por nivel (Tabla 13), IMC/edad OMS: sobrepeso > +1 DE, obesidad > +2 DE
+  nivel:{
+    pre:{n:'pre-infantil (13ª a 15ª)',sobre:14,obes:5},
+    inf:{n:'infantil (10ª a 12ª)',sobre:17,obes:1},
+    form:{n:'formativa',sobre:20,obes:0}
+  }
+};
+const RIV_POS={ARQ:'arqueros',DEF:'defensores',VOL:'volantes',DEL:'delanteros'};
+const RIV_MET=[['talla','Talla','cm',1],['peso','Peso','kg',1],['imc','IMC','kg/m²',1],['pl','Σ6 pliegues','mm',0]];
+function rivDiv(edad){ // división de River con la edad media más cercana (hasta 0,75 años de diferencia)
+  if(edad==null) return null; let b=null;
+  for(const k in RIVER.div){ const d=Math.abs(RIVER.div[k].edad-edad); if(!b||d<b.d) b={k:+k,d}; }
+  return b&&b.d<=0.75?b.k:null;
+}
+function rivNivel(div){ return div>=13?'pre':div>=10?'inf':'form'; }
+function rivPos(t){ const s=String(t||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+  if(/arq|golero|portero/.test(s)) return 'ARQ';
+  if(/vol|medio|enganche|interior|pivot|carriler|conten/.test(s)) return 'VOL';
+  if(/del|punta|extremo|wing|nueve|atacante/.test(s)) return 'DEL';
+  if(/def|lateral|central|zaguer|marcador|libero|stopper/.test(s)) return 'DEF';
+  return null; }
+function rivZ(v,r){ return v==null||!r?null:(v-r[0])/r[1]; }
+function rivDe(z){ return z==null?'—':Math.abs(z)<0.25?'en el promedio':pasSigno(z)+' DE'; }
+function rivDifTxt(d,u,dec){ return (d>0?'+':d<0?'−':'±')+segFmt(Math.abs(d),dec)+' '+u; }
+
+// Compara la última medición de la categoría con la división de River de la misma edad
+function rivCat(A){
+  const L=A.last; if(!L) return null;
+  const xs=[...L.ms.values()], edades=xs.map(({p,m})=>segAge(p.dob,m.date)).filter(v=>v!=null);
+  const edad=pasMean(edades), div=rivDiv(edad); if(div==null) return null;
+  const R=RIVER.div[div], met={};
+  RIV_MET.forEach(([k])=>{
+    const v=xs.filter(x=>x.m[k]!=null); if(!v.length) return;
+    const media=pasMean(v.map(x=>x.m[k]));
+    met[k]={media,n:v.length,ref:R[k],dif:media-R[k][0],difZ:(media-R[k][0])/R[k][1],
+      arriba:v.filter(x=>x.m[k]>=R[k][0]).length,
+      zs:v.map(x=>({name:x.p.name,v:x.m[k],z:rivZ(x.m[k],R[k])}))};
+  });
+  const niv=RIVER.nivel[rivNivel(div)], ex=L.nEst?(L.est['Sobrepeso']+L.est['Obesidad']):null;
+  // Talla a revisar: si entre las dos últimas mediciones el promedio de los mismos jugadores bajó
+  let tallaRevisar=false; const P=A.ses[A.ses.length-2];
+  if(P){ const d=xs.map(({p,m})=>{const q=P.ms.get(p.key); return q&&q.m.talla!=null&&m.talla!=null?m.talla-q.m.talla:null;}).filter(v=>v!=null);
+    // una talla no baja: si 1 de cada 4 jugadores "perdió" 1 cm o más, o la mediana bajó, el dato se marca a revisar
+    if(d.length>=5&&(d.filter(v=>v<=-1).length/d.length>=0.25||pasMedian(d)<-0.3)) tallaRevisar=P.label; }
+  return {div,R,edad,nEdad:edades.length,L,met,niv,
+    exceso:ex==null?null:{pct:ex/L.nEst*100,n:L.nEst,cuenta:ex,riv:niv.sobre+niv.obes},tallaRevisar};
+}
+function rivLectura(C){
+  const t=C.met.talla, p=C.met.peso, pl=C.met.pl, e=C.exceso, frases=[];
+  const comp=(m,u,dec,nombre)=>Math.abs(m.difZ)<0.25?`en ${nombre} están a la par`:`en ${nombre} están ${segFmt(Math.abs(m.dif),dec)} ${u} ${m.dif<0?'por debajo':'por encima'}`;
+  if(t&&p) frases.push(`Frente a River ${C.div}ª, ${comp(t,'cm',1,'talla')}${C.tallaRevisar?' (dato a revisar)':''} y ${comp(p,'kg',1,'peso').replace(/^en peso están/,'en peso,')}`);
+  if(pl) frases.push(pl.dif>0?`en grasa tienen ${segFmt(pl.dif,0)} mm más de pliegues (Σ6)`:`en pliegues (Σ6) están ${segFmt(Math.abs(pl.dif),0)} mm por debajo de River`);
+  if(e) frases.push(`${Math.round(e.pct)}% con exceso de peso, contra ${e.riv}% en el nivel ${C.niv.n.replace(/ \(.*/,'')} de River`);
+  const s=frases.join('; ')+'.'; return s.charAt(0).toUpperCase()+s.slice(1);
+}
+function rivTira(k,nombre,m,dec,u){
+  const X=z=>Math.max(1.5,Math.min(98.5,(z+3)/6*100));
+  const dots=m.zs.filter(x=>x.z!=null).sort((a,b)=>a.z-b.z).map((x,i)=>{const fuera=Math.abs(x.z)>3;
+    return `<i class="riv-dot${fuera?' fuera':''}" onclick="rivSel(this)" style="left:${X(x.z)}%;top:${[50,30,70][i%3]}%" title="${segEsc(x.name)}: ${segFmt(x.v,dec)} ${u} (${rivDe(x.z)})"></i>`;}).join('');
+  return `<div class="riv-tira"><div class="riv-tira-l">${nombre}</div>
+    <div class="riv-track" role="img" aria-label="${nombre}: ${m.n} jugadores ubicados frente al promedio de River; promedio de Riestra ${rivDe(m.difZ)}">
+      <span class="riv-band"></span><span class="riv-mid"></span>${dots}
+      <b class="riv-mean" onclick="rivSel(this)" style="left:${X(m.difZ)}%" title="Promedio Riestra: ${segFmt(m.media,dec)} ${u} (${rivDe(m.difZ)})"></b></div></div>`;
+}
+function rivSel(el){ const box=el.closest('.riv-tiras'); if(!box) return;
+  box.querySelectorAll('.riv-on').forEach(x=>x.classList.remove('riv-on')); el.classList.add('riv-on');
+  box.querySelector('.riv-sel').textContent=el.closest('.riv-tira').querySelector('.riv-tira-l').textContent+' · '+el.getAttribute('title'); }
+function rivCard(A,id){
+  const el=document.getElementById(`ind-${id}`); if(!el) return;
+  const C=rivCat(A); if(!C||!C.met.talla){ el.remove(); return; }
+  const L=C.L, malo=k=>k==='pl'||k==='exceso';
+  const tile=(k,nombre,u,dec)=>{const m=C.met[k]; if(!m) return '';
+    const tono=malo(k)?(m.difZ>=0.25?'mal':m.difZ<=-0.25?'bien':''):'';
+    return `<div class="riv-tile"><div class="riv-tl">${nombre}</div>
+      <div class="riv-tv">${segFmt(m.media,dec)}<small> ${u}</small></div>
+      <div class="riv-tr">River ${C.div}ª: ${segFmt(m.ref[0],dec)} ${u}</div>
+      <div class="riv-td ${tono}">${rivDifTxt(m.dif,u,dec)} <span>(${rivDe(m.difZ)})</span></div>
+      <div class="riv-ts">${m.arriba} de ${m.n} en el promedio de River o más${k==='talla'&&C.tallaRevisar?' · <b>talla a revisar</b>':''}</div></div>`;};
+  const e=C.exceso;
+  el.innerHTML=`<div class="chart-card-full riv-card" id="rivCard-${id}">
+    <div class="chart-card-title">Frente a River (misma edad)</div>
+    <div class="chart-card-subtitle">${segEsc(autoCorto(L.label))} · n=${L.n} · edad media ${segFmt(C.edad)} años · River ${C.div}ª en 2022, edad media ${segFmt(C.R.edad)} años</div>
+    <p class="riv-lead">${rivLectura(C)}</p>
+    <div class="riv-grid">${RIV_MET.map(([k,n,u,d])=>tile(k,n,u,d)).join('')}
+      ${e?`<div class="riv-tile"><div class="riv-tl">Exceso de peso</div>
+        <div class="riv-tv">${Math.round(e.pct)}<small> %</small></div>
+        <div class="riv-tr">River ${segEsc(C.niv.n.replace(/ \(.*/,''))}: ${e.riv}%</div>
+        <div class="riv-td ${e.pct-e.riv>=5?'mal':e.pct-e.riv<=-5?'bien':''}">${(e.pct-e.riv>0?'+':e.pct-e.riv<0?'−':'±')+Math.abs(Math.round(e.pct-e.riv))} puntos</div>
+        <div class="riv-ts">${e.cuenta} de ${e.n} con sobrepeso u obesidad</div></div>`:''}</div>
+    <div class="riv-tiras">
+      <div class="riv-key"><span><i class="k-band"></i>Rango habitual de River (±1 DE)</span><span><i class="k-mid"></i>Promedio de River</span><span><i class="k-dot"></i>Cada jugador</span><span><i class="k-mean"></i>Promedio de Riestra</span></div>
+      ${RIV_MET.filter(([k])=>C.met[k]&&k!=='imc').map(([k,n,u,d])=>rivTira(k,n,C.met[k],d,u)).join('')}
+      <div class="riv-escala"><span>−3 DE</span><span>−2</span><span>−1</span><span>River</span><span>+1</span><span>+2</span><span>+3 DE</span></div>
+      <div class="riv-sel" aria-live="polite">Tocá un punto para ver de qué jugador se trata.</div>
+    </div>
+    <p class="seg-ref-note">Referencia: ${RIVER.fuente} Se compara con la división de River de la misma edad media. Exceso de peso con IMC/edad OMS (sobrepeso desde +1 DE, obesidad desde +2 DE), el mismo criterio de la tesis; el dato de River es por nivel, no por división.${C.met.pl?' Pliegues: Riestra con plicómetro Gaucho Pro, River con Slim Guide; diferencias de pocos milímetros pueden deberse al instrumento.':''}${C.tallaRevisar?` La talla promedio de los mismos jugadores bajó desde ${segEsc(autoCorto(C.tallaRevisar))}: conviene revisar las tallas de esta medición antes de sacar conclusiones.`:''}</p>
+  </div>`;
+}
+
+// Informe final: todas las categorías frente a River
+function infRiver(cats,data){
+  const box=document.getElementById('infRiver'); if(!box) return;
+  const filas=cats.map(c=>{ const A=autoDatos(c,data); return {cat:c,C:rivCat(A)}; }).filter(f=>f.C&&f.C.met.talla);
+  if(!filas.length){ box.innerHTML='<div class="seg-empty">Todavía no hay categorías con fechas de nacimiento para emparejar por edad.</div>'; return; }
+  const cel=(C,k,dec)=>{const m=C.met[k]; if(!m) return '<td class="num muted">—</td>';
+    const malo=(k==='pl')&&m.difZ>=0.25;
+    return `<td class="num">${segFmt(m.media,dec)} <span class="riv-dif${malo?' mal':''}">${rivDifTxt(m.dif,'',dec).trim()}</span>${k==='talla'&&C.tallaRevisar?'<sup title="Talla a revisar">*</sup>':''}</td>`;};
+  const conPl=filas.filter(f=>f.C.met.pl), parTalla=filas.filter(f=>Math.abs(f.C.met.talla.difZ)<0.5&&!f.C.tallaRevisar);
+  const exs=filas.filter(f=>f.C.exceso), revisar=filas.filter(f=>f.C.tallaRevisar);
+  const rango=a=>a.length?(Math.min(...a)===Math.max(...a)?Math.round(a[0])+'%':`${Math.round(Math.min(...a))}% y ${Math.round(Math.max(...a))}%`):'';
+  box.innerHTML=`
+    <p class="riv-intro">Cada categoría se compara con la división de River Plate de la misma edad, medida en 2022 por el Lic. Marcelo Pudelka. No es una meta de resultados, es una vara: muestra qué tan cerca está el plantel del perfil físico de una inferior de élite.</p>
+    <div class="riv-hl">
+      <div><b>Tamaño</b><span>${parTalla.length} de ${filas.length-revisar.length} categorías están a menos de media DE de River en talla${revisar.length?` (sin contar ${revisar.map(f=>'Cat. '+f.cat).join(', ')}, con talla a revisar)`:''}.</span></div>
+      ${conPl.length?`<div><b>Grasa</b><span>Donde hay pliegues (${conPl.map(f=>'Cat. '+f.cat).join(', ')}), la suma de 6 pliegues es ${conPl.map(f=>segFmt(f.C.met.pl.dif,0)).join(' y ')} mm más alta que en River.</span></div>`:''}
+      ${exs.length?`<div><b>Exceso de peso</b><span>Entre ${rango(exs.map(f=>f.C.exceso.pct))} de los jugadores según la categoría, contra ${[...new Set(exs.map(f=>f.C.exceso.riv))].join(' y ')}% en River.</span></div>`:''}
+    </div>
+    <div class="table-card seg-table inf-table riv-table"><table>
+      <thead><tr><th>Categoría</th><th>Medición</th><th class="num">Edad</th><th>River</th><th class="num">Talla (cm)</th><th class="num">Peso (kg)</th><th class="num">IMC</th><th class="num">Σ6 (mm)</th><th class="num">Exceso de peso</th></tr></thead>
+      <tbody>${filas.map(({cat,C})=>`<tr><td>Cat. ${segEsc(cat)}</td><td>${segEsc(autoCorto(C.L.label))} <span class="muted">n=${C.L.n}</span></td>
+        <td class="num">${segFmt(C.edad)}</td><td>${C.div}ª <span class="muted">${segFmt(C.R.edad)} a</span></td>
+        ${cel(C,'talla',1)}${cel(C,'peso',1)}${cel(C,'imc',1)}${cel(C,'pl',0)}
+        <td class="num">${C.exceso?`<b>${Math.round(C.exceso.pct)}%</b> <span class="muted">vs ${C.exceso.riv}%</span>`:'—'}</td></tr>`).join('')}
+      </tbody></table></div>
+    <div class="seg-ref-note" style="margin:8px 0 22px">Cada celda: promedio de Riestra y, al lado, la diferencia con el promedio de River de la misma edad.${revisar.length?' * Talla a revisar: el promedio de los mismos jugadores bajó respecto de la medición anterior.':''}</div>
+    ${exs.length?`<div class="chart-card-full">
+      <div class="chart-card-title">Exceso de peso: Riestra frente a River</div>
+      <div class="chart-card-subtitle">Sobrepeso + obesidad (IMC/edad OMS, desde +1 DE) · última medición de cada categoría · River 2022 por nivel</div>
+      <div class="chart-card-legend"><div class="evolucion-legend-item"><span class="evolucion-legend-dot" style="background:${ZONA.encima.color}"></span>Riestra</div><div class="evolucion-legend-item"><span class="evolucion-legend-dot" style="background:#354F52"></span>River, misma edad</div></div>
+      <div class="evolucion-canvas-wrap" style="height:${Math.max(200,exs.length*42+50)}px"><canvas id="rivExChart"></canvas></div></div>`:''}
+    <div class="riv-boxes">
+      <div class="riv-box"><div class="riv-box-t">Lo que todavía no se puede comparar</div>
+        <p>La tesis también informa masa muscular y masa adiposa (en kg), índice músculo-óseo e índice adiposo-muscular. Para calcularlos hacen falta perímetros y diámetros óseos además de pliegues: con el perfil ISAK completo en algunas categorías, esa comparación se podría sumar. ${conPl.length<filas.length?`Los pliegues sólo están cargados en ${conPl.length?conPl.map(f=>'Cat. '+f.cat).join(' y '):'ninguna categoría'}.`:''}</p></div>
+      <div class="riv-box"><div class="riv-box-t">Cómo leer la comparación</div>
+        <ul>
+          <li>River es un solo club, con jugadores seleccionados y medidos en 2022. Sirve de vara, no de norma.</li>
+          <li>Se empareja por edad media: la mayor diferencia de edad con la división de River es de ${segFmt(Math.max(...filas.map(f=>Math.abs(f.C.edad-f.C.R.edad))),2)} años.</li>
+          <li>Plicómetros distintos: Riestra con Gaucho Pro, River con Slim Guide. No hay un estudio de equivalencia entre ambos, por eso diferencias chicas en Σ6 se leen con cautela. La tesis toma ±8 mm como cambio mínimo detectable en profesionales.</li>
+          <li>El exceso de peso usa el mismo criterio que la tesis (IMC/edad OMS, sobrepeso desde +1 DE) y el mismo que el resto del portal.</li>
+        </ul></div>
+    </div>
+    <p class="seg-ref-note">Fuente: ${RIVER.fuente}</p>`;
+  if(exs.length){
+    infCharts.push(new Chart(document.getElementById('rivExChart'),{type:'bar',
+      data:{labels:exs.map(f=>`Cat. ${f.cat} · ${f.C.div}ª`),datasets:[
+        {label:'Riestra',data:exs.map(f=>Math.round(f.C.exceso.pct)),backgroundColor:ZONA.encima.color,borderRadius:3,barPercentage:.8,categoryPercentage:.7},
+        {label:'River',data:exs.map(f=>f.C.exceso.riv),backgroundColor:'#354F52',borderRadius:3,barPercentage:.8,categoryPercentage:.7}]},
+      options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,
+        plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>`${c.dataset.label}: ${c.raw}%`}},
+          datalabels:{anchor:'end',align:'right',color:'#15211B',font:{size:11,weight:'700'},formatter:v=>v+'%'}},
+        scales:{x:{beginAtZero:true,max:Math.max(60,...exs.map(f=>Math.ceil(f.C.exceso.pct/10)*10+10)),grid:{color:'#EEE7D8'},ticks:{callback:v=>v+'%'}},y:{grid:{display:false}}},
+        layout:{padding:{right:10}}}}));
+  }
+}
+
+// Ficha del jugador: su última medición frente a River de su edad (y de su posición, si está cargada)
+function rivFicha(p){
+  const m=[...p.meds].filter(x=>x.date&&(x.talla!=null||x.peso!=null)).sort((a,b)=>a.date-b.date).pop(); if(!m) return '';
+  const edad=segAge(p.dob,m.date), div=rivDiv(edad); if(div==null) return '';
+  const R=RIVER.div[div], pos=rivPos(p.extra&&p.extra.pos);
+  const plUlt=[...p.meds].filter(x=>x.date&&x.pl!=null).sort((a,b)=>a.date-b.date).pop();
+  const usarPl=plUlt&&plUlt===m;
+  const chip=(n,v,r,u,dec,malo)=>{ if(v==null) return ''; const z=rivZ(v,r);
+    const t=malo&&z>=0.25?'mal':malo&&z<=-0.25?'bien':'';
+    return `<span class="riv-chip ${t}" title="${n}: ${segFmt(v,dec)} ${u} · River ${segFmt(r[0],dec)} ± ${segFmt(r[1],dec)} ${u}">${n} <b>${rivDe(z)}</b></span>`; };
+  const fila=(t,r)=>`<div class="riv-fila"><span class="riv-fila-t">${t}</span>${chip('Talla',m.talla,r.talla,'cm',1)}${chip('Peso',m.peso,r.peso,'kg',1)}${chip('IMC',m.imc,r.imc,'kg/m²',1)}${usarPl?chip('Σ6',m.pl,r.pl,'mm',0,true):''}</div>`;
+  return `<div class="riv-ficha"><div class="riv-ficha-h">Frente a River de su edad <span>${segFmtDate(m.date)} · ${segFmt(edad)} años · River ${div}ª (${segFmt(R.edad)} años)</span></div>
+    ${fila('Todo el plantel',R)}${pos?fila(`Los ${RIV_POS[pos]}`,R.pos[pos]):''}
+    <div class="riv-ficha-n">DE: desvíos respecto del promedio de River; entre −1 y +1 DE está la mayoría de sus jugadores.${pos?'':' Cargando la posición en la hoja “Jugadores” se suma la comparación con su puesto.'}</div></div>`;
+}
+
 function autoMomento(mo){ return mo<-1?'Antes del estirón':mo<=1?'En el estirón':'Después del estirón'; }
 function autoDatos(catId,data){
   const ref=data.ref||{}, jug=data.list.filter(p=>p.cat===catId);
@@ -1196,8 +1463,8 @@ async function autoIndicadores(cat){
   if(!data||data.missing){ box.innerHTML=''; return; }
   const A=autoDatos(cat.id,data);
   if(!A.ses.length){ box.innerHTML='<div class="chip-empty" style="margin-bottom:24px">Todavía no hay mediciones con fecha de esta categoría en la planilla.</div>'; return; }
-  box.innerHTML=`<div class="evolucion-block" id="ind-aP"></div><div class="evolucion-block" id="ind-aE"></div>${A.mad.length?'<div class="evolucion-block" id="ind-aM"></div>':''}`;
-  autoPromedios(A,'aP'); autoEstado(A,'aE');
+  box.innerHTML=`<div class="evolucion-block" id="ind-aP"></div><div class="evolucion-block" id="ind-aE"></div><div class="evolucion-block" id="ind-aR"></div>${A.mad.length?'<div class="evolucion-block" id="ind-aM"></div>':''}`;
+  autoPromedios(A,'aP'); autoEstado(A,'aE'); rivCard(A,'aR');
   if(A.mad.length){
     renderMaduracion({tipo:'maduracion',estilo:'puntos',titulo:`Maduración biológica: edad estimada del pico de crecimiento · ${autoCorto(A.sesTS.label)}`,unidad:'años',jugadores:A.mad},'aM');
     const nota=document.createElement('p'); nota.className='seg-ref-note';
@@ -2321,6 +2588,7 @@ function segRenderPlayer(p,ref){
         <span><b>${p.meds.length}</b> ${p.meds.length===1?'medición':'mediciones'}</span>
       </div>
     </div>
+    ${p.dob?rivFicha(p):''}
     ${warns.map(w=>`<div class="seg-warn">${w}</div>`).join('')}
     ${canChart?`<div class="seg-charts">${card('talla','Talla para la edad (SAP)')}${card('imc','Peso para la talla: IMC para la edad',keyImc)}</div>`:''}
     <div class="section-label">Mediciones</div>
@@ -2489,6 +2757,8 @@ async function showInforme(){
     <div class="print-only inf-print-title">Infantiles Riestra · Informe final</div>
     <div class="section-label">Vista general · todas las categorías</div>
     <div id="infGeneral"></div>
+    <div class="section-label" style="margin-top:8px">Riestra frente a una inferior de élite</div>
+    <div id="infRiver"></div>
     <div class="section-label" style="margin-top:8px">Evolución por categoría</div>
     ${aptas.length?`<div class="plantel-head inf-filters">
       <div class="seg-filters" role="group" aria-label="Elegir categoría">${aptas.map(c=>`<button type="button" class="seg-filter${c===infCat?' active':''}" aria-pressed="${c===infCat}"
@@ -2497,6 +2767,7 @@ async function showInforme(){
     ${noApto.length?`<div class="inf-note">Cat. ${noApto.map(segEsc).join(' y ')}: todavía no ${noApto.length===1?'tiene':'tienen'} la evolución, hacen falta al menos dos mediciones con fechas de nacimiento y de medición cargadas.</div>`:''}
     <div id="infBody"></div>`;
   infGeneral(cats,todas,data);
+  infRiver(cats,data);
   if(infCat) infRender(infCat,anal[infCat],data);
 }
 
